@@ -29,8 +29,8 @@ window.PdfReader = (() => {
       <section class="card">
         <div class="bar mb">
           <div>
-            <h2>📖 本地电子教材 / PPT PDF 阅读器</h2>
-            <small>所有导入的 PDF 教材、习题册与课程 PPT 均保存在本机 IndexedDB，完全离线可用，绝不上传至服务器。</small>
+            <h2>📖 个人本地 PDF 笔记阅读器</h2>
+            <small>支持导入你自己的个人笔记 PDF，仅保存在本机 IndexedDB，完全离线可用，绝不上传至服务器。</small>
           </div>
           <div class="tools">
             <button type="button" class="primary" onclick="document.getElementById('pdfImportInput').click()">＋ 导入本地 PDF</button>
@@ -40,7 +40,7 @@ window.PdfReader = (() => {
 
         ${pdfs.length ? `
           <div class="tools mb">
-            <select aria-label="选择教材" onchange="window.PdfReader.selectPdf(this.value)">
+            <select aria-label="选择本地文档" onchange="window.PdfReader.selectPdf(this.value)">
               ${pdfs.map(p => `<option value="${esc(p.id)}" ${active && p.id === active.id ? 'selected' : ''}>${esc(p.name)}（${p.pages} 页）</option>`).join('')}
             </select>
             <button type="button" onclick="window.PdfReader.turn(-1)">上一页</button>
@@ -59,7 +59,7 @@ window.PdfReader = (() => {
           </div>
           <div id="pdfSearchRes"></div>
           <div class="split mt">
-            <div class="paper" id="pdfStage"><p class="mut">正在加载教材页面…</p></div>
+            <div class="paper" id="pdfStage"><p class="mut">正在加载文档页面…</p></div>
             <div>
               <div class="card" style="box-shadow:none">
                 <h3>第 <span id="pdfNotePage">${pageNum}</span> 页批注</h3>
@@ -76,9 +76,9 @@ window.PdfReader = (() => {
           </div>
         ` : `
           <div class="dropzone" onclick="document.getElementById('pdfImportInput').click()">
-            <p style="font-size:16px;font-weight:600;margin-bottom:6px">尚未导入本地 PDF 教材或 PPT</p>
-            <p class="mut">点击此处导入你的《电路》第五/六版教材、习题详解、历年真题或复变函数课件 PDF（PPT 可在 PowerPoint/WPS 中另存为 PDF 后导入）。</p>
-            <p class="mut">本应用为开源公开版，不内置版权教材原件；你导入的 PDF 仅存在你自己的设备本地，随时离线阅读与检索。</p>
+            <p style="font-size:16px;font-weight:600;margin-bottom:6px">尚未导入个人本地 PDF 文档</p>
+            <p class="mut">点击此处导入你自己整理的个人学习笔记、手写推导扫描件或自制讲义 PDF。</p>
+            <p class="mut">本公开版不包含任何受版权保护的第三方出版物；你导入的个人 PDF 仅保存在你自己的设备本地，随时离线阅读与检索。</p>
           </div>
         `}
       </section>`
@@ -93,7 +93,7 @@ window.PdfReader = (() => {
   async function importFile(file) {
     if (!file) return
     try {
-      window.App?.toast('正在解析 PDF 教材…')
+      window.App?.toast('正在解析本地 PDF 文档…')
       const pdfjs = await ensureEngine()
       const buf = new Uint8Array(await file.arrayBuffer())
       const doc = await pdfjs.getDocument({ data: buf }).promise

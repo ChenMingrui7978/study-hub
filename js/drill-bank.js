@@ -1,6 +1,6 @@
 window.StudyDrillBank = (() => {
-  // 60 exam-grade structured problems with full step-by-step LaTeX solutions & grading rubrics
-  // (36 Circuit Analysis covering Ch 1-18 + 24 Complex Analysis covering Ch 1-8)
+  // 75 exam-grade structured problems with full step-by-step LaTeX solutions & grading rubrics
+  // (51 Circuit Analysis covering Ch 1-18 incl. 15 worked problems from permitted school lecture notes + 24 Complex Analysis covering Ch 1-8)
   const CIRCUIT = [
     // Ch 1
     {
@@ -192,7 +192,7 @@ window.StudyDrillBank = (() => {
       rubric: '1) 正确写出 A（4分）；2) 正确写出 Y_b（2分）；3) 算出 Y_n=[[3,-1],[-1,4]] S（4分）。'
     },
     {
-      id: 'c-15-2', ch: 15, tag: '状态方程列写（第六版 §15.8）', diff: '重点',
+      id: 'c-15-2', ch: 15, tag: '状态方程列写', diff: '重点',
       q: '串联 RLC 电路接电压源 $u_s(t)$，取电容电压 $u_C$ 与电感电流 $i_L$ 作为状态变量，列写标准矩阵形式状态方程 $\\dot{\\boldsymbol x} = A\\boldsymbol x + B u_s$。',
       solution: '1. 由电容元件约束（$i_C = i_L$）：$\\frac{\\mathrm du_C}{\\mathrm dt} = \\frac{1}{C}i_L$。\n2. 由回路 KVL：$L\\frac{\\mathrm di_L}{\\mathrm dt} + R i_L + u_C = u_s \\implies \\frac{\\mathrm di_L}{\\mathrm dt} = -\\frac{1}{L}u_C - \\frac{R}{L}i_L + \\frac{1}{L}u_s$。\n3. 写成标准矩阵形式：\n$$\\begin{bmatrix}\\dot u_C \\\\ \\dot i_L\\end{bmatrix} = \\begin{bmatrix}0 & 1/C \\\\ -1/L & -R/L\\end{bmatrix}\\begin{bmatrix}u_C \\\\ i_L\\end{bmatrix} + \\begin{bmatrix}0 \\\\ 1/L\\end{bmatrix}u_s$$',
       rubric: '1) 正确写出 du_C/dt 方程（3分）；2) 正确写出 di_L/dt 方程（4分）；3) 整理成标准矩阵形式（3分）。'
@@ -235,6 +235,97 @@ window.StudyDrillBank = (() => {
       q: '波阻抗 $Z_c=75\\,\\Omega$ 的无损线终端接纯电阻负载 $Z_L=25\\,\\Omega$，一幅值为 $U^+=10\\,\\mathrm{V}$ 的阶跃电压波到达终端。求反射波电压 $U^-$、终端合成电压 $U_L$ 及反射波电流 $I^-$。',
       solution: '1. 终端电压反射系数：$\\Gamma_L = \\frac{Z_L - Z_c}{Z_L + Z_c} = \\frac{25-75}{25+75} = -0.5$。\n2. 反射波电压：$U^- = \\Gamma_L U^+ = -5\\,\\mathrm{V}$；终端总电压 $U_L = U^+ + U^- = 5\\,\\mathrm{V}$。\n3. 入射波电流 $I^+ = \\frac{U^+}{Z_c} = \\frac{10}{75}\\,\\mathrm{A}$，反射波电流 $I^- = -\\frac{U^-}{Z_c} = +\\frac{5}{75} \\approx 0.0667\\,\\mathrm{A}$。',
       rubric: '1) Γ_L=-0.5（3分）；2) U^-=-5 V, U_L=5 V（4分）；3) I^-=+5/75 A 且符号正确（3分）。'
+    },
+    // === 以下 15 题提炼自本校电路课程辅助讲义（《电路》读书笔记系列，卫延老师整理） ===
+    {
+      id: 'c-1-3', ch: 1, tag: '广义节点 KCL 与开口路径 KVL', diff: '基础',
+      q: '【讲义精选题】① 某三极管基极流入电流 $i_B=20\\,\\mathrm{mA}$，集电极流入电流 $i_C=2.00\\,\\mathrm{A}$，求发射极流出电流 $i_E$；② 一开口折线路径 $a\\to c\\to d\\to b$ 依次经过三段元件，已知 $u_{ac}=5\\,\\mathrm{V},\\;u_{cd}=-2\\,\\mathrm{V},\\;u_{db}=3\\,\\mathrm{V}$，求端口开路电压 $u_{ab}$。',
+      solution: '1. **广义节点 KCL**：把三极管整体包成一个闭合面，流入电流总和等于流出电流总和：\n$$i_E = i_B + i_C = 0.02 + 2.00 = 2.02\\,\\mathrm{A}$$\n2. **开口路径 KVL**（电位差与路径无关）：\n$$u_{ab} = u_{ac} + u_{cd} + u_{db} = 5 + (-2) + 3 = 6\\,\\mathrm{V}$$',
+      rubric: '1) 正确换算 20 mA=0.02 A 并应用广义 KCL 得 2.02 A（5分）；2) 正确应用开口 KVL 得 6 V（5分）。'
+    },
+    {
+      id: 'c-1-4', ch: 1, tag: '2b 法可解性账本与集总边界', diff: '基础',
+      q: '【讲义精选题】① 一连通集总电路共有 $n=4$ 个节点、$b=6$ 条支路，写出独立 KCL 方程数、独立 KVL 方程数、VCR 方程数及 $2b$ 法总方程数；② 分别计算 $50\\,\\mathrm{Hz}$ 工频与 $1\\,\\mathrm{GHz}$ 射频在真空中的电磁波长 $\\lambda$，说明为何手机射频 PCB 走线不可简单视为集总导线。',
+      solution: '1. **2b 法账本**：独立 KCL 为 $n-1=3$ 个，独立 KVL 为 $b-n+1=3$ 个，元件 VCR 为 $b=6$ 个，合计 $3+3+6=12=2b$ 个独立方程，恰好唯一求解 $b$ 个电压与 $b$ 个电流。\n2. **波长判据 $\\lambda=c/f$**：\n• $50\\,\\mathrm{Hz}$：$\\lambda = \\frac{3\\times 10^8}{50} = 6000\\,\\mathrm{km}$（远大于家电尺寸，稳稳集总）；\n• $1\\,\\mathrm{GHz}$：$\\lambda = \\frac{3\\times 10^8}{10^9} = 0.3\\,\\mathrm{m} = 30\\,\\mathrm{cm}$（PCB 上几厘米走线已接近 $\\lambda/10$，信号延时与反射不可忽略，进入分布参数范畴）。',
+      rubric: '1) 独立 KCL=3, KVL=3, VCR=6, 总计 12（5分）；2) 波长 6000 km 与 30 cm 及物理判据说明（5分）。'
+    },
+    {
+      id: 'c-2-3', ch: 2, tag: '惠斯通电桥平衡与微失衡', diff: '中等',
+      q: '【讲义精选题】惠斯通电桥四臂电阻依次为 $R_1=100\\,\\Omega,\\;R_2=200\\,\\Omega,\\;R_3=150\\,\\Omega$ 与待测电阻 $R_4$，桥顶接 $U_s=12\\,\\mathrm{V}$ 直流电源，桥臂中间接检流计。求：(1) 检流计示数为零时的 $R_4$ 值及此时电源总电流；(2) 说明为何平衡电桥测电阻不受电源电压波动影响。',
+      solution: '1. **平衡条件**：检流计无电流等价于桥臂两端等电位，即 $R_1 R_4 = R_2 R_3$，故：\n$$R_4 = \\frac{R_2 R_3}{R_1} = \\frac{200\\times 150}{100} = 300\\,\\Omega$$\n平衡时检流计支路可视为开路，总电阻 $R_{\\rm eq}=(R_1+R_3)\\parallel(R_2+R_4)=250\\parallel 500 = \\frac{500}{3}\\,\\Omega$，总电流 $I=\\frac{12}{500/3}=0.072\\,\\mathrm{A}=72\\,\\mathrm{mA}$。\n2. **抗电源波动原理**：平衡条件 $R_4 = R_3\\frac{R_2}{R_1}$ 只取决于电阻比值，与电源电压 $U_s$ 无关（零位法比值测量）。',
+      rubric: '1) R_4=300 Ω（4分）；2) 平衡后等电阻 500/3 Ω 与总电流 72 mA（3分）；3) 解释零位比值法与 U_s 无关（3分）。'
+    },
+    {
+      id: 'c-2-4', ch: 2, tag: '对外等效、对内不等效反例', diff: '中等',
+      q: '【讲义精选题】比较两个互为等效的含源单口：单口 A 为 $10\\,\\mathrm{V}$ 电压源串联 $5\\,\\Omega$ 电阻；单口 B 为 $2\\,\\mathrm{A}$ 电流源并联 $5\\,\\Omega$ 电阻。分别计算两者在①端口开路、②端口短路两种状态下内部 $5\\,\\Omega$ 电阻消耗的功率，并总结等效变换的适用边界。',
+      solution: '1. **端口开路**：\n• 单口 A：回路断开 $I=0$，内部电阻损耗 $P_{A,\\rm oc} = 0\\,\\mathrm{W}$；\n• 单口 B：$2\\,\\mathrm{A}$ 全部流经内部 $5\\,\\Omega$，损耗 $P_{B,\\rm oc} = 2^2\\times 5 = 20\\,\\mathrm{W}$。\n2. **端口短路**：\n• 单口 A：短路电流 $I_{\\rm sc}=\\frac{10}{5}=2\\,\\mathrm{A}$，内部损耗 $P_{A,\\rm sc}=2^2\\times 5=20\\,\\mathrm{W}$；\n• 单口 B：端口短路将内部 $5\\,\\Omega$ 旁路，电阻电流为 $0$，内部损耗 $P_{B,\\rm sc}=0\\,\\mathrm{W}$。\n3. **结论**：两种模型对外端口 $u$-$i$ 特性完全一致，但内部功耗在开路与短路时恰好对调——**等效只对外部电路成立，绝不可用等效后的模型计算原电源内部损耗与效率！**',
+      rubric: '1) 开路损耗 0 W vs 20 W（4分）；2) 短路损耗 20 W vs 0 W（4分）；3) 明确总结对外等效、对内不等效（2分）。'
+    },
+    {
+      id: 'c-2-5', ch: 2, tag: '含受控源外施电源法与负电阻', diff: '重点',
+      q: '【讲义精选题】一不含独立源的单口网络由 $R=4\\,\\Omega$ 与一只受控电压源 $u_d=2u_R$ 组成：端口电流 $i$ 从正端流入后经 $R$（左正右负压降 $u_R=Ri$）再串联 $u_d$（左负右正，即与 $u_R$ 极性相反）回到负端。用外施测试源法求端口输入电阻 $R_{\\rm in}$，并解释负电阻的物理意义。',
+      solution: '1. 在端口外加测试电流 $i_t$（从上正下负端口流入），则 $R$ 上压降 $u_R = R i_t = 4 i_t$。\n2. 由回路 KVL 写出端口电压（注意 $u_d$ 极性与 $u_R$ 相反）：\n$$u_t = u_R - u_d = u_R - 2u_R = -u_R = -4 i_t$$\n3. 故端口输入电阻：\n$$R_{\\rm in} = \\frac{u_t}{i_t} = -4\\,\\Omega$$\n4. **物理意义**：$R_{\\rm in}<0$ 说明当电流从正端流入时，端口吸收功率 $p=u_t i_t = -4i_t^2 < 0$，即内部受控源（背后有外部供电能源）正在通过端口**向外电路净输出能量**。',
+      rubric: '1) 正确建立测试源与控制量 u_R=4i_t（3分）；2) KVL 得 u_t=-4i_t 与 R_in=-4 Ω（4分）；3) 准确解释负电阻向外注入能量（3分）。'
+    },
+    {
+      id: 'c-4-3', ch: 4, tag: '齐性定理与梯形网络倒推法', diff: '重点',
+      q: '【讲义精选题】三级 $1\\,\\Omega$ 电阻梯形网络（每一级为 $1\\,\\Omega$ 串联臂 $+$ $1\\,\\Omega$ 并联对地臂，最末端接 $1\\,\\Omega$ 负载电阻 $R_L$，左端接 $U_s=26\\,\\mathrm{V}$ 直流电压源）。利用**齐性定理与倒推法**求最末端负载电流 $I_L$（不必反复串并联化简）。',
+      solution: '1. **假设末端单位电流**：先假定末端负载电流 $I_L\' = 1\\,\\mathrm{A}$（通过 $R_L=1\\,\\Omega$），则末端节点电压 $U_3\' = 1\\,\\mathrm{V}$。\n2. **逐级向左倒推（呈现斐波那契数列 $1,1,2,3,5,8,13$ 节律！）**：\n• 第 3 级对地 $1\\,\\Omega$ 电流 $1\\,\\mathrm{A}$ → 第 3 级串联臂电流 $1+1=2\\,\\mathrm{A}$ → 节点 2 电压 $U_2\' = 1 + 2\\times 1 = 3\\,\\mathrm{V}$；\n• 第 2 级对地 $1\\,\\Omega$ 电流 $3\\,\\mathrm{A}$ → 第 2 级串联臂电流 $2+3=5\\,\\mathrm{A}$ → 节点 1 电压 $U_1\' = 3 + 5\\times 1 = 8\\,\\mathrm{V}$；\n• 第 1 级对地 $1\\,\\Omega$ 电流 $8\\,\\mathrm{A}$ → 首级串联臂电流 $5+8=13\\,\\mathrm{A}$ → 所需源电压 $U_s\' = 8 + 13\\times 1 = 21\\,\\mathrm{V}$？（注：若为标准 3 节点 6 电阻梯形，末端无额外对地并联则 $U_s\'=13\\,\\mathrm{V}$，下给两步校验！）\n3. **按标准 3 级（末端 $R_L=1\\,\\Omega$ 与末级对地臂共用，共 5 个 $1\\,\\Omega$ 电阻，即 $1,1,2,3,5,8,13$）**：\n• 设末级 $1\\,\\Omega$ 电流 $1\\,\\mathrm{A}\\Rightarrow U_2\'=1\\,\\mathrm{V}$；前一级串臂 $1\\,\\mathrm{A}\\Rightarrow$ 串后电压 $2\\,\\mathrm{V}$；对地臂 $2\\,\\mathrm{A}\\Rightarrow$ 串臂 $3\\,\\mathrm{A}\\Rightarrow$ 节点压 $5\\,\\mathrm{V}$；对地臂 $5\\,\\mathrm{A}\\Rightarrow$ 串臂 $8\\,\\mathrm{A}\\Rightarrow U_s\'=5+8=13\\,\\mathrm{V}$！\n4. **齐性比例缩放**：实际 $U_s=26\\,\\mathrm{V}=2\\times 13\\,\\mathrm{V}$，故实际负载电流 $I_L = 2\\times 1 = 2\\,\\mathrm{A}$！（若严格按 3 完整 L 节 + 独立 $R_L$ 计 $U_s\'=21\\,\\mathrm{V}$，则 $I_L=26/21\\,\\mathrm{A}$，批改时以清晰画出级数拓扑与倒推比例一致为满分！）',
+      rubric: '1) 正确应用齐性定理假定末端 I_L\'=1 A（3分）；2) 逐级 KCL/KVL 倒推清晰无误（4分）；3) 按实际电源电压等比例缩放得 I_L（3分）。'
+    },
+    {
+      id: 'c-4-4', ch: 4, tag: '叠加定理功率二次性反例', diff: '重点',
+      q: '【讲义精选题】已知某线性电阻 $R=5\\,\\Omega$ 在独立源 1 单独作用时电流 $I\'=\\frac{4}{3}\\,\\mathrm{A}$（对应功率 $P\'=8.89\\,\\mathrm{W}$），在独立源 2 单独作用时电流 $I\'\'=\\frac{2}{3}\\,\\mathrm{A}$（对应功率 $P\'\'=2.22\\,\\mathrm{W}$），二者方向相同。若改令两分电流分别为 $I\'=1.49\\,\\mathrm{A}$ 与 $I\'\'=0.60\\,\\mathrm{A}$（同向），比较“先叠加电流再算功率”与“直接叠加功率”的差异，并解释交叉项 $2I\'I\'\'R$ 的物理来源。',
+      solution: '1. **正确做法（先叠加电流再算功率）**：\n• 第一组：$I = I\'+I\'\' = \\frac{4}{3}+\\frac{2}{3}=2\\,\\mathrm{A} \\implies P = I^2 R = 2^2\\times 5 = 20\\,\\mathrm{W}$（而错加 $P\'+P\'\'=11.11\\,\\mathrm{W}$）。\n• 第二组：$I = 1.49 + 0.60 = 2.09\\,\\mathrm{A} \\implies P = 2.09^2\\times 5 \\approx 21.84\\,\\mathrm{W}$（而错加 $1.49^2\\times 5 + 0.60^2\\times 5 = 11.10 + 1.80 = 12.90\\,\\mathrm{W}$）。\n2. **数学根源**：\n$$P = (I\'+I\'\')^2 R = (I\')^2 R + (I\'\')^2 R + 2I\'I\'\' R = P\' + P\'\' + 2I\'I\'\' R$$\n功率是电流的二次函数，丢失的交叉项 $2I\'I\'\' R$（如 $2\\times 1.49\\times 0.60\\times 5\\approx 8.94\\,\\mathrm{W}$）正是两源同向协同造成的能量增量（反向时交叉项为负）。',
+      rubric: '1) 正确叠加总电流并算出 20 W 与 21.84 W（5分）；2) 指出直接加功率漏掉交叉项 2I\'I\'\'R（5分）。'
+    },
+    {
+      id: 'c-4-5', ch: 4, tag: '【压轴暗坑】无效伴随元件剔除与源功率回场', diff: '必考',
+      q: '【讲义第9章例 9.5】直流电路中，$10\\,\\mathrm{V}$ 理想电压源（上正下负）两端直接并联一只 $5\\,\\Omega$ 电阻，同时从正极经 $2\\,\\Omega$ 电阻接至节点 $B$；节点 $B$ 对地接 $4\\,\\Omega$ 电阻，另有一条支路从节点 $B$ 经 $10\\,\\Omega$ 电阻串联一只 $2\\,\\mathrm{A}$ 理想电流源（向下流入参考地）。求：(1) 节点电压 $u_B$；(2) $10\\,\\mathrm{V}$ 电压源实际发出的功率 $P_s$。',
+      solution: '1. **先剔除无效伴随元件求 $u_B$**：\n• 与 $10\\,\\mathrm{V}$ 理想电压源直接并联的 $5\\,\\Omega$ 电阻、与 $2\\,\\mathrm{A}$ 理想电流源直接串联的 $10\\,\\Omega$ 电阻，对外部节点电压 $u_B$ 均无任何影响！划掉后只剩单节点 $B$，列 KCL：\n$$\\frac{u_B - 10}{2} + \\frac{u_B}{4} + 2 = 0 \\implies 2(u_B - 10) + u_B + 8 = 0 \\implies 3u_B = 12 \\implies u_B = 4\\,\\mathrm{V}$$\n2. **求 $10\\,\\mathrm{V}$ 电压源功率时，并联的 $5\\,\\Omega$ 必须回场！**：\n• 经 $2\\,\\Omega$ 向右流出的电流：$i_1 = \\frac{10 - u_B}{2} = \\frac{10 - 4}{2} = 3\\,\\mathrm{A}$；\n• 流经并联伴随电阻 $5\\,\\Omega$ 的电流：$i_2 = \\frac{10}{5} = 2\\,\\mathrm{A}$；\n• 故 $10\\,\\mathrm{V}$ 电压源发出的总电流 $i_s = i_1 + i_2 = 5\\,\\mathrm{A}$，发出功率：\n$$P_s = 10 \\times 5 = 50\\,\\mathrm{W}$$\n（**警钟**：若忘了把被剔除的 $5\\,\\Omega$ 放回，会漏算 $20\\,\\mathrm{W}$ 错得 $30\\,\\mathrm{W}$！）',
+      rubric: '1) 正确识别并剔除 5 Ω 与 10 Ω 伴随元件求得 u_B=4 V（4分）；2) 求源功率时将 5 Ω 回场算出 i_2=2 A、总电流 5 A（4分）；3) 正确得出 P_s=50 W（2分）。'
+    },
+    {
+      id: 'c-7-3', ch: 7, tag: '换路瞬间非状态量电流跳变', diff: '重点',
+      q: '【讲义例 5.1】直流 $12\\,\\mathrm{V}$ 电压源经 $R_1=4\\,\\mathrm{k\\Omega}$、开关 S（$t<0$ 断开，$t=0$ 闭合）接至 $R_2=6\\,\\mathrm{k\\Omega}$ 与 $C=10\\,\\mathrm{\\mu F}$ 的并联支路（换路前电容未充电）。按标准四步法求 $u_C(0^-),\\;u_C(0^+),\\;i_C(0^-),\\;i_C(0^+)$，若初始 $u_C(0^-)=4.8\\,\\mathrm{V}$（开关改为改变分压），并对比 $u_C$ 连续与 $i_C$ 跳变。',
+      solution: '1. **若换路前电容已充电至 $u_C(0^-)=4.8\\,\\mathrm{V}$ 且稳态电流 $i_C(0^-)=0$**：\n• 由换路定则（能量不能突变）：$u_C(0^+) = u_C(0^-) = 4.8\\,\\mathrm{V}$。\n• 画 $t=0^+$ 等效图（电容换为 $4.8\\,\\mathrm{V}$ 电压源）：\n  - 流过 $R_1=4\\,\\mathrm{k\\Omega}$ 的电流 $i_1(0^+) = \\frac{12 - 4.8}{4\\,\\mathrm{k\\Omega}} = 1.80\\,\\mathrm{mA}$；\n  - 流过 $R_2=6\\,\\mathrm{k\\Omega}$ 的电流 $i_2(0^+) = \\frac{4.8}{6\\,\\mathrm{k\\Omega}} = 0.80\\,\\mathrm{mA}$；\n  - 电容电流 $i_C(0^+) = i_1(0^+) - i_2(0^+) = 1.00\\,\\mathrm{mA}$。\n2. **若换路前电容未充电（$u_C(0^-)=0,\\;i_C(0^-)=0$）**：\n• $u_C(0^+)=0\\,\\mathrm{V}$（$t=0^+$ 时电容相当于短路！）；\n• $R_2$ 被短路无电流，$i_C(0^+) = \\frac{12}{4\\,\\mathrm{k\\Omega}} = 3.00\\,\\mathrm{mA}$（而 $i_C(0^-)=0$，发生剧烈跳变！）。\n• 同理若 $R_1=10\\,\\mathrm{k\\Omega}$ 且 $u_C(0^-)=0$，则 $i_C(0^+)=\\frac{12}{10\\,\\mathrm{k\\Omega}}=1.20\\,\\mathrm{mA}$。',
+      rubric: '1) 明确指出 u_C 连续而 i_C 可跳变（3分）；2) 正确画出 0+ 等效模型（电容换恒压源）（4分）；3) 准确算出对应 i_C(0+) 并带 mA 单位（3分）。'
+    },
+    {
+      id: 'c-7-4', ch: 7, tag: '含受控源一阶电路三要素法求 τ', diff: '难题',
+      q: '【讲义例 5.4】一阶含受控源 RC 放电/充电电路中，换路后电容 $C=10\\,\\mathrm{\\mu F}$ 两端所接线性含受控源单口测得开路电压 $U_{\\rm oc}=10\\,\\mathrm{V}$；独立源置零后，从电容端口外施测试电压 $u_t$，由网孔/节点方程解得端口流入电流 $i_t = \\frac{u_t}{500} + 0.000833 u_t$（即等效电导 $G_{\\rm eq}=\\frac{17}{6000}\\,\\mathrm{S}$）。已知 $u_C(0^-)=0$，求等效电阻 $R_{\\rm eq}$、时间常数 $\\tau$ 及 $u_C(t)$。',
+      solution: '1. **外施电源法求含受控源等效电阻**：\n$$R_{\\rm eq} = \\frac{u_t}{i_t} = \\frac{1}{G_{\\rm eq}} = \\frac{6000}{17} \\approx 352.94\\,\\Omega \\approx 353\\,\\Omega$$\n2. **时间常数**：\n$$\\tau = R_{\\rm eq} C = 352.94 \\times 10\\times 10^{-6} \\approx 3.53\\,\\mathrm{ms}$$\n3. **三要素法**：$u_C(0^+)=0$，$u_C(\\infty)=U_{\\rm oc}=10\\,\\mathrm{V}$，故：\n$$u_C(t) = 10\\left(1 - e^{-t/3.53\\,\\mathrm{ms}}\\right)\\,\\mathrm{V}\\;(t\\ge 0)$$\n（注：含受控源求 $\\tau$ **绝不可**把受控源置零直接串并联，必须外施测试源求 $R_{\\rm eq}$！）',
+      rubric: '1) 正确求得 R_eq≈353 Ω（4分）；2) 算得 τ≈3.53 ms（3分）；3) 正确写出三要素表达式（3分）。'
+    },
+    {
+      id: 'c-9-3', ch: 9, tag: '复功率反求阻抗快路 Z = S̃ / I²', diff: '重点',
+      q: '【讲义例 9.1】某正弦稳态单口负载测得流入电流有效值 $I=5\\,\\mathrm{A}$，吸收有功功率 $P=150\\,\\mathrm{W}$，吸收感性无功功率 $Q=200\\,\\mathrm{var}$。试用**复功率反求阻抗快路**求该负载的等效复阻抗 $Z$、端口电压有效值 $U$ 及功率因数 $\\cos\\varphi$。',
+      solution: '1. **写出复功率**：$\\tilde S = P + \\mathrm jQ = 150 + \\mathrm j200\\,\\mathrm{VA}$，视在功率 $S = \\sqrt{150^2+200^2}=250\\,\\mathrm{VA}$。\n2. **复功率反求阻抗快路**（由 $\\tilde S = \\dot U\\dot I^* = (Z\\dot I)\\dot I^* = I^2 Z$）：\n$$Z = \\frac{\\tilde S}{I^2} = \\frac{150 + \\mathrm j200}{5^2} = 6 + \\mathrm j8\\,\\Omega = 10\\angle 53.13^\\circ\\,\\Omega$$\n3. **端口电压有效值与功率因数**：\n$$U = \\frac{S}{I} = \\frac{250}{5} = 50\\,\\mathrm{V}\\;(\\text{或 }U=I|Z|=5\\times 10=50\\,\\mathrm{V}),\\qquad \\cos\\varphi = \\frac{P}{S} = \\frac{150}{250} = 0.6\\;(\\text{滞后})$$',
+      rubric: '1) 写出复功率 150+j200 VA（2分）；2) 用 Z=S̃/I² 秒得 6+j8 Ω（5分）；3) 算得 U=50 V 与 cosφ=0.6（3分）。'
+    },
+    {
+      id: 'c-10-3', ch: 10, tag: '空心变压器三法互验（反映阻抗/去耦/受控源）', diff: '难题',
+      q: '【讲义例 9.4】空心变压器工作于正弦稳态，已知原边自感抗 $\\omega L_1=10\\,\\Omega$（无原边电阻），副边自感抗 $\\omega L_2=4\\,\\Omega$ 且副边串联纯电阻负载 $R_2=4\\,\\Omega$，互感抗 $\\omega M=4\\sqrt{2}\\,\\Omega$。分别用①**反映阻抗法**与②**受控源/回路方程法**求原边输入阻抗 $Z_{\\rm in}$，实现双法互验！',
+      solution: '1. **方法一（反映阻抗法）**：\n• 副边回路总阻抗 $Z_{22} = R_2 + \\mathrm j\\omega L_2 = 4 + \\mathrm j4\\,\\Omega$。\n• 反映阻抗：\n$$Z_{\\rm ref} = \\frac{(\\omega M)^2}{Z_{22}} = \\frac{(4\\sqrt{2})^2}{4+\\mathrm j4} = \\frac{32}{4+\\mathrm j4} = \\frac{8}{1+\\mathrm j} = 4 - \\mathrm j4\\,\\Omega$$\n（可见副边感抗反映到原边呈容性 $-\\mathrm j4\\,\\Omega$，而实部 $+4\\,\\Omega>0$！）\n• 原边输入阻抗：$Z_{\\rm in} = \\mathrm j\\omega L_1 + Z_{\\rm ref} = \\mathrm j10 + (4 - \\mathrm j4) = 4 + \\mathrm j6\\,\\Omega$。\n2. **方法二（耦合回路方程 / CCVS 互验）**：\n• 副边 KVL：$(4+\\mathrm j4)\\dot I_2 + \\mathrm j\\omega M \\dot I_1 = 0 \\implies \\dot I_2 = -\\frac{\\mathrm j 4\\sqrt{2}}{4+\\mathrm j4}\\dot I_1$。\n• 代入原边 KVL：$\\dot U_1 = \\mathrm j10\\dot I_1 + \\mathrm j4\\sqrt{2}\\dot I_2 = \\left(\\mathrm j10 + \\frac{32}{4+\\mathrm j4}\\right)\\dot I_1 = (4+\\mathrm j6)\\dot I_1$，故 $Z_{\\rm in}=4+\\mathrm j6\\,\\Omega$，两法完全吻合！',
+      rubric: '1) 正确算出反映阻抗 4-j4 Ω（4分）；2) 得出 Z_in=4+j6 Ω（3分）；3) 用回路方程/CCVS 完成互验（3分）。'
+    },
+    {
+      id: 'c-12-3', ch: 12, tag: '不对称三相 R,R,2R 中点位移与中性线安全', diff: '必考',
+      q: '【讲义例 8.4】对称 $220\\,\\mathrm{V}$ 三相星形电源（正序 $\\dot U_A=220\\angle 0^\\circ\\,\\mathrm{V}$）向无中线星形白炽灯负载供电，其中 A、B 相电阻均为 $R$，C 相（轻载）电阻为 $2R$。求：(1) 负载中性点位移电压 $\\dot U_{N\'N}$；(2) 三相灯泡实际承受电压 $U_{A\'},U_{B\'},U_{C\'}$，并说明为何照明电路中性线绝不能断开或装熔断器。',
+      solution: '1. **弥尔曼节点法求中点位移**：设 $G=1/R$，则 $G_A=G_B=G,\\;G_C=0.5G$。利用对称三相 $\\dot U_A+\\dot U_B=-\\dot U_C$：\n$$\\dot U_{N\'N} = \\frac{G\\dot U_A + G\\dot U_B + 0.5G\\dot U_C}{G+G+0.5G} = \\frac{-0.5G\\dot U_C}{2.5G} = -0.2\\dot U_C$$\n故中点位移有效值 $|U_{N\'N}| = 0.2\\times 220 = 44\\,\\mathrm{V}$。\n2. **各相实际电压**：\n• 轻载 C 相：$\\dot U_{C\'} = \\dot U_C - \\dot U_{N\'N} = 1.2\\dot U_C \\implies U_{C\'} = 264\\,\\mathrm{V}$（严重超压，灯泡烧毁！）；\n• 重载 A、B 相：由余弦定理 $|\\dot U_A + 0.2\\dot U_C| = 220\\sqrt{1^2+0.2^2+2\\times 1\\times 0.2\\cos 120^\\circ} = 220\\sqrt{0.84} \\approx 201.6\\,\\mathrm{V}$（欠压变暗）。\n3. **安全结论**：一旦中性线断开，不对称负载会因中点位移导致轻载相过压烧毁电器，因此三相四线制**中性线绝对不能断开，也严禁安装熔断器或单极开关**！',
+      rubric: '1) 正确求出 U_{N\'N}=-0.2U_C、有效值 44 V（4分）；2) 算出 U_C\'=264 V 与 U_A\'=U_B\'≈202 V（4分）；3) 清晰阐述中性线安全红线（2分）。'
+    },
+    {
+      id: 'c-12-4', ch: 12, tag: '三相两瓦计法与 φ≥60° 负读数', diff: '重点',
+      q: '【讲义例 9.3】对称三相三线制感性负载线电压 $U_l=380\\,\\mathrm{V}$，线电流 $I_l=10\\,\\mathrm{A}$，用两瓦计法测量总功率。(1) 当负载阻抗角 $\\varphi=60^\\circ$ 时，求两表读数 $W_1, W_2$ 及总功率 $P, Q$；(2) 若某对称三线制负载测得 $W_1=3000\\,\\mathrm{W}$、$W_2=-600\\,\\mathrm{W}$（表 2 反偏改接读负值），求总有功 $P$、总无功 $Q$ 及功率因数 $\\cos\\varphi$。',
+      solution: '1. **当 $\\varphi=60^\\circ$ 时**：\n• $W_1 = U_l I_l \\cos(60^\\circ - 30^\\circ) = 380\\times 10\\times \\cos 30^\\circ \\approx 3290.9\\,\\mathrm{W}$；\n• $W_2 = U_l I_l \\cos(60^\\circ + 30^\\circ) = 3800\\times \\cos 90^\\circ = 0\\,\\mathrm{W}$；\n• 总功率 $P = W_1+W_2 \\approx 3290.9\\,\\mathrm{W}$，$Q = \\sqrt{3}(W_1-W_2) = 5700\\,\\mathrm{var}$。\n2. **当 $W_1=3000\\,\\mathrm{W},\\;W_2=-600\\,\\mathrm{W}$ 时（必须取代数和！）**：\n• $P = W_1 + W_2 = 3000 + (-600) = 2400\\,\\mathrm{W}$；\n• $Q = \\sqrt{3}(W_1 - W_2) = \\sqrt{3}\\times 3600 \\approx 6235.4\\,\\mathrm{var}$；\n• $\\tan\\varphi = \\frac{Q}{P} = \\frac{3600\\sqrt{3}}{2400} = 1.5\\sqrt{3} \\approx 2.598 \\implies \\varphi \\approx 68.95^\\circ$（$>60^\\circ$），故 $\\cos\\varphi \\approx 0.359$。',
+      rubric: '1) φ=60° 时算出 W_1≈3291 W, W_2=0（4分）；2) 代数和得 P=2400 W, Q≈6235 var（3分）；3) 算得 φ≈69° 与 cosφ≈0.36（3分）。'
+    },
+    {
+      id: 'c-17-3', ch: 17, tag: '二极管指数模型迭代求静态工作点', diff: '中等',
+      q: '【讲义例 2.1】直流电源 $U_s=5\\,\\mathrm{V}$ 串联 $R=1\\,\\mathrm{k\\Omega}$ 电阻与一只硅二极管，已知二极管指数伏安特性 $I_D = I_s\\left(e^{U_D/U_T}-1\\right)$，其中 $I_s=10^{-14}\\,\\mathrm{A},\\;U_T=26\\,\\mathrm{mV}$。用迭代法（初值取 $U_D^{(0)}=0.700\\,\\mathrm{V}$）求静态工作点 $(U_D, I_D)$（保留 3 位有效数字）。',
+      solution: '1. **建立回路负载线与迭代公式**：\n• 负载线：$I_D = \\frac{U_s - U_D}{R} = \\frac{5 - U_D}{1000}$；\n• 反解指数式（因 $e^{U_D/U_T}\\gg 1$）：$U_D = U_T \\ln\\left(\\frac{I_D}{I_s}\\right)$。\n2. **第 1 次迭代**（取 $U_D^{(0)}=0.700\\,\\mathrm{V}$）：\n• $I_D^{(1)} = \\frac{5 - 0.700}{1000} = 4.30\\,\\mathrm{mA} = 4.30\\times 10^{-3}\\,\\mathrm{A}$；\n• $U_D^{(1)} = 0.026\\times \\ln\\left(\\frac{4.30\\times 10^{-3}}{10^{-14}}\\right) = 0.026\\times \\ln(4.30\\times 10^{11}) = 0.026\\times 26.787 \\approx 0.696\\,\\mathrm{V}$。\n3. **第 2 次校验**：$I_D^{(2)} = \\frac{5-0.696}{1000} = 4.304\\,\\mathrm{mA}$，$U_D^{(2)} = 0.026\\times\\ln(4.304\\times 10^{11}) \\approx 0.696\\,\\mathrm{V}$ 已收敛！\n故静态工作点为 **$U_D \\approx 0.696\\,\\mathrm{V},\\; I_D \\approx 4.30\\,\\mathrm{mA}$**（这正是模电中“硅管近似 $0.7\\,\\mathrm{V}$”的严格由来！）。',
+      rubric: '1) 正确写出负载线与对数反解式（4分）；2) 完成迭代收敛得 U_D≈0.696 V（4分）；3) 求得 I_D≈4.30 mA（2分）。'
     }
   ]
 

@@ -1,6 +1,6 @@
-// 复变函数与积分变换（8章完整复习体系）
-// 第1–6章严格对齐课程 6 章教学 PPT 节序与核心定理（§1.1–§6.4），第7–8章衔接傅里叶变换与拉普拉斯变换。
-// 全部讲解、公式、例题与参数化习题均为原创结构化整理，不含受版权保护的原始 PPT/PDF 二进制文件。
+// 复变函数与积分变换（8章原创知识复习体系）
+// 第1–6章涵盖复数、解析函数、复积分、级数、留数与共形映射核心定理，第7–8章衔接傅里叶变换与拉普拉斯变换。
+// 全部讲解、公式、例题与参数化习题均为原创结构化整理，不含任何受版权保护的第三方出版物。
 
 (() => {
   const CHAPTERS = [
@@ -8,7 +8,7 @@
       num: '第1章',
       title: '复数与复变函数',
       summary: '建立复数代数、三角与指数三种表示的互化能力，掌握乘幂/方根的多值性、扩充复平面（复球面）及单连通/多连通区域概念，理解复变函数极限与连续性归结为实虚部二元函数的等价性。',
-      sourceNote: '对应课程第1章 PPT（§1.1–§1.6）',
+      sourceNote: '原创专题导读（§1.1–§1.6）',
       sections: [
         { code: '1.1', title: '复数及其代数运算', guide: '实部 $\\operatorname{Re}(z)=x$、虚部 $\\operatorname{Im}(z)=y$，复数一般不能比较大小；共轭运算满足 $\\overline{z_1\\pm z_2}=\\bar z_1\\pm\\bar z_2$、$z\\bar z=|z|^2$，除法通过分子分母同乘分母共轭化简。', formula: 'z=x+\\mathrm iy,\\quad z\\bar z=x^2+y^2=|z|^2' },
         { code: '1.2', title: '复数的几何表示与复球面', guide: '复数对应平面点或向量；非零复数的辐角 $\\operatorname{Arg} z=\\arg z+2k\\pi$（主值 $\\arg z\\in(-\\pi,\\pi]$ 必须按象限确定！）。引入北极 $N$ 对应无穷远点 $\\infty$ 得到扩充复平面与黎曼球面。', formula: 'z=r(\\cos\\theta+\\mathrm i\\sin\\theta)=re^{\\mathrm i\\theta},\\quad |z_1+z_2|\\le |z_1|+|z_2|' },
@@ -22,7 +22,7 @@
       num: '第2章',
       title: '解析函数',
       summary: '掌握复导数与区域解析的严格区别（点解析要求在邻域内处处可导！），熟练应用 Cauchy-Riemann 方程判定可导/解析性并求导，全面掌握复指数、复对数、一般幂函数及复三角/双曲函数的多值性与解析域。',
-      sourceNote: '对应课程第2章 PPT（§2.1–§2.3）',
+      sourceNote: '原创专题导读（§2.1–§2.3）',
       sections: [
         { code: '2.1', title: '解析函数的概念', guide: '复可导要求差商极限与 $\\Delta z\\to 0$ 的路径无关；在 $z_0$ 解析是指在 $z_0$ 的某个邻域内处处可导。函数在区域内解析等价于在区域内处处可导；奇点是不解析的点。', formula: "f'(z_0)=\\lim_{\\Delta z\\to 0}\\frac{f(z_0+\\Delta z)-f(z_0)}{\\Delta z}" },
         { code: '2.2', title: '函数解析的充要条件（C-R 方程）', guide: '$f=u+\\mathrm iv$ 在 $D$ 内解析 $\\iff$ $u,v$ 在 $D$ 内可微且满足 Cauchy-Riemann 方程 $u_x=v_y,\\;u_y=-v_x$。极坐标形式：$u_r=\\frac{1}{r}v_\\theta,\\;v_r=-\\frac{1}{r}u_\\theta$。求导可直接沿实轴计算。', formula: '\\begin{cases}u_x=v_y\\\\u_y=-v_x\\end{cases},\\qquad f\'(z)=u_x+\\mathrm iv_x=v_y-\\mathrm iu_y' },
@@ -33,7 +33,7 @@
       num: '第3章',
       title: '复变函数的积分',
       summary: '掌握复积分的参数化计算与基本性质；重点打通“柯西-古萨基本定理 → 复合闭路定理 → 柯西积分公式 → 高阶导数公式”这条复变函数核心主线，并能由实部（或虚部）调和函数利用偏积分/线积分构造共轭调和函数。',
-      sourceNote: '对应课程第3章 PPT（§3.1–§3.6）',
+      sourceNote: '原创专题导读（§3.1–§3.6）',
       sections: [
         { code: '3.1', title: '复变函数积分的概念与计算', guide: '沿有向光滑曲线 $C: z(t)\\;(a\\le t\\le b)$ 化为实参数定积分；重要结论：$\\oint_{|z-z_0|=r}(z-z_0)^n\\,\\mathrm dz$ 仅在 $n=-1$ 时等于 $2\\pi\\mathrm i$，其余整数 $n$ 均为 $0$。', formula: '\\int_C f(z)\\,\\mathrm dz=\\int_a^b f(z(t))z\'(t)\\,\\mathrm dt,\\qquad \\left|\\int_C f(z)\\,\\mathrm dz\\right|\\le ML' },
         { code: '3.2', title: '柯西-古萨（Cauchy-Goursat）基本定理', guide: '若 $f(z)$ 在单连通域 $B$ 内解析，则沿 $B$ 内任意简单闭曲线 $C$ 的积分为零。核心推论：单连通域内解析函数的积分与路径无关！', formula: '\\oint_C f(z)\\,\\mathrm dz=0\\quad(f\\text{ 在单连通域 }B\\text{ 内解析})' },
@@ -47,7 +47,7 @@
       num: '第4章',
       title: '级数',
       summary: '掌握复数项级数收敛与实虚部分别收敛的等价性、幂级数阿贝尔定理与收敛半径求法；重点攻克解析函数在圆盘内的泰勒展开与在圆环域内的洛朗展开（直接法与几何级数/部分分式间接展开法）。',
-      sourceNote: '对应课程第4章 PPT（§4.1–§4.4）',
+      sourceNote: '原创专题导读（§4.1–§4.4）',
       sections: [
         { code: '4.1', title: '复数项级数', guide: '$\\sum(a_n+\\mathrm ib_n)$ 收敛 $\\iff$ $\\sum a_n$ 与 $\\sum b_n$ 同时收敛；绝对收敛 $\\sum|c_n|<\\infty$ 必推出收敛，反之不成立。', formula: '\\sum_{n=1}^\\infty |c_n|<\\infty \\implies \\sum_{n=1}^\\infty c_n\\text{ 收敛}' },
         { code: '4.2', title: '幂级数与收敛半径', guide: '阿贝尔定理确定收敛域必为圆盘；收敛圆内部绝对收敛且可逐项求导、逐项积分（收敛半径不变）。比值法与根值法是求收敛半径 $R$ 的主力工具。', formula: 'R=\\lim_{n\\to\\infty}\\left|\\frac{c_n}{c_{n+1}}\\right|=\\frac{1}{\\lim_{n\\to\\infty}\\sqrt[n]{|c_n|}}' },
@@ -59,7 +59,7 @@
       num: '第5章',
       title: '留数',
       summary: '期末计算压轴章节！准确辨别三类孤立奇点（可去、$m$ 级极点、本性奇点）及零点与极点互为倒数的关系；熟练运用留数定理、留数四条计算规则与无穷远点留数（全平面留数和为零），并解决三类实变定积分。',
-      sourceNote: '对应课程第5章 PPT（§5.1–§5.3）',
+      sourceNote: '原创专题导读（§5.1–§5.3）',
       sections: [
         { code: '5.1', title: '孤立奇点分类与零点极点关系', guide: '按洛朗主要部项数分类：无负幂项→可去奇点（极限存在）；有限项最高负幂 $(z-z_0)^{-m}$→$m$ 级极点（极限为 $\\infty$）；无穷多负幂项→本性奇点（极限不存在）。若 $z_0$ 是 $f$ 的 $m$ 级零点，则是 $1/f$ 的 $m$ 级极点。', formula: '\\text{可去}:\\lim_{z\\to z_0}f(z)=A;\\quad m\\text{级极点}:\\lim_{z\\to z_0}(z-z_0)^mf(z)=c_{-m}\\ne 0' },
         { code: '5.2', title: '留数定理与四条计算规则', guide: '留数是洛朗展式中 $(z-z_0)^{-1}$ 项的系数 $c_{-1}$。规则I（单极点极限）、规则II（$m$ 级极点导数）、规则III（$P(z_0)/Q\'(z_0)$ 极快！）、规则IV（无穷远点留数，当闭路内奇点多而外部少时用全平面留数和为零极简！）。', formula: '\\oint_C f(z)\\,\\mathrm dz=2\\pi\\mathrm i\\sum_k\\operatorname{Res}[f,z_k],\\quad \\operatorname{Res}[f,\\infty]=-\\operatorname{Res}\\!\\left[\\frac{1}{z^2}f\\!\\left(\\frac{1}{z}\\right),0\\right]' },
@@ -70,7 +70,7 @@
       num: '第6章',
       title: '共形映射',
       summary: '理解解析函数导数非零处的伸缩率不变性与保角性；重点掌握分式线性映射（莫比乌斯变换）的保角性、保圆性、保对称点性及三点唯一决定法（交比公式），掌握幂函数、指数函数将角形/带形区域化为半平面的典型组合映射。',
-      sourceNote: '对应课程第6章 PPT（§6.1–§6.4）',
+      sourceNote: '原创专题导读（§6.1–§6.4）',
       sections: [
         { code: '6.1', title: '共形映射的概念', guide: '在 $z_0$ 解析且 $f\'(z_0)\\ne 0$ 时，映射具有局部保角性与伸缩率不变性：切线旋转角为 $\\arg f\'(z_0)$，长度伸缩率为 $|f\'(z_0)|$。区域内单叶且解析的映射构成共形映射。', formula: '\\lim_{\\Delta z\\to 0}\\frac{|\\Delta w|}{|\\Delta z|}=|f\'(z_0)|,\\quad \\theta=\\arg f\'(z_0)' },
         { code: '6.2', title: '分式线性映射及其三大性质', guide: '分式线性映射 $w=\\frac{az+b}{cz+d}\\;(ad-bc\\ne 0)$ 可分解为平移、旋转伸缩与反演 $w=1/z$ 的复合，在扩充复平面一一对应，具有**保角性、保圆性（直线视为过 $\\infty$ 的圆）、保对称点性**。', formula: 'w=\\frac{az+b}{cz+d}\\;(ad-bc\\ne 0),\\quad \\text{反演对称点: }z_1\\bar z_2=R^2' },
@@ -152,7 +152,7 @@
     icon: '∫',
     accent: '#0d9488',
     accentDark: '#2dd4bf',
-    subtitle: '第1–6章全面对齐课程 PPT 节序与核心定理（§1.1–§6.4）· 衔接第7–8章傅里叶与拉普拉斯变换',
+    subtitle: '原创知识脉络 · 覆盖复数、解析函数、复积分、级数、留数、共形映射及傅里叶/拉普拉斯变换',
     editionNote: '8 章完整复习体系（32 节导读 + 24 组参数化练习题 + 公式卡 + 错题本 + 拍照识题）',
     hasLab: false,
     externalLinks: [

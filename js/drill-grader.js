@@ -1,12 +1,12 @@
 window.DrillGrader = (() => {
   const CUSTOM_BANK_KEY = 'study-hub-custom-drill-v1'
 
-  let tab = 'bank'        // 'bank' | 'hw369'
+  let tab = 'bank'        // 'bank'
   let chFilter = -1
   let statusFilter = 'all' // 'all' | 'todo' | 'pass' | 'retry'
-  let activeItem = null    // currently opened problem object (bank item or hw369 item)
+  let activeItem = null    // currently opened problem object
   let workImgs = []        // student's handwritten solution photos (dataUrls)
-  let refImgs = []         // optional reference problem/answer photos (for 369 hw or custom)
+  let refImgs = []         // optional extra reference photos (for custom items)
   let workText = ''
   let gradeResult = ''
   let grading = false
@@ -28,31 +28,6 @@ window.DrillGrader = (() => {
     const builtin = window.StudyDrillBank?.list(course.id) || []
     const custom = loadCustomBank().filter(x => x.course === course.id)
     return [...custom, ...builtin]
-  }
-
-  function getHw369List(course) {
-    if (course.id !== 'circuit') return []
-    const items = []
-    course.chapters.forEach((ch, chIdx) => {
-      ;(ch.hwList || []).forEach(entry => {
-        const m = entry.match(/^([\d-]+)\s*\(辅导书\s*p\.(\d+)\)$/)
-        const code = m ? m[1] : entry
-        const page = m ? Number(m[2]) : null
-        items.push({
-          id: `hw6-${code}`,
-          isHw369: true,
-          ch: chIdx,
-          code,
-          page,
-          tag: `第六版课后题 ${code}`,
-          diff: page ? `辅导书 p.${page}` : '第六版',
-          q: `**《电路》第六版 课后习题 ${code}**（对应学习辅导书第 ${page || '?'} 页）。\n\n请对照教材或辅导书完成手写推导后拍照上传；也可顺手拍下原题/解析册答案页（或从已导入的本机 PDF 直接截取第 ${page || '?'} 页）供大模型严格核对批改。`,
-          solution: page ? `本公开库不含版权解析册原文。请查阅《电路》第六版学习辅导书 **第 ${page} 页**，或点击下方「📖 从本机 PDF 截取第 ${page} 页」/「📷 拍解析册参考答案」供 AI 对照批改。` : '请对照第六版学习辅导书核对。',
-          rubric: '核对物理定理/方程列写、参考方向、符号、单位及最终数值。'
-        })
-      })
-    })
-    return items
   }
 
   function compressFile(file) {
@@ -127,13 +102,9 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
       refImgs = []
       gradeResult = ''
     }
-    if (course.id !== 'circuit' && tab === 'hw369') tab = 'bank'
-
     if (activeItem) return renderDetailView(course, cp, activeItem)
 
-    const bankAll = getProblems(course)
-    const hwAll = getHw369List(course)
-    const sourceList = tab === 'hw369' ? hwAll : bankAll
+    const sourceList = getProblems(course)
 
     const passCount = sourceList.filter(x => getStatus(cp, x.id) === 'pass').length
     const retryCount = sourceList.filter(x => getStatus(cp, x.id) === 'retry').length
@@ -152,9 +123,8 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
         <h1>📝 刷题中心与 AI 拍照批改</h1>
         <p>纸上列式推导，手机拍下你的手写解答照片（支持多页连拍），大模型严格对照标准答案与评分细则逐行批改打分，错题连同手写原图一键归档！</p>
         <div class="tools">
-          <button type="button" class="${tab === 'bank' ? 'hero-main' : ''}" onclick="window.DrillGrader.setTab('bank')">🎯 精选大题题库（${bankAll.length} 题含详解）</button>
-          ${course.id === 'circuit' ? `<button type="button" class="${tab === 'hw369' ? 'hero-main' : ''}" onclick="window.DrillGrader.setTab('hw369')">📘 第六版课后习题 369 题刷题台</button>` : ''}
-          <button type="button" onclick="document.getElementById('customDrillJson').click()">＋ 导入本机私有题库 JSON</button>
+          <button type="button" class="hero-main" onclick="window.DrillGrader.setTab('bank')">🎯 精选大题题库（${sourceList.length} 题含详解）</button>
+          <button type="button" onclick="document.getElementById('customDrillJson').click()">＋ 导入个人本机题库 JSON</button>
           <input id="customDrillJson" type="file" accept=".json,application/json" style="display:none" onchange="window.DrillGrader.importCustomBank(this.files[0]);this.value=''">
         </div>
       </section>
@@ -182,7 +152,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
         <div class="track"><i style="width:${sourceList.length ? Math.round(passCount * 100 / sourceList.length) : 0}%"></i></div>
       </section>
 
-      ${tab === 'hw369' ? renderHw369Grid(course, cp, filtered) : renderBankCards(course, cp, filtered)}
+      ${renderBankCards(course, cp, filtered)}
     `
   }
 
@@ -215,45 +185,11 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
       </div>`
   }
 
-  function renderHw369Grid(course, cp, items) {
-    const esc = window.MathRender.esc
-    if (!items.length) return '<section class="card"><p class="mut">当前筛选下暂无课后题。</p></section>'
-    // Group by chapter for crisp navigation
-    const groups = new Map()
-    for (const it of items) {
-      if (!groups.has(it.ch)) groups.set(it.ch, [])
-      groups.get(it.ch).push(it)
-    }
-    return `
-      <section class="card">
-        <p class="mut mb">点击任意题号进入该题拍照批改工作台（可联动本机已导入的第六版辅导书 PDF 一键截取对应参考答案页，或随手拍书上解析页交给 AI 对照批改）。</p>
-        ${[...groups.entries()].map(([chIdx, list]) => {
-          const ch = course.chapters[chIdx]
-          const done = list.filter(x => getStatus(cp, x.id) === 'pass').length
-          return `
-            <div class="line">
-              <div class="bar mb">
-                <strong>${esc(ch.num)} ${esc(ch.title)}</strong>
-                <small>已通过 ${done} / ${list.length}</small>
-              </div>
-              <div class="tools">
-                ${list.map(it => {
-                  const st = getStatus(cp, it.id)
-                  const cls = st === 'pass' ? 'primary' : st === 'retry' ? 'danger' : ''
-                  return `<button type="button" class="${cls}" style="padding:5px 10px;font-size:12.5px" onclick="window.DrillGrader.openItem('${esc(it.id)}')">${esc(it.code)}${st === 'pass' ? ' ✓' : st === 'retry' ? ' !' : ''}</button>`
-                }).join('')}
-              </div>
-            </div>`
-        }).join('')}
-      </section>`
-  }
-
   function renderDetailView(course, cp, item) {
     const esc = window.MathRender.esc
     const ch = course.chapters[item.ch]
     const st = getStatus(cp, item.id)
     const cfg = window.StudyStore.loadAiConfig()
-    const pdfs = window.App?.getState()?.pdfs || []
 
     return `
       <section class="card">
@@ -314,35 +250,6 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
           </div>
           <input id="drillWorkCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="window.DrillGrader.addFiles('work', this.files);this.value=''">
           <input id="drillWorkGallery" type="file" accept="image/*" multiple style="display:none" onchange="window.DrillGrader.addFiles('work', this.files);this.value=''">
-
-          ${item.isHw369 ? `
-            <div class="line mt">
-              <div class="bar">
-                <strong>📎 附加原题 / 解析册参考答案页（供 AI 精准核对）</strong>
-                <small>推荐用于第六版 369 题</small>
-              </div>
-              <div class="tools mt">
-                <button type="button" onclick="document.getElementById('drillRefCam').click()">📷 拍书上题/答案页</button>
-                <button type="button" onclick="document.getElementById('drillRefGallery').click()">🖼️ 选参考答案图</button>
-                ${(pdfs.length && item.page) ? `
-                  <select id="drillPdfSel" style="max-width:210px">
-                    ${pdfs.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
-                  </select>
-                  <button type="button" class="primary" onclick="window.DrillGrader.captureFromLocalPdf(${item.page})">📖 从本机 PDF 截第 ${item.page} 页</button>
-                ` : ''}
-              </div>
-              <input id="drillRefCam" type="file" accept="image/*" capture="environment" style="display:none" onchange="window.DrillGrader.addFiles('ref', this.files);this.value=''">
-              <input id="drillRefGallery" type="file" accept="image/*" multiple style="display:none" onchange="window.DrillGrader.addFiles('ref', this.files);this.value=''">
-              ${refImgs.length ? `
-                <div class="tools mt">
-                  ${refImgs.map((src, idx) => `
-                    <div style="position:relative;display:inline-block">
-                      <img src="${src}" alt="参考答案 ${idx + 1}" class="thumb-img" style="max-width:130px;max-height:95px" onclick="window.DrillGrader.previewDataUrl('ref', ${idx})">
-                      <button type="button" class="danger" style="position:absolute;top:2px;right:2px;padding:1px 6px;font-size:11px" onclick="window.DrillGrader.removeImg('ref', ${idx})">✕</button>
-                    </div>
-                  `).join('')}
-                </div>` : ''}
-            </div>` : ''}
 
           <div class="mt">
             <label for="drillText"><small><strong>补充文字作答或疑问（可选）</strong></small></label>
@@ -428,7 +335,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
 
   async function captureFromLocalPdf(pageNum) {
     const pdfId = document.getElementById('drillPdfSel')?.value
-    if (!pdfId) return window.App?.toast('请先在「本地教材 PDF」中导入解析册 PDF')
+    if (!pdfId) return window.App?.toast('请先在「本地 PDF 笔记」中导入个人笔记 PDF')
     try {
       window.App?.toast(`正在从本机 PDF 截取第 ${pageNum} 页…`)
       const blob = await window.StudyStore.getPdf(pdfId)
@@ -465,7 +372,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     const sysPrompt = buildGraderPrompt(course, activeItem)
     const userParts = []
     if (refImgs.length) {
-      userParts.push({ type: 'text', text: `以下前 ${refImgs.length} 张图片是本题的教材原题或解析册参考答案，请先仔细阅读作为批改标准：` })
+      userParts.push({ type: 'text', text: `以下前 ${refImgs.length} 张图片是本题的个人参考笔记，请先仔细阅读作为批改标准：` })
       for (const u of refImgs) userParts.push({ type: 'image_url', image_url: { url: u } })
     }
     userParts.push({
@@ -590,7 +497,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
 
   function findListForCurrent() {
     const course = window.App?.getCourse()
-    return tab === 'hw369' ? getHw369List(course) : getProblems(course)
+    return getProblems(course)
   }
 
   return {

@@ -6,8 +6,8 @@
  * 2. 取消底部 StudyCourses.register(...) 注释并按下方格式填写章节、公式与参数化练习题
  * 3. 在 index.html 中增加一行 <script src="./courses/linear-algebra.js"></script>
  *
- * 注意：公开仓库严禁提交受版权保护的教材 PDF 或原始 PPT 文件；
- * 仅提交原创整理的知识提纲、公式、例题、练习生成函数与公开参考链接。
+ * 注意：公开仓库严禁提交任何受版权保护的第三方出版物、扫描件或原始文件；
+ * 仅提交原创整理的知识提纲、公式、例题、练习生成函数与公开授权链接。
  */
 
 const TEMPLATE_COURSE = {
@@ -17,8 +17,8 @@ const TEMPLATE_COURSE = {
   icon: '📐',
   accent: '#ea580c',
   accentDark: '#fb923c',
-  subtitle: '在此填写主教材版本与课程定位说明',
-  editionNote: '参考教材与来源说明',
+  subtitle: '在此填写课程定位与核心脉络说明',
+  editionNote: '原创整理与公开致谢来源说明',
   externalLinks: [
     // { label: '推荐课程笔记', url: 'https://...' }
   ],
@@ -30,16 +30,14 @@ const TEMPLATE_COURSE = {
       num: '第1章',
       title: '行列式与矩阵（示例）',
       summary: '本章核心主线与学习建议。',
-      sourceNote: '来源标注（如：同济第七版第1章）',
+      sourceNote: '原创结构化导读',
       notesUrl: '',
-      hwNote: '课后重点题号示例：1-1, 1-3, 1-5',
       sections: [
         {
           code: '1.1',
           title: '二阶与三阶行列式',
           guide: '掌握对角线法则与排列逆序数定义。',
           formula: '\\det(A) = a_{11}a_{22} - a_{12}a_{21}',
-          ref5: '',
           notesUrl: ''
         }
       ]

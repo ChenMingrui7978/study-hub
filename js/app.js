@@ -150,6 +150,7 @@ window.App = (() => {
     const navItems = [
       { id: 'overview', label: '学习总览', icon: '🏠' },
       { id: 'chapters', label: '章节学习', icon: '📚', pill: `${c.chapters.length}章` },
+      ...(c.id === 'circuit' ? [{ id: 'sprint', label: '考前避坑专题', icon: '🔥', pill: '22坑' }] : []),
       { id: 'formulas', label: '公式手册', icon: '∑' },
       ...(c.hasLab ? [{ id: 'lab', label: '电路实验室', icon: '🔬', pill: '14' }] : []),
       { id: 'drill', label: '刷题与 AI 批改', icon: '📝', pill: '拍照' },
@@ -189,7 +190,7 @@ window.App = (() => {
         <span>📷</span><span>AI 拍照识题 / 笔记</span><span class="pill">AI</span>
       </button>
       <button type="button" class="nav-btn ${view === 'pdf' ? 'active' : ''}" onclick="window.App.go('pdf')">
-        <span>📖</span><span>本地教材 PDF</span>${state.pdfs.length ? `<span class="pill">${state.pdfs.length}</span>` : ''}
+        <span>📖</span><span>本地 PDF 笔记</span>${state.pdfs.length ? `<span class="pill">${state.pdfs.length}</span>` : ''}
       </button>
       <button type="button" class="nav-btn ${view === 'settings' ? 'active' : ''}" onclick="window.App.go('settings')">
         <span>⚙️</span><span>设置与学科扩展</span>
@@ -197,9 +198,9 @@ window.App = (() => {
     `
 
     const titles = {
-      overview: '学习总览', chapters: '章节学习', formulas: '公式手册', lab: '电路实验室',
+      overview: '学习总览', chapters: '章节学习', sprint: '考前避坑与冲刺专题', formulas: '公式手册', lab: '电路实验室',
       drill: '刷题中心与 AI 拍照批改', practice: '参数计算与模拟考试', mistakes: '错题本', notes: '学习笔记与复习计划',
-      ai: 'AI 拍照识题与知识点整理', pdf: '本地电子教材阅读器', settings: '设置、AI 模型与学科扩展'
+      ai: 'AI 拍照识题与知识点整理', pdf: '个人本地 PDF 笔记阅读器', settings: '设置、AI 模型与学科扩展'
     }
 
     $('#topbar').innerHTML = `
@@ -250,9 +251,10 @@ window.App = (() => {
         <p>${esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">继续学习：${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
+          ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前避坑 22 条专题</button>` : ''}
           <button type="button" onclick="window.App.go('drill')">📝 刷题与 AI 拍照批改</button>
           <button type="button" onclick="window.App.go('practice')">✍️ 参数化练习</button>
-          <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理 PPT</button>
+          <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理笔记</button>
           ${c.hasLab ? `<button type="button" onclick="window.App.go('lab')">🔬 电路实验室</button>` : ''}
           ${(c.externalLinks || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(l.label)}</a>`).join('')}
         </div>
@@ -304,11 +306,25 @@ window.App = (() => {
           </section>
 
           <section class="card">
+            <h2>🙏 公开致谢与来源声明</h2>
+            <div class="line">
+              <strong>1. 特别致谢 Muon（木木 · mumuowo.online 知识图谱站主）</strong>
+              <p class="mut" style="margin:4px 0 6px">衷心感谢站主公开分享极具系统性与可读性的《电路》学习读书笔记。本站电路分析各章/各节均提供原文直达外链，欢迎前往原作者站点支持阅读。</p>
+              <a class="btn" href="https://mumuowo.online/knowledgeatlas/coursenotes/%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%AC%94%E8%AE%B0/%E5%B7%A5%E7%A7%91/%E7%94%B5%E8%B7%AF/%E7%94%B5%E8%B7%AF.html" target="_blank" rel="noopener noreferrer">↗ 访问 Muon 知识图谱 · 电路读书笔记原站</a>
+            </div>
+            <div class="line">
+              <strong>2. 致谢本校电路课程辅助讲义（《电路》读书笔记系列 · 卫延老师整理）</strong>
+              <p class="mut" style="margin:4px 0 0">感谢老师授权公开整理与使用 9 章读书笔记，本站已将其中核心直觉、工程落点、「深一度」数学视角、经典例题及第 9 章《备考与避坑》（含无效伴随元件剔除专题与 22 条避坑总表）完整融入电路分析章节精讲与刷题库。</p>
+            </div>
+            <p class="mut mt" style="font-size:12.5px">本公开版不包含任何受版权保护的第三方出版物原件，全部内置学习资料均为原创结构化整理或获授权使用的学习讲义。</p>
+          </section>
+
+          <section class="card">
             <h2>🤝 开放扩展更多学科</h2>
             <p class="mut">本项目为公开协作复习工作台，已预留标准学科插件接口（<code>courses/_template.js</code>）。欢迎同学们一起补充几何光学、大学物理、线性代数、信号与系统等新科目！</p>
             <div class="tools mt">
               <button type="button" onclick="window.App.go('settings')">导入/扩展新学科</button>
-              <button type="button" onclick="window.App.go('pdf')">📖 导入本地 PDF 教材</button>
+              <button type="button" onclick="window.App.go('pdf')">📖 导入个人 PDF 笔记</button>
             </div>
           </section>
         </div>
@@ -357,7 +373,7 @@ window.App = (() => {
           ${ch.sourceNote ? `<span class="tag neutral">📌 ${esc(ch.sourceNote)}</span>` : ''}
           ${ch.notesUrl ? `<a class="btn" href="${esc(ch.notesUrl)}" target="_blank" rel="noopener noreferrer">📖 打开本章读书笔记 (mumuowo) ↗</a>` : ''}
           ${chTopics.length ? `<button type="button" class="primary" onclick="window.App.startChapterPractice(${chIdx})">✍️ 本章专题练习（${chTopics.length} 组题型）</button>` : ''}
-          <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.App.go('ai')">📷 拍本章题/PPT</button>
+          <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.App.go('ai')">📷 拍本章题/板书</button>
         </div>
       </section>
 
@@ -388,6 +404,19 @@ window.App = (() => {
                 ${window.MathRender.renderRichText(deep.example)}
               </div>
             </div>
+            ${(deep.engineering || deep.deepDive) ? `
+              <div class="deep-grid mt">
+                ${deep.engineering ? `
+                  <div class="deep-box">
+                    <h3>🛠️ 工程落点与物理直觉</h3>
+                    ${window.MathRender.renderRichText(deep.engineering)}
+                  </div>` : ''}
+                ${deep.deepDive ? `
+                  <div class="deep-box">
+                    <h3>🔭 深一度 · 数学结构与对称视角</h3>
+                    ${window.MathRender.renderRichText(deep.deepDive)}
+                  </div>` : ''}
+              </div>` : ''}
             ${(deep.pitfalls && deep.pitfalls.length) ? `
               <div class="deep-box pitfall mt">
                 <h3>⚠️ 高频易错与期末避坑清单</h3>
@@ -400,7 +429,7 @@ window.App = (() => {
 
       <section class="card">
         <div class="bar mb">
-          <h2>小节导读与来源映射（共 ${ch.sections?.length || 0} 节）</h2>
+          <h2>小节导读与核心公式（共 ${ch.sections?.length || 0} 节）</h2>
           <small>勾选复选框标记已学小节</small>
         </div>
         ${(ch.sections || []).map((sec, sIdx) => {
@@ -413,8 +442,7 @@ window.App = (() => {
                   <span>§${esc(sec.code)}　${esc(sec.title)}</span>
                 </label>
                 <div class="tools">
-                  ${sec.ref5 ? `<span class="tag neutral">${esc(sec.ref5)}</span>` : ''}
-                  ${sec.notesUrl ? `<a class="btn" href="${esc(sec.notesUrl)}" target="_blank" rel="noopener noreferrer">本节笔记 ↗</a>` : ''}
+                  ${sec.notesUrl ? `<a class="btn" href="${esc(sec.notesUrl)}" target="_blank" rel="noopener noreferrer">Muon 笔记 ↗</a>` : ''}
                 </div>
               </div>
               ${sec.guide ? `<div class="mt">${window.MathRender.renderRichText(sec.guide)}</div>` : ''}
@@ -455,21 +483,10 @@ window.App = (() => {
           </div>
         </section>` : ''}
 
-      ${(ch.hwList && ch.hwList.length) ? `
-        <section class="card">
-          <details>
-            <summary>📘 第六版课后习题定位清单（本章共 ${ch.hwList.length} 题 · 来源：《电路》第六版学习辅导书）</summary>
-            <p class="mut mt">以下题号与页码对应《电路》第六版学习辅导书课后习题详解；若你在「本地教材 PDF」中导入了第六版辅导书，可直接按页码跳转核对解答。</p>
-            <div class="hw-chips">
-              ${ch.hwList.map(h => `<span class="hw-chip">${esc(h)}</span>`).join('')}
-            </div>
-          </details>
-        </section>` : ''}
-
       <section class="card">
         <div class="bar mb">
           <h2>本章学习笔记（支持 $...$ / $$...$$ 公式）</h2>
-          <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.AiStudio.setMode('notes');window.App.go('ai')">📷 拍照整理 PPT 追加到本章</button>
+          <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.AiStudio.setMode('notes');window.App.go('ai')">📷 拍照整理板书/笔记追加到本章</button>
         </div>
         <textarea rows="6" placeholder="写下本章推导步骤、适用条件、老师强调重点（支持 LaTeX 公式）…" oninput="window.App.saveNote(${chIdx}, this.value)">${esc(cp.notes[chIdx] || '')}</textarea>
         <div id="chNotePreview" class="mt">${renderNoteWithImagesPlaceholder(cp.notes[chIdx] || '')}</div>
@@ -498,6 +515,100 @@ window.App = (() => {
     const dataUrl = await window.StudyStore.getImage(imgId).catch(() => null)
     if (!dataUrl) return toast('未在本机找到图片')
     openModal('原图查看', `<img src="${dataUrl}" alt="原图" style="width:100%;border-radius:12px">`)
+  }
+
+  function viewSprint() {
+    const sg = window.StudyDeepGuides?.getCircuitSprintGuide?.()
+    if (!sg) return '<section class="card"><p class="mut">当前课程暂无考前避坑专题。</p></section>'
+    return `
+      <section class="hero">
+        <h1>🔥 电路分析 · 考前避坑与冲刺专题</h1>
+        <p>${esc(sg.sourceCredit)}</p>
+        <div style="margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.15)">
+          ${window.MathRender.renderRichText(sg.masterOneLine)}
+        </div>
+        <div class="tools mt">
+          <button type="button" class="hero-main" onclick="window.App.go('drill')">📝 去刷 15 道讲义压轴大题</button>
+          <button type="button" onclick="window.print()">🖨️ 打印考前 3 分钟避坑总表</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="mb">🧭 五条主线考场总纲</h2>
+        <div class="grid-2">
+          ${sg.fiveLines.map(item => `
+            <div class="sec-item">
+              <strong>${esc(item.name)}</strong>
+              <div class="mt">${window.MathRender.renderRichText(item.desc)}</div>
+            </div>`).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="bar mb">
+          <h2>${esc(sg.deadElements.title)}</h2>
+          <span class="tag danger">最高频失分点</span>
+        </div>
+        <div class="deep-box pitfall mb">${window.MathRender.renderRichText(sg.deadElements.mantra)}</div>
+        <div class="deep-grid">
+          <div class="deep-box">
+            <h3>🔍 考场三分钟扫图四步法</h3>
+            <ol class="sop-list">
+              ${sg.deadElements.scanSteps.map(s => `<li>${window.MathRender.renderRichText(s)}</li>`).join('')}
+            </ol>
+          </div>
+          <div class="deep-box pitfall">
+            <h3>🚫 六种绝对不能划掉的反向清单</h3>
+            <ul class="sop-list">
+              ${sg.deadElements.neverDelete.map(s => `<li>${window.MathRender.renderRichText(s)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="deep-box example mt">
+          <h3>✏️ 经典实战（50 W vs 30 W 警钟）</h3>
+          ${window.MathRender.renderRichText(sg.deadElements.caseStudy)}
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="mb">🧩 四大核心难点拆解</h2>
+        <div class="grid-2">
+          ${sg.hardTopics.map(t => `
+            <div class="deep-box">
+              <h3>${esc(t.title)}</h3>
+              ${window.MathRender.renderRichText(t.body)}
+            </div>`).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="bar mb">
+          <h2>✅ 考前 3 分钟 · 22 条避坑速查总表</h2>
+          <span class="tag good">考前必过一遍</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+            <thead>
+              <tr style="border-bottom:2px solid var(--bd);text-align:left">
+                <th style="padding:8px 6px;width:44px">#</th>
+                <th style="padding:8px 8px;width:150px">核心主题</th>
+                <th style="padding:8px 8px">⚠️ 致命暗坑</th>
+                <th style="padding:8px 8px">✅ 正确做法与口诀</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sg.pitfalls22.map(([num, topic, trap, fix]) => `
+                <tr style="border-bottom:1px solid var(--bd)">
+                  <td style="padding:8px 6px;font-weight:700;color:var(--accent)">${esc(num)}</td>
+                  <td style="padding:8px 8px;font-weight:600">${window.MathRender.renderRichText(topic)}</td>
+                  <td style="padding:8px 8px;color:var(--mut)">${window.MathRender.renderRichText(trap)}</td>
+                  <td style="padding:8px 8px">${window.MathRender.renderRichText(fix)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `
   }
 
   function viewFormulas() {
@@ -871,6 +982,13 @@ window.App = (() => {
             <input id="backupImportInput" type="file" accept=".json,application/json" style="display:none" onchange="window.App.importBackupFile(this.files[0]);this.value=''">
           </div>
         </section>
+
+        <section class="card">
+          <h2>🙏 公开致谢与合规声明</h2>
+          <p class="mut">• 公开致谢 <strong>Muon（木木 · <a href="https://mumuowo.online/knowledgeatlas/coursenotes/%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%AC%94%E8%AE%B0/%E5%B7%A5%E7%A7%91/%E7%94%B5%E8%B7%AF/%E7%94%B5%E8%B7%AF.html" target="_blank" rel="noopener noreferrer">mumuowo.online 知识图谱</a>）</strong> 无私开放电路分析读书笔记。</p>
+          <p class="mut mt">• 致谢 <strong>本校电路课程辅助讲义（《电路》读书笔记系列 · 卫延老师整理）</strong> 授权使用，极大丰富了工程直觉、数学深一度视角与考前避坑专题。</p>
+          <p class="mut mt">• 本公开版严格遵循开源合规底线，不内置任何受版权保护的第三方出版物原件；离线安装包内置内容采用双层 AES-256-GCM 加密保护。</p>
+        </section>
       </div>
     `
   }
@@ -886,6 +1004,7 @@ window.App = (() => {
     const views = {
       overview: viewOverview,
       chapters: viewChapters,
+      sprint: viewSprint,
       formulas: viewFormulas,
       lab: () => window.CircuitLab.renderHtml(),
       drill: () => window.DrillGrader.renderHtml(c, getCourseProgress()),
@@ -1006,6 +1125,7 @@ window.App = (() => {
       formulaCh = -1
       mistakeCh = -1
       if (view === 'lab' && !getCourse().hasLab) view = 'overview'
+      if (view === 'sprint' && cid !== 'circuit') view = 'overview'
       save()
       document.body.classList.remove('nav-open')
       render()

@@ -438,7 +438,7 @@ window.StudyDiagrams = (() => {
         <text x="340" y="80" fill="var(--accent)" stroke="none" font-size="13" font-weight="700">实线 = 树支（n − 1 = 3 条，无闭合回路）</text>
         <text x="340" y="106" fill="var(--warn)" stroke="none" font-size="13" font-weight="700">虚线 = 连支（b − n + 1 = 2 条，各定一基本回路）</text>
         <text x="340" y="132" fill="var(--good)" stroke="none" font-size="13" font-weight="700">绿圈 = 割集（每条树支对应唯一基本割集）</text>
-        <text x="340" y="156" fill="var(--mut)" stroke="none" font-size="12">第六版 §15.8：常态树选树支电容电压与连支电感电流作状态变量</text>
+        <text x="340" y="156" fill="var(--mut)" stroke="none" font-size="12">常态树选树支电容电压与连支电感电流作状态变量</text>
       </g>`, '图 15：电路拓扑矩阵（A / B / Q）的树支、连支与基本割集'),
 
     // Ch 16: 二端口网络参考方向

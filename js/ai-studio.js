@@ -116,7 +116,7 @@ window.AiStudio = (() => {
     const chLabel = chObj ? `${chObj.num} ${chObj.title}` : '全部章节'
     if (mode === 'notes') {
       return `你是资深大学工科课程助教（当前课程：《${courseName}》，章节：${chLabel}）。
-请根据用户上传的教材、PPT、板书照片或文字内容，提炼一份结构清晰、可直接用于期末复习的中文知识点笔记：
+请根据用户上传的手写笔记、板书照片或文字内容，提炼一份结构清晰、可直接用于期末复习的中文知识点笔记：
 1. **核心概念与定义**（简洁准确）
 2. **关键公式与定理**（所有数学公式必须使用规范 LaTeX：行内用 $...$，独立公式用 $$...$$）
 3. **适用条件与物理/几何意义**
@@ -176,7 +176,7 @@ window.AiStudio = (() => {
                   <button type="button" class="danger" onclick="window.AiStudio.clearImg()">移除图片</button>
                 </div>`
               : `<p style="font-size:16px;font-weight:600;margin-bottom:6px">点击选图、拖拽照片，或直接按 Ctrl+V 粘贴截图</p>
-                 <p class="mut">自动在浏览器端压缩清晰上传，支持电路图、手写公式、教材与 PPT 照片</p>
+                 <p class="mut">自动在浏览器端压缩清晰上传，支持电路图、手写公式、草稿与板书照片</p>
                  <div class="tools mt" style="justify-content:center" onclick="event.stopPropagation()">
                    <button type="button" class="violet" onclick="document.getElementById('aiFileCam').click()">📷 手机拍照</button>
                    <button type="button" onclick="document.getElementById('aiFileGallery').click()">🖼️ 从相册 / 电脑选择</button>
