@@ -20,6 +20,23 @@
 4. **📲 全平台 PWA（Windows / macOS / Android / iOS）**：
    - 桌面 Chrome/Edge 可点击地址栏安装为独立桌面应用；iOS Safari 点「分享 → 添加到主屏幕」；Android Chrome 点「安装应用」。安装后自动离线缓存，断网亦可复习。
 
+## 跨设备学习进度保存与双模式云同步
+
+本工作台提供 **本机自动保存** 与 **两种可选跨设备云同步**，不登录也可直接使用，开启云同步后支持自动防抖上传、断网暂存重连与多设备版本冲突保护（绝不静默覆盖）：
+
+1. **默认：本机自动实时保存 + JSON 备份迁移**
+   - 章节进度、掌握度、考纲范围、练习/模拟考记录、学习笔记与错题文字自动写入浏览器 `localStorage`；拍照图片与导入的本地 PDF 教材保存在本机 `IndexedDB`。
+   - 进入「⚙️ 设置与学科扩展 → 💾 学习记录备份与跨设备迁移」可随时导出/导入完整 JSON 备份（不含任何 API Key 或同步 Token）。
+2. **云同步模式 1：GitHub 私有 Gist 同步（推荐给所有同学，完全免费）**
+   - 每位同学在 GitHub `Settings → Developer settings → Personal access tokens` 创建一个**仅勾选 `gist` 权限**的 Token。
+   - 点击页面顶部同步按钮（或「设置 → 配置云同步」），选择「GitHub 私有 Gist 同步」并填入 Token：首次同步会自动创建一个专属**私有（Secret）Gist**（`study-hub-progress.json`），在 Mac / Windows / iPhone / Android 填入同一 Token 即可自动发现并双向同步。
+3. **云同步模式 2：自定义云同步接口（Cloudflare D1 / 阿里云）**
+   - 支持填入任意兼容 `GET / POST + X-Version + Authorization: Bearer` 协议的自建同步接口。
+   - 本仓库已内置开箱即用的 Cloudflare D1 同步服务端模板 [cloudflare/sync-worker.mjs](./cloudflare/sync-worker.mjs)（带 CORS 校验、常量时间 Bearer 鉴权与乐观锁冲突检测），也可按同样接口协议部署在阿里云函数计算 FC / ESA。
+4. **同步隐私边界**：
+   - 默认仅同步结构化学习进度标记（已学小节、考点掌握、收藏、薄弱标记、掌握等级与考纲范围）；可在同步弹窗中按需勾选「同时同步文字版学习笔记与错题本」。
+   - **绝不上传** AI API Key、同步 Token、拍照图片二进制与本地 PDF 教材。
+
 ## 本地运行
 
 无需任何第三方构建工具或 `npm install`，只要本机装有 Node.js（≥ 18）：

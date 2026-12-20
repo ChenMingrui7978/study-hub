@@ -30,7 +30,22 @@ window.App = (() => {
 
   function getCourse() { return window.StudyCourses.get(state.course) }
   function getCourseProgress(cid = state.course) { return window.StudyStore.ensureCourse(state, cid) }
-  function save() { window.StudyStore.saveState(state) }
+  function save() {
+    window.StudyStore.saveState(state)
+    window.CloudSync?.scheduleSync()
+  }
+
+  function syncBadgeHtml() {
+    const s = window.CloudSync?.getStatus() || { status: 'off', statusText: '仅本机保存' }
+    const cls = s.status === 'conflict' || s.status === 'error' ? 'danger' : s.status === 'synced' ? '' : ''
+    const icon = s.status === 'synced' ? '☁️' : s.status === 'syncing' ? '🔄' : s.status === 'offline' ? '📴' : s.status === 'conflict' ? '⚠️' : s.status === 'error' ? '❗' : '💾'
+    return `<button type="button" id="topSyncBtn" class="${cls}" onclick="window.CloudSync.openSyncModal()" title="跨设备云同步设置与状态">${icon} <span class="hide-sm">${esc(s.statusText)}</span></button>`
+  }
+
+  function refreshSyncBadge() {
+    const el = $('#topSyncBtn')
+    if (el) el.outerHTML = syncBadgeHtml()
+  }
 
   function toast(msg) {
     const el = $('#toast')
@@ -186,6 +201,7 @@ window.App = (() => {
         <strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${titles[view] || ''}</strong>
       </div>
       <div class="tools">
+        ${syncBadgeHtml()}
         <button type="button" class="violet hide-sm" onclick="window.App.go('ai')">📷 拍照识题</button>
         ${deferredInstall ? `<button type="button" class="hide-sm" onclick="window.App.installPwa()">📲 安装应用</button>` : ''}
         <button type="button" class="ghost" aria-label="切换深浅色主题" onclick="window.App.toggleDark()">${state.dark ? '☀️ 浅色' : '🌙 深色'}</button>
@@ -789,6 +805,16 @@ window.App = (() => {
         </section>
 
         <section class="card">
+          <h2>☁️ 跨设备自动云同步（双模式可选）</h2>
+          <p class="mut">支持两种免费/自有云同步方案：<strong>① GitHub 私有 Gist</strong>（每人独立私有 Gist，零后端免费同步）与 <strong>② 自定义云接口</strong>（兼容 Cloudflare D1 Worker / 阿里云）。均带断网暂存与多设备版本冲突检测。</p>
+          <p class="mt">当前状态：<strong>${esc(window.CloudSync?.getStatus()?.statusText || '仅本机保存')}</strong></p>
+          <div class="tools mt">
+            <button type="button" class="primary" onclick="window.CloudSync.openSyncModal()">☁️ 配置云同步</button>
+            <button type="button" onclick="window.CloudSync.syncNow()">🔄 立即同步</button>
+          </div>
+        </section>
+
+        <section class="card">
           <h2>💾 学习记录备份与跨设备迁移</h2>
           <p class="mut">导出全部学科的学习进度、笔记、错题与考纲设置（<strong>不会</strong>包含你的 AI API Key，可安全备份）。</p>
           <div class="tools mt">
@@ -898,6 +924,7 @@ window.App = (() => {
   }
 
   render()
+  window.CloudSync?.init()
 
   return {
     getState: () => state,
@@ -906,6 +933,7 @@ window.App = (() => {
     getView: () => view,
     save,
     render,
+    refreshSyncBadge,
     toast,
     openModal,
     closeModal,
