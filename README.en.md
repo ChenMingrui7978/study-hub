@@ -5,8 +5,24 @@
 An open-source, cross-platform (**Windows / macOS / Android / iOS PWA**), extensible study workbench for university STEM courses. All frontend dependencies — including **KaTeX with embedded woff2 fonts** and **PDF.js** — are **100% self-hosted** with zero external CDN dependencies, ensuring reliable access in Mainland China and full offline capability.
 
 - **Live Web App (GitHub Pages)**: https://chenmingrui7978.github.io/study-hub/
+- **Desktop & Android Downloads (`.exe` / `.apk`)**: https://github.com/ChenMingrui7978/study-hub/releases/latest
 - **Public GitHub Repository**: https://github.com/ChenMingrui7978/study-hub
 - **Contributor & New-Subject Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md) ｜ **Deployment & Mirroring Guide**: [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+---
+
+## 📦 Desktop (`.exe`) & Android (`.apk`) Downloads
+
+Download prebuilt packages from the [**Latest Release**](https://github.com/ChenMingrui7978/study-hub/releases/latest):
+
+| Edition | Windows Portable Desktop | Android Signed APK | Account & Content Notes |
+| --- | --- | --- | --- |
+| **Public Edition (Offline Encrypted Lite)** | `StudyHub-Public-Win.exe` | `StudyHub-Public.apk` | **No account required, 100% offline-ready.** Bundles all original study guides, 26 SVG diagrams, 60 full-solution drill problems, 369 6th-ed exercise tracker, self-hosted KaTeX/PDF.js, AI photo grader, and dual cloud sync inside an AES-256-GCM encrypted offline archive. |
+| **Private Full Edition (Circuit + Complex All-in-One)** | `StudyReview-Private-Win.exe` | `StudyReview-Private.apk` | **⚠️ Requires an account registered by the administrator to sign in.** Combines the full private Circuit Analysis (764 split problems + protected textbooks & past exams + AI photo grader) and Complex Analysis systems inside a single app with an instant top course switcher. Friends sync progress to their own GitHub Secret Gist or self-hosted D1 in Settings. |
+
+> **Installation Notes**:
+> - On Windows, if SmartScreen warns about an unsigned executable, click **More info → Run anyway** (verify integrity against `SHA256SUMS.txt` in the release assets).
+> - On Android, allow installing APKs from your browser/file manager; Public and Private editions use distinct application IDs so both can coexist on the same device.
 
 ---
 
