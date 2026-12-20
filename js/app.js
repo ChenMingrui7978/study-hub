@@ -529,10 +529,35 @@ window.App = (() => {
           ${window.MathRender.renderRichText(sg.masterOneLine)}
         </div>
         <div class="tools mt">
-          <button type="button" class="hero-main" onclick="window.App.go('drill')">📝 去刷 15 道讲义压轴大题</button>
+          <button type="button" class="hero-main" onclick="window.App.go('drill')">📝 去刷 61 道电路全解大题（含期末 L1–L16 专题）</button>
           <button type="button" onclick="window.print()">🖨️ 打印考前 3 分钟避坑总表</button>
         </div>
       </section>
+
+      ${sg.examBlueprint?.length ? `
+        <section class="card">
+          <div class="bar mb">
+            <div>
+              <h2>🎯 期末核心考纲地图（L1–L16 专题全对齐）</h2>
+              <small>按课堂核心教学进度直击必考大题与压轴推导，点击对应章节即可精讲+刷题</small>
+            </div>
+            <span class="tag danger">期末必考</span>
+          </div>
+          <div class="grid-2">
+            ${sg.examBlueprint.map((item, idx) => {
+              const targetCh = [3, 7, 13, 14, 15][idx]
+              return `
+                <div class="sec-item">
+                  <div class="bar">
+                    <strong>${esc(item.module)}</strong>
+                    <span class="tag ${idx === 1 || idx === 3 ? 'danger' : 'warn'}">${esc(item.weight)}</span>
+                  </div>
+                  <div class="mt">${window.MathRender.renderRichText(item.points)}</div>
+                  ${typeof targetCh === 'number' ? `<button type="button" class="mt" onclick="window.App.openChapter(${targetCh})">进入第 ${targetCh} 章深度精讲 →</button>` : ''}
+                </div>`
+            }).join('')}
+          </div>
+        </section>` : ''}
 
       <section class="card">
         <h2 class="mb">🧭 五条主线考场总纲</h2>
