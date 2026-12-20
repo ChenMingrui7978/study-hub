@@ -77,6 +77,13 @@ window.App = (() => {
     `)
   }
 
+  function enlargeDiagram(figEl) {
+    const svg = figEl?.querySelector('svg')
+    const cap = figEl?.querySelector('figcaption')?.textContent || '教学图解'
+    if (!svg) return
+    openModal(cap.replace('（点击放大）', ''), `<div style="overflow:auto">${svg.outerHTML}</div>`)
+  }
+
   async function copyFormulaTex() {
     const el = $('#formulaCopyArea')
     if (!el) return
@@ -315,6 +322,8 @@ window.App = (() => {
     const chTopics = c.topics.map((t, i) => ({ ...t, _idx: i })).filter(t => t.ch === chIdx)
     const lv = Number(cp.chLevel[chIdx] || 0)
     const sc = Number(cp.scope[chIdx] || 0)
+    const diagramHtml = window.StudyDiagrams?.get(c.id, chIdx) || ''
+    const deep = window.StudyDeepGuides?.get(c.id, chIdx) || null
 
     return `
       <section class="card">
@@ -349,6 +358,43 @@ window.App = (() => {
           <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.App.go('ai')">📷 拍本章题/PPT</button>
         </div>
       </section>
+
+      ${(diagramHtml || deep) ? `
+        <section class="card">
+          <div class="bar mb">
+            <div>
+              <h2>🎓 本章深度精讲、核心图解与完整例题</h2>
+              <small>精准矢量图解（点击放大）· 原理直觉 · 解题 SOP · 完整推导</small>
+            </div>
+            <span class="tag good">精讲图文</span>
+          </div>
+          ${diagramHtml}
+          ${deep ? `
+            <div class="deep-box">
+              <h3>💡 核心原理与知识脉络</h3>
+              ${window.MathRender.renderRichText(deep.principle)}
+            </div>
+            <div class="deep-grid">
+              <div class="deep-box">
+                <h3>🧭 标准解题步骤（SOP）</h3>
+                <ol class="sop-list">
+                  ${(deep.sop || []).map(step => `<li>${window.MathRender.renderRichText(step)}</li>`).join('')}
+                </ol>
+              </div>
+              <div class="deep-box example">
+                <h3>✏️ 经典例题与完整推导</h3>
+                ${window.MathRender.renderRichText(deep.example)}
+              </div>
+            </div>
+            ${(deep.pitfalls && deep.pitfalls.length) ? `
+              <div class="deep-box pitfall mt">
+                <h3>⚠️ 高频易错与期末避坑清单</h3>
+                <ul class="sop-list">
+                  ${deep.pitfalls.map(p => `<li>${window.MathRender.renderRichText(p)}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+          ` : ''}
+        </section>` : ''}
 
       <section class="card">
         <div class="bar mb">
@@ -938,6 +984,7 @@ window.App = (() => {
     openModal,
     closeModal,
     enlargeFormula,
+    enlargeDiagram,
     copyFormulaTex,
     zoomImage,
     toggleDrawer() { document.body.classList.toggle('nav-open') },

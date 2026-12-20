@@ -195,6 +195,25 @@ body[data-view="ai"] .hero{background:linear-gradient(120deg,#2e1065,#6d28d9 60%
   border:1px solid var(--edge);overflow-wrap:anywhere;
 }
 
+/* Diagrams & Deep Guides */
+.diagram-box{
+  margin:10px 0 16px;padding:12px;border-radius:14px;background:var(--surface-2);
+  border:1px solid var(--edge);cursor:zoom-in;transition:border-color .15s,box-shadow .15s;
+}
+.diagram-box:hover{border-color:var(--accent);box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 12%,transparent)}
+.diagram-svg{width:100%;height:auto;display:block;color:var(--ink)}
+.diagram-box figcaption{margin-top:8px;text-align:center;font-size:12.5px;color:var(--mut)}
+.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.deep-box{
+  padding:14px 16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--edge);
+}
+.deep-box.example{border-left:3.5px solid var(--good)}
+.deep-box.pitfall{border-left:3.5px solid var(--warn)}
+.deep-box h3{margin-bottom:8px;font-size:15px}
+.sop-list{margin:6px 0 0;padding-left:20px}
+.sop-list li{margin:6px 0}
+@media(max-width:860px){.deep-grid{grid-template-columns:1fr}}
+
 /* PDF Reader & Lab */
 .paper{overflow:auto;max-height:74vh;text-align:center;background:rgba(100,116,139,.14);border-radius:12px;padding:10px}
 .paper canvas{max-width:100%;height:auto;box-shadow:0 4px 14px rgba(0,0,0,.15);margin:4px;background:#fff}
