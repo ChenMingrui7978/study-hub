@@ -26,13 +26,20 @@ Download prebuilt packages from the [**Latest Release**](https://github.com/Chen
 
 | Edition | Windows Portable Desktop | Android Signed APK | Account & Content Notes |
 | --- | --- | --- | --- |
-| **Public Edition (Offline Double-Encrypted Lite)** | `StudyHub-Public-Win.exe` | `StudyHub-Public.apk` | **No account required, 100% offline-ready.** Bundles all original & permitted study guides, 26 SVG diagrams, the 22-pitfall Circuit Exam Sprint Guide, 75 full-solution drill problems, self-hosted KaTeX/PDF.js, AI photo grader, and dual cloud sync inside a **double-layer AES-256-GCM (PBKDF2 dual-key `SHUBENC2`)** archive decrypted strictly in memory. Contains zero copyrighted third-party publications. |
-| **Private Full Edition (Circuit + Complex All-in-One)** | `StudyReview-Private-Win.exe` | `StudyReview-Private.apk` | **⚠️ Requires an account registered by the administrator to sign in.** Combines the full private Circuit Analysis and Complex Analysis systems inside a single app with an instant top course switcher. Friend accounts sync progress exclusively to their own GitHub Secret Gist or self-hosted D1 in Settings. |
+| **Public Edition (Offline Double-Encrypted Lite)** | `StudyHub-Public-Win.exe` | `StudyHub-Public.apk` | **No account required, 100% offline-ready** (unchanged). Bundles all original & permitted study guides, 26 SVG diagrams, the 22-pitfall Circuit Exam Sprint Guide, 75 full-solution drill problems, self-hosted KaTeX/PDF.js, AI photo grader, and dual cloud sync inside a double-layer AES-256-GCM (`SHUBENC2`) archive decrypted strictly in memory. Zero copyrighted third-party publications. |
+| **Private Full Edition · Built-in Encrypted Vault (Recommended)** | `StudyReview-Private-Full-Win.exe` | `StudyReview-Private-Full.apk` | **⚠️ Requires an admin-registered account to sign in.** Combines full Circuit Analysis + Complex Analysis with **all ~131 MB of documents bundled inside a zero-key-in-binary per-file AES-256-GCM vault (`PRIVVLT1`)**. Because **zero decryption keys exist inside the binary**, unauthorized users cannot extract any file. Upon login, the Worker releases the 256-bit session key into RAM only for instant local on-demand decryption without downloading large files over the internet. |
+| **Private Online Edition · Lightweight (No Built-in Docs)** | `StudyReview-Private-Online-Win.exe` | `StudyReview-Private-Online.apk` | **⚠️ Requires an admin-registered account to sign in.** Compact installer (~80 MB Win / ~1.5 MB Android) without bundled documents; fetches documents on demand from the private cloud (see network requirements below). |
 
+> **📌 Requirements for the Private Online Edition (without built-in docs) to download documents from the internet**:
+> 1. **Admin-Issued Account & Password**: Contact the administrator to create your account under **Cloud Sync → Friend Accounts** and sign in (revoking an account immediately blocks access).
+> 2. **Reliable Access to Cloudflare Workers (`*.workers.dev`)**: Documents are served from `circuit-review.cmr2006id.workers.dev` and `complex-review.cmr2006id.workers.dev`. On some Mainland China ISPs, `workers.dev` may load slowly or be intermittently blocked, requiring a working proxy/VPN to Cloudflare (or use the **Private Built-in Encrypted Vault Edition** above so only a <1 KB auth check is needed and all 131 MB of documents open instantaneously from local encrypted storage).
+> 3. **Stable Bandwidth**: The complete private document set totals ~130 MB (~25–75 MB per large book), streamed on demand in chunks on first open.
+>
 > **Installation Notes**:
 > - On macOS (12+, Apple Silicon & Intel), the Public Edition is available as `StudyHub-Public-Mac.dmg` (no account, fully offline). Drag Study Hub into Applications. It is not Apple-notarized, so on first launch **right-click → Open → Open** (verify against `SHA256SUMS.txt`). There is no Private Edition Mac build yet; use the web version.
-> - On Windows, if SmartScreen warns about an unsigned executable, click **More info → Run anyway** (verify integrity against `SHA256SUMS.txt` in the release assets).
-> - On Android, allow installing APKs from your browser/file manager; Public and Private editions use distinct application IDs so both can coexist on the same device.
+> - On Windows, if SmartScreen warns about an unsigned executable, click **More info → Run anyway** (verify hashes against `SHA256SUMS.txt`).
+> - On Android, allow installing APKs from your browser/file manager; **Public**, **Private Online**, and **Private Full** use distinct application IDs and can coexist on the same device.
+> - Friend accounts should bind **their own GitHub Secret Gist or self-hosted D1** under the bottom-right **☁️ Sync Settings**.
 
 ---
 
@@ -76,7 +83,22 @@ node server.mjs
 # Open http://127.0.0.1:4173/
 ```
 
+## 🤝 Contribute More Materials & New Subjects!
+
+We warmly welcome students, teaching assistants, and instructors to contribute original study outlines, formula sheets, pitfall checklists, or authorized lecture notes to expand this workbench to more university courses (such as University Physics, Linear Algebra, Probability & Statistics, Analog/Digital Electronics, Signals & Systems, Automatic Control, Electromagnetics, Optics, Data Structures, etc.):
+
+1. **Submit a Subject Plugin PR (Recommended)**: Fork this repo → copy [courses/_template.js](./courses/_template.js) to `courses/<subject-id>.js` → add chapters, formulas, and parametric practice generators → open a Pull Request.
+2. **Share Authorized Study Notes**: Open a GitHub Issue or reach out to the maintainer to share your own notes or authorized course materials — we will integrate and credit every contributor prominently.
+3. **Zero-Code JSON Testing**: Download the JSON subject template under **Settings → Course Extension** to test and share new subjects locally right away.
+
+---
+
 ## Compliance & Privacy
 
 - This public repository and public release binaries contain **zero** copyrighted third-party publications or personal logs. Public offline binaries wrap all bundled assets in double-layer AES-256-GCM encryption decrypted strictly in memory.
+- The Private Built-in Vault edition uses a zero-key-in-binary server key escrow architecture (`PRIVVLT1`), making unauthorized extraction mathematically infeasible.
 - AI API keys and sync tokens stay exclusively in local `localStorage` and are never included in exported backups.
+
+---
+
+> 🎓 **Wishing everyone the very best on your final exams — may you ace every single one!**
