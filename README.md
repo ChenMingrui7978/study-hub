@@ -5,7 +5,7 @@
 开源、跨平台（Windows / macOS / Android / iOS PWA）、支持多学科插件扩展的大学课程期末复习系统。所有核心静态资源（含 KaTeX 字体与 PDF.js 引擎）**100% 本地同源托管**，无外部 CDN 阻塞，中国大陆网络环境可稳定直连并支持离线使用。
 
 - **在线访问（GitHub Pages）**：https://chenmingrui7978.github.io/study-hub/
-- **客户端下载（Windows `.exe` / Android `.apk`）**：https://github.com/ChenMingrui7978/study-hub/releases/latest
+- **客户端下载（Windows `.exe` / macOS `.dmg` / Android `.apk`）**：https://github.com/ChenMingrui7978/study-hub/releases/latest
 - **公开协作仓库**：https://github.com/ChenMingrui7978/study-hub
 - **新增学科指南**：[CONTRIBUTING.md](./CONTRIBUTING.md) ｜ **多平台与阿里云部署**：[DEPLOYMENT.md](./DEPLOYMENT.md)
 
@@ -20,7 +20,7 @@
 
 ---
 
-## 📦 客户端下载（Windows `.exe` & Android `.apk`）
+## 📦 客户端下载（Windows `.exe` / macOS `.dmg` / Android `.apk`）
 
 前往 [**Releases 页面**](https://github.com/ChenMingrui7978/study-hub/releases/latest) 直接下载对应平台安装包：
 
@@ -30,6 +30,7 @@
 | **私有完整版（电路 + 复变二合一）** | `StudyReview-Private-Win.exe` | `StudyReview-Private.apk` | **⚠️ 需联系管理员帮忙注册账号与密码后方可登录使用**。在同一个软件内整合「电路分析完整私有版」与「复变函数完整私有版」，顶部一键切换课程；朋友账号登录后请在右下角「☁️ 同步设置」绑定自己的 GitHub Secret Gist 或自建 D1 同步进度。 |
 
 > **安装提示**：
+> - **macOS（12+，Apple 芯片 / Intel 通用）**：公开版提供 `StudyHub-Public-Mac.dmg`，无需账号、完全离线。打开 DMG 后将 Study Hub 拖入「应用程序」；因未做 Apple 开发者签名，首次请在应用上**右键 → 打开 → 打开**（可用 `SHA256SUMS.txt` 核验哈希）。私有完整版暂无 Mac 安装包，请使用网页版。
 > - Windows 首次运行若弹出 SmartScreen 未知发布者提示，点击「更多信息 → 仍要运行」即可（可在 Release 附件 `SHA256SUMS.txt` 核验文件哈希）。
 > - Android 安装时允许「安装未知应用」即可；发布版与私有版采用不同包名，可同时安装在同一台手机上。
 

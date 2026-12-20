@@ -5,7 +5,7 @@
 An open-source, cross-platform (**Windows / macOS / Android / iOS PWA**), extensible study workbench for university STEM courses. All frontend dependencies — including **KaTeX with embedded woff2 fonts** and **PDF.js** — are **100% self-hosted** with zero external CDN dependencies, ensuring reliable access in Mainland China and full offline capability.
 
 - **Live Web App (GitHub Pages)**: https://chenmingrui7978.github.io/study-hub/
-- **Desktop & Android Downloads (`.exe` / `.apk`)**: https://github.com/ChenMingrui7978/study-hub/releases/latest
+- **Desktop & Android Downloads (`.exe` / `.dmg` / `.apk`)**: https://github.com/ChenMingrui7978/study-hub/releases/latest
 - **Public GitHub Repository**: https://github.com/ChenMingrui7978/study-hub
 - **Contributor & New-Subject Guide**: [CONTRIBUTING.md](./CONTRIBUTING.md) ｜ **Deployment & Mirroring Guide**: [DEPLOYMENT.md](./DEPLOYMENT.md)
 
@@ -20,7 +20,7 @@ An open-source, cross-platform (**Windows / macOS / Android / iOS PWA**), extens
 
 ---
 
-## 📦 Desktop (`.exe`) & Android (`.apk`) Downloads
+## 📦 Desktop (`.exe` / `.dmg`) & Android (`.apk`) Downloads
 
 Download prebuilt packages from the [**Latest Release**](https://github.com/ChenMingrui7978/study-hub/releases/latest):
 
@@ -30,6 +30,7 @@ Download prebuilt packages from the [**Latest Release**](https://github.com/Chen
 | **Private Full Edition (Circuit + Complex All-in-One)** | `StudyReview-Private-Win.exe` | `StudyReview-Private.apk` | **⚠️ Requires an account registered by the administrator to sign in.** Combines the full private Circuit Analysis and Complex Analysis systems inside a single app with an instant top course switcher. Friend accounts sync progress exclusively to their own GitHub Secret Gist or self-hosted D1 in Settings. |
 
 > **Installation Notes**:
+> - On macOS (12+, Apple Silicon & Intel), the Public Edition is available as `StudyHub-Public-Mac.dmg` (no account, fully offline). Drag Study Hub into Applications. It is not Apple-notarized, so on first launch **right-click → Open → Open** (verify against `SHA256SUMS.txt`). There is no Private Edition Mac build yet; use the web version.
 > - On Windows, if SmartScreen warns about an unsigned executable, click **More info → Run anyway** (verify integrity against `SHA256SUMS.txt` in the release assets).
 > - On Android, allow installing APKs from your browser/file manager; Public and Private editions use distinct application IDs so both can coexist on the same device.
 
