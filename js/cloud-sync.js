@@ -63,6 +63,7 @@ window.CloudSync = (() => {
         weak: cp.weak || {},
         chLevel: cp.chLevel || {},
         chPassed: cp.chPassed || {},
+        drillDone: cp.drillDone || {},
         scope: cp.scope || {},
         lastCh: Number(cp.lastCh || 0),
         target: Number(cp.target || 85)
@@ -93,6 +94,7 @@ window.CloudSync = (() => {
       cur.weak = entry.weak || {}
       cur.chLevel = entry.chLevel || {}
       cur.chPassed = entry.chPassed || {}
+      cur.drillDone = entry.drillDone || {}
       cur.scope = entry.scope || {}
       if (Number.isInteger(entry.lastCh)) cur.lastCh = entry.lastCh
       if (Number.isInteger(entry.target)) cur.target = entry.target

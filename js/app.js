@@ -152,7 +152,8 @@ window.App = (() => {
       { id: 'chapters', label: '章节学习', icon: '📚', pill: `${c.chapters.length}章` },
       { id: 'formulas', label: '公式手册', icon: '∑' },
       ...(c.hasLab ? [{ id: 'lab', label: '电路实验室', icon: '🔬', pill: '14' }] : []),
-      { id: 'practice', label: '练习与模拟考', icon: '✍️' },
+      { id: 'drill', label: '刷题与 AI 批改', icon: '📝', pill: '拍照' },
+      { id: 'practice', label: '参数计算与模考', icon: '✍️' },
       { id: 'mistakes', label: '错题本', icon: '📌', pill: openMistakes ? String(openMistakes) : '' },
       { id: 'notes', label: '笔记与计划', icon: '🗒️' }
     ]
@@ -197,7 +198,7 @@ window.App = (() => {
 
     const titles = {
       overview: '学习总览', chapters: '章节学习', formulas: '公式手册', lab: '电路实验室',
-      practice: '练习与模拟考试', mistakes: '错题本', notes: '学习笔记与复习计划',
+      drill: '刷题中心与 AI 拍照批改', practice: '参数计算与模拟考试', mistakes: '错题本', notes: '学习笔记与复习计划',
       ai: 'AI 拍照识题与知识点整理', pdf: '本地电子教材阅读器', settings: '设置、AI 模型与学科扩展'
     }
 
@@ -218,8 +219,8 @@ window.App = (() => {
     $('#mobileNav').innerHTML = [
       ['overview', '🏠', '总览'],
       ['chapters', '📚', '章节'],
+      ['drill', '📝', '刷题'],
       ['ai', '📷', '识题'],
-      ['practice', '✍️', '练习'],
       ['mistakes', '📌', '错题']
     ].map(([id, ic, lb]) => `
       <button type="button" class="${view === id ? 'active' : ''}" onclick="window.App.go('${id}')">
@@ -249,7 +250,8 @@ window.App = (() => {
         <p>${esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">继续学习：${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
-          <button type="button" onclick="window.App.go('practice')">✍️ 开始随机练习</button>
+          <button type="button" onclick="window.App.go('drill')">📝 刷题与 AI 拍照批改</button>
+          <button type="button" onclick="window.App.go('practice')">✍️ 参数化练习</button>
           <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理 PPT</button>
           ${c.hasLab ? `<button type="button" onclick="window.App.go('lab')">🔬 电路实验室</button>` : ''}
           ${(c.externalLinks || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(l.label)}</a>`).join('')}
@@ -886,6 +888,7 @@ window.App = (() => {
       chapters: viewChapters,
       formulas: viewFormulas,
       lab: () => window.CircuitLab.renderHtml(),
+      drill: () => window.DrillGrader.renderHtml(c, getCourseProgress()),
       practice: viewPractice,
       mistakes: viewMistakes,
       notes: viewNotes,
@@ -896,6 +899,7 @@ window.App = (() => {
     root.innerHTML = (views[view] || viewOverview)()
 
     if (view === 'lab') window.CircuitLab.mount()
+    if (view === 'drill') window.DrillGrader.mount()
     if (view === 'ai') window.AiStudio.mount()
     if (view === 'pdf') window.PdfReader.mount()
     hydrateIndexedDbImages()

@@ -12,6 +12,7 @@ window.StudyStore = (() => {
     weak: {},        // topicIdx -> 1
     chLevel: {},     // chIdx -> 0..3
     chPassed: {},    // chIdx -> 0/1
+    drillDone: {},   // problemId -> 'pass'|'retry'
     scope: {},       // chIdx -> 0(待确认)|1(必考)|2(重点)|3(一般)|4(了解)|5(不考)
     notes: {},       // chIdx -> markdown string (supports $...$ and [img:id])
     mistakes: [],    // { id, ch, q, userAns, ans, explain, reason, note, imgId, done, date, source }
