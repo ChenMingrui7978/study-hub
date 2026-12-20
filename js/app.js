@@ -21,6 +21,7 @@ window.App = (() => {
   let mistakeFilter = 'open' // 'open' | 'done' | 'all'
   let mistakeCh = -1
   let deferredInstall = null
+  const isWebHost = () => /github\.io$/.test(location.hostname) || location.hostname === 'localhost'
   let toastTimer = null
 
   const $ = s => document.querySelector(s)
@@ -212,7 +213,7 @@ window.App = (() => {
       <div class="tools">
         ${syncBadgeHtml()}
         <button type="button" class="violet hide-sm" onclick="window.App.go('ai')">📷 拍照识题</button>
-        ${deferredInstall ? `<button type="button" class="hide-sm" onclick="window.App.installPwa()">📲 安装应用</button>` : ''}
+        ${isWebHost() ? `<a class="btn hide-sm" href="https://github.com/ChenMingrui7978/study-hub/releases/latest" target="_blank" rel="noopener noreferrer">📲 安装应用</a>` : ''}
         <button type="button" class="ghost" aria-label="切换深浅色主题" onclick="window.App.toggleDark()">${state.dark ? '☀️ 浅色' : '🌙 深色'}</button>
       </div>
     `
@@ -938,7 +939,7 @@ window.App = (() => {
             <li><strong>Android（Chrome / Edge）</strong>：点右上角菜单 →「安装应用 / 添加到主屏幕」。</li>
           </ul>
           <div class="tools">
-            ${deferredInstall ? `<button type="button" class="primary" onclick="window.App.installPwa()">📲 立即安装为桌面/手机应用</button>` : '<span class="tag good">已支持离线缓存（Service Worker）</span>'}
+            ${isWebHost() ? `<a class="btn primary" href="https://github.com/ChenMingrui7978/study-hub/releases/latest" target="_blank" rel="noopener noreferrer">📲 前往 GitHub 下载 Windows / Android 安装包</a>` : '<span class="tag good">已安装客户端，离线可用</span>'}
             <button type="button" onclick="window.App.toggleDark()">${state.dark ? '☀️ 切回浅色模式' : '🌙 切换深色模式'}</button>
           </div>
         </section>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-hub-v5'
+const CACHE_NAME = 'study-hub-v6'
 const APP_SHELL = [
   './',
   './index.html',
