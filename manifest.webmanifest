@@ -1,0 +1,20 @@
+{
+  "name": "理工科期末复习工作台 · 电路分析 & 复变函数",
+  "short_name": "复习工作台",
+  "description": "跨平台大学课程期末复习系统：电路分析（第六版体系）+ 复变函数与积分变换 + 电路实验室 + AI 拍照识题",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#1d4ed8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
