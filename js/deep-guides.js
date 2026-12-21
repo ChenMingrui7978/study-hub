@@ -497,6 +497,57 @@ window.StudyDeepGuides = (() => {
     }
   }
 
+  const COMPLEX_EXAM_SPINE = [
+    {
+      lecture: '高频模块 1',
+      ch: 1,
+      module: '解析函数 · C-R 方程与共轭调和构造',
+      weight: '必考大题 14–16 分',
+      points: '讨论非解析函数（如 $z\\operatorname{Re}(z),\\;x^2-\\mathrm iy$）的连续、可导与解析性；定待定参数使 $u(x,y)$ 调和，求共轭调和函数 $v(x,y)$ 与带初值的 $f(z)$；复对数主值与一般复幂。',
+      checkpoints: ['点可导 vs 解析域', '偏积分法求共轭调和', '代初值定常数 C']
+    },
+    {
+      lecture: '高频模块 2',
+      ch: 2,
+      module: '复积分 · 柯西积分与高阶导数公式',
+      weight: '必考大题 10–14 分',
+      points: '柯西-古萨定理快速判零（奇点全在闭路外）；基本圆周积分 $\\oint\\frac{\\mathrm dz}{(z-z_0)^{n+1}}$；含参数 $a$ 分类讨论高阶导数积分；路径无关原函数求值（如 $\\int ze^{z^2}\\mathrm dz$）。',
+      checkpoints: ['奇点内外分类', '高阶导数勿忘除以 n!', '原函数牛顿-莱布尼茨']
+    },
+    {
+      lecture: '高频模块 3',
+      ch: 3,
+      module: '级数 · 收敛半径与多环域洛朗展开',
+      weight: '必考大题 12–16 分',
+      points: '泰勒展开收敛半径 = 展开中心到最近奇点距离（年年填空必考！）；同一有理函数在多个不同去心邻域/圆环域的分式洛朗展开（提大项凑 $|w|<1$）。',
+      checkpoints: ['最近奇点距离秒杀 R', '部分分式 + 提大项', '统一写成 (z-z₀) 幂']
+    },
+    {
+      lecture: '高频模块 4',
+      ch: 4,
+      module: '留数综合 · 复积分巧算与实定积分',
+      weight: '核心压轴',
+      points: '零点/极点阶数（含 $\\infty$ 处极点）；扩充复平面全留数和为零秒杀圆内超高阶极点积分；两类必考实积分（偶有理函数 $\\int_0^\\infty$ 与三角分母 $\\int_0^\\pi\\frac{\\mathrm dx}{a+\\sin^2 x}$）。',
+      checkpoints: ['圆内高阶极点转圆外+∞', '上半平面极点留数', '二倍角化单位圆留数']
+    },
+    {
+      lecture: '高频模块 5',
+      ch: 5,
+      module: '共形映射 · 角形/带形域映为单位圆',
+      weight: '必考大题 8–12 分',
+      points: '伸缩率 $|w\'(z_0)|$ 与旋转角 $\\arg w\'(z_0)$；关于圆周对称点 $R^2/\\bar z_0$；角形域 $0<\\arg z<\\pi/n$ 与半带形域经幂/三角映射至上半平面再组合分式线性映射至单位圆盘。',
+      checkpoints: ['角形用 z^α / 带形用 e^{kz}', '上半平面→单位圆标准式', '代内点检验防映外部']
+    },
+    {
+      lecture: '高频模块 6',
+      ch: 7,
+      module: '积分变换 · 傅氏性质与拉氏解 ODE',
+      weight: '工科必考 12–16 分',
+      points: '傅里叶时移、展缩与 $\\delta(\\omega\\pm\\omega_0)$ 广义对；拉普拉斯卷积计算（$t*\\sin t,\\;t*t$）；拉氏变换求解带初值二阶常系数非齐次微分方程（含共振项 $te^{at}$）。',
+      checkpoints: ['时移/频移/对称性', '卷积定理 F(s)G(s)', '拉氏解 ODE 代初值验算']
+    }
+  ]
+
   function get(courseId, chIdx) {
     if (courseId === 'circuit') return CIRCUIT[chIdx] || null
     if (courseId === 'complex') return COMPLEX[chIdx] || null
@@ -511,8 +562,18 @@ window.StudyDeepGuides = (() => {
     return CIRCUIT_SPRINT.examBlueprint
   }
 
-  function getCircuitSpineByChapter(chNum) {
-    const list = CIRCUIT_SPRINT.examBlueprint
+  function getComplexExamSpine() {
+    return COMPLEX_EXAM_SPINE
+  }
+
+  function getExamSpine(courseId) {
+    if (courseId === 'circuit') return CIRCUIT_SPRINT.examBlueprint
+    if (courseId === 'complex') return COMPLEX_EXAM_SPINE
+    return []
+  }
+
+  function getSpineByChapter(courseId, chNum) {
+    const list = getExamSpine(courseId)
     const idx = list.findIndex(x => x.ch === chNum)
     if (idx < 0) return null
     return {
@@ -524,5 +585,17 @@ window.StudyDeepGuides = (() => {
     }
   }
 
-  return { get, getCircuitSprintGuide, getCircuitExamSpine, getCircuitSpineByChapter }
+  function getCircuitSpineByChapter(chNum) {
+    return getSpineByChapter('circuit', chNum)
+  }
+
+  return {
+    get,
+    getCircuitSprintGuide,
+    getCircuitExamSpine,
+    getComplexExamSpine,
+    getExamSpine,
+    getSpineByChapter,
+    getCircuitSpineByChapter
+  }
 })()

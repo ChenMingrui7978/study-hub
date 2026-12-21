@@ -126,8 +126,10 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     const passCount = sourceList.filter(x => getStatus(cp, x.id) === 'pass').length
     const retryCount = sourceList.filter(x => getStatus(cp, x.id) === 'retry').length
 
-    const spineChs = new Set((window.StudyDeepGuides?.getCircuitExamSpine?.() || []).map(x => x.ch))
-    const spineCount = course.id === 'circuit' ? sourceList.filter(x => spineChs.has(x.ch)).length : 0
+    const spineList = window.StudyDeepGuides?.getExamSpine?.(course.id) || []
+    const spineChs = new Set(spineList.map(x => x.ch))
+    const hasSpine = spineList.length > 0
+    const spineCount = hasSpine ? sourceList.filter(x => spineChs.has(x.ch)).length : 0
     const quickChips = course.id === 'circuit'
       ? (window.StudyAiFinder?.QUICK_PROMPTS_CIRCUIT || [])
       : (window.StudyAiFinder?.QUICK_PROMPTS_COMPLEX || [])
@@ -136,7 +138,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
       : []
 
     const filtered = sourceList.filter(it => {
-      if (chFilter === -2 && course.id === 'circuit' && !spineChs.has(it.ch)) return false
+      if (chFilter === -2 && hasSpine && !spineChs.has(it.ch)) return false
       if (chFilter >= 0 && it.ch !== chFilter) return false
       const st = getStatus(cp, it.id)
       if (statusFilter === 'todo' && st) return false
@@ -151,7 +153,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
         <p>纸上列式推导后拍照上传，大模型结合标准详解逐行批改打分；内置 <strong>AI 按知识点找题 &amp; 查找同类型题</strong>，薄弱考点一网打尽！</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.DrillGrader.setTab('bank')">🎯 精选全解大题库（${sourceList.length} 题含详解）</button>
-          ${course.id === 'circuit' ? `<button type="button" onclick="window.DrillGrader.setChFilter(-2)">🔥 直刷期末主线（${spineCount} 题）</button>` : ''}
+          ${hasSpine ? `<button type="button" onclick="window.DrillGrader.setChFilter(-2)">🔥 直刷期末主线（${spineCount} 题）</button>` : ''}
           <button type="button" onclick="document.getElementById('customDrillJson').click()">＋ 导入个人本机题库 JSON</button>
           <input id="customDrillJson" type="file" accept=".json,application/json" style="display:none" onchange="window.DrillGrader.importCustomBank(this.files[0]);this.value=''">
         </div>
@@ -219,10 +221,10 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
             <span class="tag neutral">未刷 ${sourceList.length - passCount - retryCount}</span>
           </div>
           <div class="tools">
-            ${course.id === 'circuit' ? `<button type="button" class="${chFilter === -2 ? 'primary' : ''}" onclick="window.DrillGrader.setChFilter(${chFilter === -2 ? -1 : -2})">🎯 只看期末主线（${spineCount} 题）</button>` : ''}
+            ${hasSpine ? `<button type="button" class="${chFilter === -2 ? 'primary' : ''}" onclick="window.DrillGrader.setChFilter(${chFilter === -2 ? -1 : -2})">🎯 只看期末主线（${spineCount} 题）</button>` : ''}
             <select onchange="window.DrillGrader.setChFilter(+this.value)">
               <option value="-1" ${chFilter === -1 ? 'selected' : ''}>全部章节</option>
-              ${course.id === 'circuit' ? `<option value="-2" ${chFilter === -2 ? 'selected' : ''}>🎯 期末主线六章（第 3/4/7/13/14/15 章）</option>` : ''}
+              ${hasSpine ? `<option value="-2" ${chFilter === -2 ? 'selected' : ''}>🎯 期末主线六大模块（${course.id === 'circuit' ? '第 3/4/7/13/14/15 章' : '第 2/3/4/5/6/8 章'}）</option>` : ''}
               ${course.chapters.map((ch, i) => `<option value="${i}" ${i === chFilter ? 'selected' : ''}>${esc(ch.num)} ${esc(ch.title)}</option>`).join('')}
             </select>
             <select onchange="window.DrillGrader.setStatusFilter(this.value)">

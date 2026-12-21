@@ -1,4 +1,4 @@
-// 复变函数与积分变换全 8 章原创精编全解大题（+56 题，含原 24 题共 80 道全解大题）
+// 复变函数与积分变换全 8 章原创精编全解大题（+76 题，含原 24 题共 100 道全解大题）
 // 100% 原创自编，零第三方商业教材版权内容；全部配套规范 LaTeX 详解与 10 分制 AI 批改细则
 window.StudyDrillBankComplexExt = [
   // ===== 第 1 章：复数与复变函数（ch: 0，+7 题，共 10 题） =====
@@ -351,5 +351,127 @@ window.StudyDrillBankComplexExt = [
     q: '用拉氏变换求解积分方程 $f(t) = 1 + \\int_0^t f(\\tau)\\,\\mathrm d\\tau$。',
     solution: '右边积分即 $f(t) * 1$，取拉氏变换：\n$$F(s) = \\frac{1}{s} + \\frac{F(s)}{s} \\implies F(s)\\left(1 - \\frac{1}{s}\\right) = \\frac{1}{s} \\implies F(s) = \\frac{1}{s - 1}$$\n反变换得：$f(t) = e^t\\varepsilon(t)$！（验算 $1 + \\int_0^t e^\\tau\\,\\mathrm d\\tau = e^t$ 完美成立！）。',
     rubric: '1) 转为代数方程解出 F(s)=1/(s-1)（6分）；2) 反变换得 e^t（4分）。'
+  },
+
+  // ===== 高频期末真题同型强化专练（+20 题，覆盖全部 8 章核心压轴与高频填空模板） =====
+  {
+    id: 'm-0-11', ch: 0, tag: '高次复数幂实虚部、共轭与主辐角综合', diff: '必考',
+    q: '已知复数 $z = \\frac{\\sqrt{2}}{2}(1 + \\mathrm i)$，求 $w = z^{80} + z^{40} - 1$ 的实部、虚部、共轭复数与主辐角。',
+    solution: '1. 化为指数形式：$z = e^{\\mathrm i\\frac{\\pi}{4}}$。\n2. 计算高次幂：$z^{80} = e^{\\mathrm i 20\\pi} = 1$，$z^{40} = e^{\\mathrm i 10\\pi} = 1$。\n3. 故 $w = 1 + 1 - 1 = 1$，因此实部为 $1$，虚部为 $0$，共轭复数 $\\bar w = 1$，主辐角 $\\arg w = 0$。',
+    rubric: '1) 化为指数式 e^{iπ/4}（4分）；2) 准确算出 w=1 及四项属性（6分）。'
+  },
+  {
+    id: 'm-0-12', ch: 0, tag: '复数模平方恒等式证明（平行四边形法则）', diff: '重点',
+    q: '证明对任意复数 $z_1, z_2 \\in \\mathbb C$，均有 $|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)$，并说明几何意义。',
+    solution: '利用 $|w|^2 = w\\bar w$ 展开：\n$$|z_1 + z_2|^2 = (z_1 + z_2)(\\bar z_1 + \\bar z_2) = |z_1|^2 + |z_2|^2 + 2\\operatorname{Re}(z_1\\bar z_2)$$\n$$|z_1 - z_2|^2 = (z_1 - z_2)(\\bar z_1 - \\bar z_2) = |z_1|^2 + |z_2|^2 - 2\\operatorname{Re}(z_1\\bar z_2)$$\n两式相加交叉项抵消，立得 $|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2(|z_1|^2 + |z_2|^2)$。\n几何意义：平行四边形两条对角线长度的平方和等于四条边长度的平方和。',
+    rubric: '1) 展开两模平方并正确写出交叉项 ±2Re(z₁z̄₂)（7分）；2) 相加得证并述几何意义（3分）。'
+  },
+  {
+    id: 'm-1-11', ch: 1, tag: '分段复变函数在原点的连续性判定', diff: '必考',
+    q: '讨论分段函数 $f(z) = \\begin{cases}\\dfrac{z\\operatorname{Im}(z)}{\\bar z}, & z\\neq 0 \\\\ 0, & z = 0\\end{cases}$ 在 $z = 0$ 处的连续性。',
+    solution: '对任意 $z \\neq 0$，利用 $|\\bar z| = |z|$ 与 $|\\operatorname{Im}(z)| = |y| \\le |z|$，做模估计：\n$$|f(z) - f(0)| = \\left|\\frac{z\\operatorname{Im}(z)}{\\bar z}\\right| = \\frac{|z|\\cdot|\\operatorname{Im}(z)|}{|\\bar z|} = |\\operatorname{Im}(z)| \\le |z|$$\n当 $z \\to 0$ 时 $|z| \\to 0$，由夹逼准则知 $\\lim_{z\\to 0} f(z) = 0 = f(0)$，故 $f(z)$ 在 $z = 0$ 处**连续**！',
+    rubric: '1) 写出 |f(z)-f(0)|=|Im(z)|≤|z|（7分）；2) 由夹逼准则得出在 z=0 连续（3分）。'
+  },
+  {
+    id: 'm-1-12', ch: 1, tag: '定参数使 u 调和并求带初值解析函数', diff: '必考',
+    q: '设 $u(x, y) = 3x^2 + 4xy - ay^2$。(1) 求常数 $a$ 使 $u$ 为调和函数；(2) 求解析函数 $f(z) = u + \\mathrm iv$，使其满足 $f(\\mathrm i) = -3 + 2\\mathrm i$。',
+    solution: '1. 由调和条件 $u_{xx} + u_{yy} = 6 - 2a = 0 \\implies a = 3$。\n2. 由 C-R 方程：$v_y = u_x = 6x + 4y \\implies v = 6xy + 2y^2 + \\varphi(x)$。\n3. 对 $x$ 求偏导并匹配 $-u_y = -(4x - 6y) = 6y - 4x$：\n$$v_x = 6y + \\varphi\'(x) = 6y - 4x \\implies \\varphi\'(x) = -4x \\implies \\varphi(x) = -2x^2 + C$$\n4. 故 $f(z) = (3x^2+4xy-3y^2) + \\mathrm i(-2x^2+6xy+2y^2+C) = (3 - 2\\mathrm i)z^2 + \\mathrm iC$。\n5. 代入初值 $f(\\mathrm i) = -(3 - 2\\mathrm i) + \\mathrm iC = -3 + (2 + C)\\mathrm i = -3 + 2\\mathrm i \\implies C = 0$，故 $f(z) = (3 - 2\\mathrm i)z^2$。',
+    rubric: '1) 求出 a=3（3分）；2) 用 C-R 偏积分求出 v(x,y)（4分）；3) 代初值定出 C=0 并化为 z 表达式（3分）。'
+  },
+  {
+    id: 'm-1-13', ch: 1, tag: '复初等函数周期、双曲三角与多值对数', diff: '基础',
+    q: '计算：(1) $f(z) = e^{z/3}$ 的基本周期；(2) $\\cos\\!\\left(\\mathrm i\\frac{\\pi}{3}\\right)$ 的值；(3) $\\operatorname{Ln}(-2 + 2\\mathrm i)$ 的全部值。',
+    solution: '1. 令 $e^{(z+T)/3} = e^{z/3} \\implies \\frac{T}{3} = 2\\pi\\mathrm i \\implies$ 基本周期 $T = 6\\pi\\mathrm i$。\n2. $\\cos(\\mathrm iy) = \\cosh y$，故 $\\cos\\!\\left(\\mathrm i\\frac{\\pi}{3}\\right) = \\cosh\\frac{\\pi}{3} = \\frac{e^{\\pi/3} + e^{-\\pi/3}}{2}$。\n3. $|-2+2\\mathrm i| = 2\\sqrt{2}$，第二象限主辐角 $\\frac{3\\pi}{4}$，故 $\\operatorname{Ln}(-2+2\\mathrm i) = \\frac{3}{2}\\ln 2 + \\mathrm i\\left(\\frac{3\\pi}{4} + 2k\\pi\\right)\\;(k\\in\\mathbb Z)$。',
+    rubric: '三小问依次 3、3、4 分；注意基本周期为 6πi 及 Ln 必带 +2kπi。'
+  },
+  {
+    id: 'm-2-11', ch: 2, tag: '含参数 a 分类讨论的柯西高阶导数积分', diff: '必考',
+    q: '计算正向圆周积分 $I = \\oint_{|z|=2} \\frac{e^{2z}}{(z - a)^3}\\,\\mathrm dz$，其中 $a$ 为满足 $|a| \\neq 2$ 的任意复数。',
+    solution: '被积函数唯一奇点为 $z = a$，按其相对闭路 $|z| = 2$ 的位置分两种情形：\n1. **当 $|a| > 2$ 时**：奇点 $a$ 在闭路外部，被积函数在 $|z|\\le 2$ 上处处解析，由柯西-古萨定理得 $I = 0$。\n2. **当 $|a| < 2$ 时**：奇点 $a$ 在闭路内部，令 $f(z) = e^{2z}$，由高阶导数公式（$n = 2$）：\n$$I = \\frac{2\\pi\\mathrm i}{2!} f\'\'(a) = \\pi\\mathrm i \\cdot 4e^{2a} = 4\\pi\\mathrm i e^{2a}$$',
+    rubric: '1) 明确按 |a|>2 与 |a|<2 分类（4分）；2) |a|>2 得 0（2分）；3) |a|<2 正确算出 4πi e^{2a}（4分）。'
+  },
+  {
+    id: 'm-2-12', ch: 2, tag: '路径无关原函数求值与复分部积分', diff: '必考',
+    q: '计算下列复积分：(1) $I_1 = \\int_C z e^{z^2}\\,\\mathrm dz$，其中 $C$ 是曲线 $z = e^{\\mathrm it}\\sin^2 t\\;(t: 0\\to\\frac{\\pi}{2})$；(2) $I_2 = \\int_0^{\\mathrm i} z\\cos z\\,\\mathrm dz$。',
+    solution: '1. $ze^{z^2}$ 全平面解析，积分与路径无关！起点 $z(0) = 0$，终点 $z(\\pi/2) = \\mathrm i$，原函数为 $\\frac{1}{2}e^{z^2}$：\n$$I_1 = \\left.\\frac{1}{2}e^{z^2}\\right|_0^{\\mathrm i} = \\frac{1}{2}(e^{-1} - 1)$$\n2. $z\\cos z$ 全平面解析，直接分部积分：\n$$I_2 = \\left[z\\sin z + \\cos z\\right]_0^{\\mathrm i} = \\mathrm i\\sin(\\mathrm i) + \\cos(\\mathrm i) - 1 = -\\sinh 1 + \\cosh 1 - 1 = e^{-1} - 1$$',
+    rubric: '1) 指出解析性、确定起终点并算出 I₁=(e⁻¹-1)/2（5分）；2) 分部积分并化简得 I₂=e⁻¹-1（5分）。'
+  },
+  {
+    id: 'm-2-13', ch: 2, tag: '闭路积分奇点定位快速判零', diff: '基础',
+    q: '计算正向闭路积分 $I = \\oint_{|z|=1} \\frac{\\cos(z^{50} + z + 1)}{z^2 - 2z - 8}\\,\\mathrm dz$。',
+    solution: '分解分母：$z^2 - 2z - 8 = (z - 4)(z + 2)$。\n两奇点 $z_1 = 4\\;(|4|=4>1)$ 与 $z_2 = -2\\;(|-2|=2>1)$ 均严格位于闭路 $|z| = 1$ 的**外部**！\n分子 $\\cos(z^{50}+z+1)$ 在全平面解析，故被积函数在 $|z|\\le 1$ 上处处解析；由柯西-古萨定理，**积分直接为 $0$**（切勿被高次 $z^{50}$ 吓住！）。',
+    rubric: '1) 分解分母找出奇点 4, -2 均在单位圆外（6分）；2) 由柯西-古萨定理直接判 0（4分）。'
+  },
+  {
+    id: 'm-3-11', ch: 3, tag: '泰勒展开收敛半径（到最近奇点距离）', diff: '必考',
+    q: '求下列函数在指定中心 $z_0$ 展开为泰勒级数的收敛半径 $R$：(1) $f_1(z) = \\frac{1}{z^2 + 2z - 8}$ 在 $z_0 = 1 + \\mathrm i$；(2) $f_2(z) = \\frac{1}{z - 2\\mathrm i} e^{\\frac{1}{z - 4}}$ 在 $z_0 = 0$；(3) $f_3(z) = \\tan z$ 在 $z_0 = \\frac{\\pi}{4}$。',
+    solution: '收敛半径 $R$ 恒等于展开中心 $z_0$ 到函数**最近奇点**的距离：\n1. $f_1$ 奇点为 $z = 2$ 与 $z = -4$。距 $z_0 = 1+\\mathrm i$ 的距离分别为 $|2 - (1+\\mathrm i)| = \\sqrt{2}$ 与 $|-4 - (1+\\mathrm i)| = \\sqrt{26}$，故 $R_1 = \\sqrt{2}$。\n2. $f_2$ 奇点为 $z = 2\\mathrm i$（距原点 $2$）与 $z = 4$（距原点 $4$），故 $R_2 = \\min(2, 4) = 2$。\n3. $\\tan z$ 的奇点为 $z = \\frac{\\pi}{2} + k\\pi$，距 $z_0 = \\frac{\\pi}{4}$ 最近的奇点是 $\\frac{\\pi}{2}$，故 $R_3 = \\left|\\frac{\\pi}{2} - \\frac{\\pi}{4}\\right| = \\frac{\\pi}{4}$。',
+    rubric: '三小题分别 4、3、3 分；核心是找全所有奇点并取最小欧氏距离。'
+  },
+  {
+    id: 'm-3-12', ch: 3, tag: '同一有理函数在两不同去心邻域洛朗展开', diff: '必考',
+    q: '将 $f(z) = \\frac{1}{(z - 2)(z - 5)}$ 分别在去心邻域 (1) $0 < |z - 2| < 3$ 与 (2) $0 < |z - 5| < 3$ 内展开为洛朗级数。',
+    solution: '先部分分式分解：$f(z) = \\frac{1}{3}\\left(\\frac{1}{z - 5} - \\frac{1}{z - 2}\\right)$。\n1. 在 $0 < |z - 2| < 3$ 内，令 $t = z - 2\\;(0 < |t| < 3)$，则 $z - 5 = t - 3$：\n$$\\frac{1}{t - 3} = -\\frac{1}{3}\\cdot\\frac{1}{1 - t/3} = -\\sum_{n=0}^\\infty \\frac{(z-2)^n}{3^{n+1}}$$\n故 $f(z) = -\\frac{1}{3(z-2)} - \\sum_{n=0}^\\infty \\frac{(z-2)^n}{3^{n+2}}$。\n2. 在 $0 < |z - 5| < 3$ 内，令 $u = z - 5\\;(0 < |u| < 3)$，则 $z - 2 = u + 3$：\n$$\\frac{1}{u + 3} = \\frac{1}{3}\\cdot\\frac{1}{1 + u/3} = \\sum_{n=0}^\\infty (-1)^n \\frac{(z-5)^n}{3^{n+1}}$$\n故 $f(z) = \\frac{1}{3(z-5)} - \\sum_{n=0}^\\infty (-1)^n \\frac{(z-5)^n}{3^{n+2}}$。',
+    rubric: '1) 正确拆部分分式（2分）；2) 第一环域展式正确（4分）；3) 第二环域展式正确且全用 (z-5) 表示（4分）。'
+  },
+  {
+    id: 'm-3-13', ch: 3, tag: '指数分式 e^z/(z-2) 洛朗与泰勒双展开', diff: '必考',
+    q: '已知函数 $f(z) = \\frac{e^z}{z - 2}$：(1) 在 $z_0 = 2$ 的去心邻域 $0 < |z - 2| < \\infty$ 展开为洛朗级数；(2) 指出其在 $z_0 = 0$ 的泰勒展开式收敛半径，并写出前 3 项。',
+    solution: '1. 令 $t = z - 2$，则 $e^z = e^2 e^t = e^2 \\sum_{n=0}^\\infty \\frac{t^n}{n!}$，除以 $t$ 得：\n$$f(z) = e^2 \\sum_{n=0}^\\infty \\frac{(z - 2)^{n-1}}{n!} = \\frac{e^2}{z - 2} + e^2 + \\frac{e^2}{2!}(z - 2) + \\cdots\\quad(0 < |z-2| < \\infty)$$\n2. 奇点为 $z = 2$，故在 $z_0 = 0$ 泰勒展开收敛半径 $R = 2$。利用 $\\frac{1}{z-2} = -\\frac{1}{2}(1 + \\frac{z}{2} + \\frac{z^2}{4} + \\cdots)$ 与 $e^z = 1 + z + \\frac{z^2}{2} + \\cdots$ 柯西乘积得：\n$$f(z) = -\\frac{1}{2} - \\frac{3}{4}z - \\frac{5}{8}z^2 - \\cdots\\quad(|z| < 2)$$',
+    rubric: '1) 正确换元得 z₀=2 洛朗展式（6分）；2) 给出 R=2 及 z₀=0 前三项系数（4分）。'
+  },
+  {
+    id: 'm-4-11', ch: 4, tag: '无穷远点留数秒杀圆内超高阶极点积分', diff: '压轴',
+    q: '利用留数定理计算正向圆周积分 $I = \\oint_{|z|=2} \\frac{\\mathrm dz}{(z - \\mathrm i)^9 (z + 1)(z - 4)}$（提示：勿对 9 阶极点硬求 8 阶导！）。',
+    solution: '被积函数 $f(z)$ 在扩充复平面内的全部孤立奇点为：圆内 $z = \\mathrm i$（9 阶极点）、$z = -1$（单极点）；圆外仅 $z = 4$（单极点）与 $z = \\infty$！\n由**扩充复平面全留数和为零**：\n$$I = 2\\pi\\mathrm i\\left(\\operatorname{Res}[f, \\mathrm i] + \\operatorname{Res}[f, -1]\\right) = -2\\pi\\mathrm i\\left(\\operatorname{Res}[f, 4] + \\operatorname{Res}[f, \\infty]\\right)$$\n1. 求圆外单极点留数：$\\operatorname{Res}[f, 4] = \\left.\\frac{1}{(z-\\mathrm i)^9(z+1)}\\right|_{z=4} = \\frac{1}{5(4 - \\mathrm i)^9}$。\n2. 求无穷远点留数：因 $f(z) \\sim z^{-11}$ 衰减阶数 $\\ge 2$，故 $\\operatorname{Res}[f, \\infty] = 0$！\n3. 两行秒杀得：$I = -\\frac{2\\pi\\mathrm i}{5(4 - \\mathrm i)^9}$！',
+    rubric: '1) 巧妙改用圆外奇点+无穷远点全留数和公式（5分）；2) 算出 Res[f,4] 与 Res[f,∞]=0（3分）；3) 勿漏负号给出最终结果（2分）。'
+  },
+  {
+    id: 'm-4-12', ch: 4, tag: '留数计算有理偶函数实定积分', diff: '必考',
+    q: '利用留数计算实积分 $I = \\int_0^{+\\infty} \\frac{x^2}{(x^2 + 1)(x^2 + 9)}\\,\\mathrm dx$。',
+    solution: '1. 被积函数为偶函数，故 $I = \\frac{1}{2}\\int_{-\\infty}^{+\\infty} \\frac{x^2}{(x^2+1)(x^2+9)}\\,\\mathrm dx$。\n2. 令 $f(z) = \\frac{z^2}{(z^2+1)(z^2+9)}$，分母次数比分子高 2，上半平面有两个单极点 $z_1 = \\mathrm i,\\;z_2 = 3\\mathrm i$：\n$$\\operatorname{Res}[f, \\mathrm i] = \\frac{-1}{(2\\mathrm i)(8)} = \\frac{\\mathrm i}{16},\\qquad \\operatorname{Res}[f, 3\\mathrm i] = \\frac{-9}{(-8)(6\\mathrm i)} = -\\frac{3\\mathrm i}{16}$$\n3. 由留数定理：\n$$I = \\frac{1}{2} \\cdot 2\\pi\\mathrm i \\left(\\frac{\\mathrm i}{16} - \\frac{3\\mathrm i}{16}\\right) = \\pi\\mathrm i\\left(-\\frac{\\mathrm i}{8}\\right) = \\frac{\\pi}{8}$$',
+    rubric: '1) 化为 1/2 乘全实轴积分并找准上半平面极点 i, 3i（3分）；2) 准确算出两留数（5分）；3) 合并得 π/8（2分）。'
+  },
+  {
+    id: 'm-4-13', ch: 4, tag: '留数计算含 sin²x / cos²x 的三角实积分', diff: '压轴',
+    q: '利用留数计算含参实积分 $I = \\int_0^\\pi \\frac{\\mathrm dx}{a + \\sin^2 x}\\;(a > 0)$。',
+    solution: '1. 二倍角降幂：$\\sin^2 x = \\frac{1 - \\cos 2x}{2}$，令 $\\theta = 2x$，则 $x\\in[0,\\pi]\\Rightarrow \\theta\\in[0,2\\pi]$：\n$$I = \\int_0^{2\\pi} \\frac{\\mathrm d\\theta}{(2a + 1) - \\cos\\theta}$$\n2. 令 $z = e^{\\mathrm i\\theta},\\;\\cos\\theta = \\frac{z+z^{-1}}{2},\\;\\mathrm d\\theta = \\frac{\\mathrm dz}{\\mathrm iz}$：\n$$I = \\oint_{|z|=1} \\frac{2\\mathrm i\\,\\mathrm dz}{z^2 - 2(2a+1)z + 1}$$\n3. 分母两根 $z_{1,2} = (2a+1) \\pm 2\\sqrt{a(a+1)}$，因 $z_1 z_2 = 1$ 且 $2a+1 > 1$，仅有 $z_2 = (2a+1) - 2\\sqrt{a(a+1)}$ 位于单位圆内！\n4. 单极点留数：$\\operatorname{Res} = \\frac{2\\mathrm i}{z_2 - z_1} = \\frac{2\\mathrm i}{-4\\sqrt{a(a+1)}} = \\frac{-\\mathrm i}{2\\sqrt{a(a+1)}}$，故：\n$$I = 2\\pi\\mathrm i \\cdot \\frac{-\\mathrm i}{2\\sqrt{a(a+1)}} = \\frac{\\pi}{\\sqrt{a(a+1)}}$$',
+    rubric: '1) 二倍角换元化为 0 到 2π 积分（3分）；2) 正确化为单位圆围道并筛出圆内根 z₂（4分）；3) 算出 π/√[a(a+1)]（3分）。'
+  },
+  {
+    id: 'm-4-14', ch: 4, tag: '高阶零点、极点与无穷远点极点阶数综合', diff: '必考',
+    q: '分别判定：(1) $z = 0$ 是 $f_1(z) = z^{10}(\\cos z^2 - 1)$ 的几阶零点；(2) $z = 0$ 是 $f_2(z) = \\frac{e^{z^2} - 1 - z^2}{z^{2026}}$ 的几阶极点；(3) $z = \\infty$ 是 $f_3(z) = -\\frac{3}{z} - z^6(z^8 - z^3 + 1)$ 的几阶极点。',
+    solution: '1. 泰勒展开首项：$\\cos z^2 - 1 = -\\frac{z^4}{2!} + \\cdots$，乘 $z^{10}$ 后首项为 $-\\frac{1}{2}z^{14}$，故 $z = 0$ 是 **$14$ 阶零点**。\n2. 分子展开首项：$e^{z^2} - 1 - z^2 = \\frac{z^4}{2!} + \\cdots$，除以 $z^{2026}$ 后最低次幂为 $z^{-2022}$，故 $z = 0$ 是 **$2022$ 阶极点**。\n3. 令 $t = 1/z$，$f_3(1/t) = -3t - t^{-14} + t^{-9} - t^{-6}$，负幂最高次为 $t^{-14}$，故 $z = \\infty$ 是 **$14$ 阶极点**（多项式最高次数即 $\\infty$ 点极点阶数！）。',
+    rubric: '三小题依次 3、3、4 分；用泰勒首项对比可 10 秒准确秒杀。'
+  },
+  {
+    id: 'm-5-11', ch: 5, tag: '组合共形映射：狭角形域映为单位圆盘', diff: '必考',
+    q: '构造一个共形映射，将角形域 $D: 0 < \\arg z < \\frac{\\pi}{6}$ 映为单位圆盘 $|w| < 1$。',
+    solution: '两步组合法：\n1. 用幂映射 $\\zeta = z^6$ 将张角 $\\frac{\\pi}{6}$ 乘 6 展开为上半平面 $\\operatorname{Im}(\\zeta) > 0$；\n2. 用标准分式线性映射 $w = \\frac{\\zeta - \\mathrm i}{\\zeta + \\mathrm i}$ 将上半平面映为单位圆盘 $|w| < 1$。\n复合得：$w = \\frac{z^6 - \\mathrm i}{z^6 + \\mathrm i}$。\n**内点验算**：取 $z = e^{\\mathrm i\\frac{\\pi}{12}} \\in D \\implies \\zeta = e^{\\mathrm i\\frac{\\pi}{2}} = \\mathrm i \\implies w = 0$（恰在单位圆盘圆心！）。',
+    rubric: '1) 用 z⁶ 展成上半平面（4分）；2) 复合分式线性映射（4分）；3) 代内点检验正确（2分）。'
+  },
+  {
+    id: 'm-5-12', ch: 5, tag: '组合共形映射：半带形域映为单位圆盘', diff: '压轴',
+    q: '求一个共形映射，将垂直半带形域 $D: 0 < \\operatorname{Re}(z) < \\frac{\\pi}{2},\\;\\operatorname{Im}(z) > 0$ 映为单位圆盘 $|w| < 1$。',
+    solution: '三步组合法：\n1. **半带形 $\\to$ 第一象限**：用 $\\zeta_1 = \\sin z$（令 $z=x+\\mathrm iy$，则 $\\sin z = \\sin x\\cosh y + \\mathrm i\\cos x\\sinh y$；当 $0<x<\\frac{\\pi}{2}, y>0$ 时实虚部均严格大于 0，恰映为第一象限！）。\n2. **第一象限 $\\to$ 上半平面**：$\\zeta_2 = \\zeta_1^2 = \\sin^2 z$。\n3. **上半平面 $\\to$ 单位圆盘**：$w = \\frac{\\zeta_2 - \\mathrm i}{\\zeta_2 + \\mathrm i} = \\frac{\\sin^2 z - \\mathrm i}{\\sin^2 z + \\mathrm i}$。\n**验算**：取内点 $z = \\frac{\\pi}{4} + \\mathrm i$，实虚部均正故 $\\operatorname{Im}(\\sin^2 z) > 0 \\implies |w| < 1$！',
+    rubric: '1) 选用 sin z（或 cos z）把半带形展开到象限/半平面（5分）；2) 组合平方与分式线性映射至单位圆（3分）；3) 内点验算无误（2分）。'
+  },
+  {
+    id: 'm-6-11', ch: 6, tag: '广义余弦谱逆变换与时移性质综合', diff: '基础',
+    q: '已知某实信号的傅里叶变换为 $F(\\omega) = \\pi[\\delta(\\omega + \\omega_0) + \\delta(\\omega - \\omega_0)]$，求该原函数 $f(t)$，并写出 $f(t - t_0)$ 的傅里叶变换。',
+    solution: '1. 由逆变换公式与 $\\delta$ 筛选性质：\n$$f(t) = \\frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty} \\pi[\\delta(\\omega+\\omega_0)+\\delta(\\omega-\\omega_0)]e^{\\mathrm i\\omega t}\\,\\mathrm d\\omega = \\frac{e^{-\\mathrm i\\omega_0 t} + e^{\\mathrm i\\omega_0 t}}{2} = \\cos(\\omega_0 t)$$\n2. 由时移性质 $\\mathcal F\\{f(t - t_0)\\} = e^{-\\mathrm i\\omega t_0}F(\\omega)$：\n$$\\mathcal F\\{\\cos\\omega_0(t - t_0)\\} = \\pi e^{-\\mathrm i\\omega t_0}[\\delta(\\omega + \\omega_0) + \\delta(\\omega - \\omega_0)]$$',
+    rubric: '1) 正确反推出 f(t)=cos(ω₀t)（6分）；2) 写出时移因子 e^{-iωt₀}（4分）。'
+  },
+  {
+    id: 'm-7-11', ch: 7, tag: '拉普拉斯卷积计算（t * cos t 与 t * t）', diff: '必考',
+    q: '当 $t > 0$ 时，利用拉氏卷积定理计算：(1) $t * t$；(2) $t * \\cos t$。',
+    solution: '1. $\\mathcal L\\{t * t\\} = \\frac{1}{s^2}\\cdot\\frac{1}{s^2} = \\frac{1}{s^4} = \\frac{1}{6}\\cdot\\frac{3!}{s^4} \\implies t * t = \\frac{t^3}{6}$。\n2. $\\mathcal L\\{t * \\cos t\\} = \\frac{1}{s^2}\\cdot\\frac{s}{s^2+1} = \\frac{1}{s(s^2+1)} = \\frac{1}{s} - \\frac{s}{s^2+1}$，反变换得：\n$$t * \\cos t = 1 - \\cos t\\quad(t > 0)$$',
+    rubric: '1) 算出 t*t = t³/6（4分）；2) 拆部分分式反变换得 1 - cos t（6分）。'
+  },
+  {
+    id: 'm-7-12', ch: 7, tag: '拉氏变换解含共振项二阶常系数 ODE', diff: '必考',
+    q: '用拉普拉斯变换求解常微分方程初值问题：$y\'\' - 5y\' + 6y = e^{3t},\\;y(0) = 0,\\;y\'(0) = 1$。',
+    solution: '1. 两边取拉氏变换并代入 $y(0)=0, y\'(0)=1$：\n$$(s^2 Y - 1) - 5sY + 6Y = \\frac{1}{s - 3} \\implies (s - 2)(s - 3)Y = 1 + \\frac{1}{s - 3} = \\frac{s - 2}{s - 3}$$\n2. 约去 $(s - 2)$ 惊喜化简！得：\n$$Y(s) = \\frac{1}{(s - 3)^2}$$\n3. 查表（频移性质 $\\mathcal L\\{te^{at}\\} = \\frac{1}{(s-a)^2}$）立得：\n$$y(t) = t e^{3t}\\quad(t \\ge 0)$$\n（验算：$y(0)=0,\\;y\'(0)=1,\\;y\'\'-5y\'+6y=(9t+6)e^{3t}-5(3t+1)e^{3t}+6te^{3t}=e^{3t}$ 完全正确！）。',
+    rubric: '1) 正确取拉氏变换并带入初值（4分）；2) 化简得 Y(s)=1/(s-3)²（3分）；3) 反变换得 y(t)=t e^{3t} 并验算（3分）。'
   }
 ]
