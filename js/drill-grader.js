@@ -2,7 +2,7 @@ window.DrillGrader = (() => {
   const CUSTOM_BANK_KEY = 'study-hub-custom-drill-v1'
 
   let tab = 'bank'        // 'bank'
-  let chFilter = -1
+  let chFilter = -1 // -1: all, -2: circuit PPT exam spine (Ch 3/4/7/13/14/15), >=0: specific chapter
   let statusFilter = 'all' // 'all' | 'todo' | 'pass' | 'retry'
   let activeItem = null    // currently opened problem object
   let workImgs = []        // student's handwritten solution photos (dataUrls)
@@ -109,7 +109,11 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     const passCount = sourceList.filter(x => getStatus(cp, x.id) === 'pass').length
     const retryCount = sourceList.filter(x => getStatus(cp, x.id) === 'retry').length
 
+    const spineChs = new Set((window.StudyDeepGuides?.getCircuitExamSpine?.() || []).map(x => x.ch))
+    const spineCount = course.id === 'circuit' ? sourceList.filter(x => spineChs.has(x.ch)).length : 0
+
     const filtered = sourceList.filter(it => {
+      if (chFilter === -2 && course.id === 'circuit' && !spineChs.has(it.ch)) return false
       if (chFilter >= 0 && it.ch !== chFilter) return false
       const st = getStatus(cp, it.id)
       if (statusFilter === 'todo' && st) return false
@@ -137,8 +141,10 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
             <span class="tag neutral">未刷 ${sourceList.length - passCount - retryCount}</span>
           </div>
           <div class="tools">
+            ${course.id === 'circuit' ? `<button type="button" class="${chFilter === -2 ? 'primary' : ''}" onclick="window.DrillGrader.setChFilter(${chFilter === -2 ? -1 : -2})">🎯 只看期末主线（${spineCount} 题）</button>` : ''}
             <select onchange="window.DrillGrader.setChFilter(+this.value)">
-              <option value="-1">全部章节</option>
+              <option value="-1" ${chFilter === -1 ? 'selected' : ''}>全部章节</option>
+              ${course.id === 'circuit' ? `<option value="-2" ${chFilter === -2 ? 'selected' : ''}>🎯 期末主线六章（第 3/4/7/13/14/15 章）</option>` : ''}
               ${course.chapters.map((ch, i) => `<option value="${i}" ${i === chFilter ? 'selected' : ''}>${esc(ch.num)} ${esc(ch.title)}</option>`).join('')}
             </select>
             <select onchange="window.DrillGrader.setStatusFilter(this.value)">

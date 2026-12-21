@@ -242,18 +242,48 @@ window.App = (() => {
     const recent = cp.log.slice(-30)
     const acc = recent.length ? Math.round(recent.filter(x => x.ok).length * 100 / recent.length) + '%' : '未开始'
 
-    // Build smart next-step recommendation
-    const nextChIdx = Math.min(c.chapters.length - 1, Math.max(0, cp.lastCh || (c.id === 'circuit' ? 1 : 0)))
+    // Build smart next-step recommendation (for Circuit, default directly to PPT Main Spine start: Ch 3 L1-L4)
+    const nextChIdx = Math.min(c.chapters.length - 1, Math.max(0, cp.lastCh || (c.id === 'circuit' ? 3 : 0)))
     const nextCh = c.chapters[nextChIdx]
+    const spine = c.id === 'circuit' ? (window.StudyDeepGuides?.getCircuitExamSpine?.() || []) : []
+    const spineMap = new Map(spine.map(item => [item.ch, item]))
+
+    const renderChapterRow = (ch, idx) => {
+      const secs = ch.sections?.length || 0
+      const done = (ch.sections || []).filter((_, sIdx) => cp.secDone[`${idx}-${sIdx}`]).length
+      const lv = Number(cp.chLevel[idx] || 0)
+      const sc = Number(cp.scope[idx] || 0)
+      const sp = spineMap.get(idx)
+      return `
+        <div class="line">
+          <div class="bar">
+            <div>
+              <strong>${esc(ch.num)}　${esc(ch.title)}</strong>
+              <div class="tools" style="margin-top:4px">
+                ${sp ? `<span class="tag danger">🎯 课堂主线 · ${esc(sp.lecture)}</span>` : ''}
+                <span class="tag ${lv === 3 ? 'good' : lv === 1 ? 'warn' : 'neutral'}">${LEVELS[lv]}</span>
+                ${sc ? `<span class="tag ${sc === 5 ? 'danger' : 'neutral'}">${SCOPES[sc]}</span>` : ''}
+                <small>${done} / ${secs} 节</small>
+              </div>
+            </div>
+            <div class="tools">
+              ${sp ? `<button type="button" onclick="window.App.openDrillChapter(${idx})">刷本章题</button>` : ''}
+              ${ch.notesUrl ? `<a class="btn" href="${esc(ch.notesUrl)}" target="_blank" rel="noopener noreferrer">读书笔记 ↗</a>` : ''}
+              <button type="button" class="primary" onclick="window.App.openChapter(${idx})">进入学习</button>
+            </div>
+          </div>
+          <div class="track"><i style="width:${secs ? Math.round(done * 100 / secs) : 0}%"></i></div>
+        </div>`
+    }
 
     return `
       <section class="hero">
         <h1>${c.icon} ${esc(c.name)}</h1>
-        <p>${esc(c.subtitle)}</p>
+        <p>${c.id === 'circuit' ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），搭配 61 道全解大题、22 条考前避坑与 14 个交互电路实验' : esc(c.subtitle)}</p>
         <div class="tools">
-          <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">继续学习：${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
-          ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前避坑 22 条专题</button>` : ''}
-          <button type="button" onclick="window.App.go('drill')">📝 刷题与 AI 拍照批改</button>
+          <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">${c.id === 'circuit' ? '🎯 主线继续：' : '继续学习：'}${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
+          ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前冲刺与 22 条避坑</button>` : ''}
+          <button type="button" onclick="window.App.openDrillChapter(${c.id === 'circuit' ? -2 : -1})">📝 ${c.id === 'circuit' ? '刷期末主线大题' : '刷题与 AI 拍照批改'}</button>
           <button type="button" onclick="window.App.go('practice')">✍️ 参数化练习</button>
           <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理笔记</button>
           ${c.hasLab ? `<button type="button" onclick="window.App.go('lab')">🔬 电路实验室</button>` : ''}
@@ -268,36 +298,58 @@ window.App = (() => {
         <div class="kpi"><b>${acc}</b><span>近期练习正确率（共 ${cp.log.length} 题）</span></div>
       </div>
 
+      ${spine.length ? `
+        <section class="card">
+          <div class="bar mb">
+            <div>
+              <h2>🎯 期末核心考点主线（L1–L16 · 按课堂进度逐级推进）</h2>
+              <small>紧扣期末必考六大模块（第 3 → 4 → 7 → 13 → 14 → 15 章），建议优先沿主线顺序完成精讲与刷题</small>
+            </div>
+            <button type="button" class="primary" onclick="window.App.openDrillChapter(-2)">📝 集中刷主线必考大题</button>
+          </div>
+          <div class="grid-2">
+            ${spine.map(item => {
+              const chObj = c.chapters[item.ch]
+              const secs = chObj?.sections?.length || 0
+              const done = (chObj?.sections || []).filter((_, sIdx) => cp.secDone[`${item.ch}-${sIdx}`]).length
+              return `
+                <div class="sec-item">
+                  <div class="bar">
+                    <div>
+                      <span class="tag danger">${esc(item.lecture)}</span>
+                      <strong style="margin-left:6px">${esc(item.module)}</strong>
+                    </div>
+                    <span class="tag ${item.weight === '核心压轴' ? 'danger' : 'warn'}">${esc(item.weight)}</span>
+                  </div>
+                  <div class="mt" style="font-size:13.5px">${window.MathRender.renderRichText(item.points)}</div>
+                  ${item.checkpoints?.length ? `<div class="tools mt">${item.checkpoints.map(p => `<span class="tag neutral">✓ ${esc(p)}</span>`).join('')}</div>` : ''}
+                  <div class="track mt"><i style="width:${secs ? Math.round(done * 100 / secs) : 0}%"></i></div>
+                  <div class="bar mt">
+                    <small>本章小节进度：${done} / ${secs} 节</small>
+                    <div class="tools">
+                      <button type="button" onclick="window.App.openDrillChapter(${item.ch})">📝 刷本章大题</button>
+                      <button type="button" class="primary" onclick="window.App.openChapter(${item.ch})">进入第 ${item.ch} 章精讲 →</button>
+                    </div>
+                  </div>
+                </div>`
+            }).join('')}
+          </div>
+        </section>` : ''}
+
       <div class="split">
         <section class="card">
           <div class="bar mb">
-            <h2>课程章节总览</h2>
+            <h2>${spine.length ? '🎯 主线章节与全书目录' : '课程章节总览'}</h2>
             <small>${esc(c.editionNote)}</small>
           </div>
-          ${c.chapters.map((ch, idx) => {
-            const secs = ch.sections?.length || 0
-            const done = (ch.sections || []).filter((_, sIdx) => cp.secDone[`${idx}-${sIdx}`]).length
-            const lv = Number(cp.chLevel[idx] || 0)
-            const sc = Number(cp.scope[idx] || 0)
-            return `
-              <div class="line">
-                <div class="bar">
-                  <div>
-                    <strong>${esc(ch.num)}　${esc(ch.title)}</strong>
-                    <div class="tools" style="margin-top:4px">
-                      <span class="tag ${lv === 3 ? 'good' : lv === 1 ? 'warn' : 'neutral'}">${LEVELS[lv]}</span>
-                      ${sc ? `<span class="tag ${sc === 5 ? 'danger' : 'neutral'}">${SCOPES[sc]}</span>` : ''}
-                      <small>${done} / ${secs} 节</small>
-                    </div>
-                  </div>
-                  <div class="tools">
-                    ${ch.notesUrl ? `<a class="btn" href="${esc(ch.notesUrl)}" target="_blank" rel="noopener noreferrer">读书笔记 ↗</a>` : ''}
-                    <button type="button" class="primary" onclick="window.App.openChapter(${idx})">进入学习</button>
-                  </div>
-                </div>
-                <div class="track"><i style="width:${secs ? Math.round(done * 100 / secs) : 0}%"></i></div>
-              </div>`
-          }).join('')}
+          ${spine.length ? `
+            <h3 style="margin:6px 0 8px">一、期末核心考点主线（6 章必考）</h3>
+            ${spine.map(item => c.chapters[item.ch] ? renderChapterRow(c.chapters[item.ch], item.ch) : '').join('')}
+            <details class="mt">
+              <summary style="cursor:pointer;font-weight:700;padding:8px 0">二、先修基础与拓展参考章节（其余 ${c.chapters.length - spine.length} 章 · 点击展开）</summary>
+              ${c.chapters.map((ch, idx) => spineMap.has(idx) ? '' : renderChapterRow(ch, idx)).join('')}
+            </details>
+          ` : c.chapters.map((ch, idx) => renderChapterRow(ch, idx)).join('')}
         </section>
 
         <div>
@@ -343,6 +395,7 @@ window.App = (() => {
     const sc = Number(cp.scope[chIdx] || 0)
     const diagramHtml = window.StudyDiagrams?.get(c.id, chIdx) || ''
     const deep = window.StudyDeepGuides?.get(c.id, chIdx) || null
+    const spineInfo = c.id === 'circuit' ? window.StudyDeepGuides?.getCircuitSpineByChapter?.(chIdx) : null
 
     return `
       <section class="card">
@@ -350,7 +403,10 @@ window.App = (() => {
           <div class="tools fill">
             <button type="button" ${chIdx <= 0 ? 'disabled' : ''} onclick="window.App.openChapter(${chIdx - 1})">← 上一章</button>
             <select aria-label="选择章节" class="fill" style="max-width:380px" onchange="window.App.openChapter(+this.value)">
-              ${c.chapters.map((x, i) => `<option value="${i}" ${i === chIdx ? 'selected' : ''}>${esc(x.num)} ${esc(x.title)}</option>`).join('')}
+              ${c.chapters.map((x, i) => {
+                const sp = c.id === 'circuit' ? window.StudyDeepGuides?.getCircuitSpineByChapter?.(i) : null
+                return `<option value="${i}" ${i === chIdx ? 'selected' : ''}>${sp ? `🎯[${sp.item.lecture}] ` : ''}${esc(x.num)} ${esc(x.title)}</option>`
+              }).join('')}
             </select>
             <button type="button" ${chIdx >= c.chapters.length - 1 ? 'disabled' : ''} onclick="window.App.openChapter(${chIdx + 1})">下一章 →</button>
           </div>
@@ -369,11 +425,31 @@ window.App = (() => {
         </div>
 
         <h1>${esc(ch.num)}　${esc(ch.title)}</h1>
+        ${c.id === 'circuit' ? (spineInfo ? `
+          <div class="deep-box example mb" style="margin-top:10px">
+            <div class="bar">
+              <div>
+                <span class="tag danger">🎯 期末核心主线 · ${spineInfo.index + 1} / ${spineInfo.total}（${esc(spineInfo.item.lecture)}）</span>
+                <span class="tag warn" style="margin-left:6px">${esc(spineInfo.item.weight)}</span>
+              </div>
+              <div class="tools">
+                ${spineInfo.prevCh != null ? `<button type="button" onclick="window.App.openChapter(${spineInfo.prevCh})">← 上一主线（第 ${spineInfo.prevCh} 章）</button>` : ''}
+                ${spineInfo.nextCh != null ? `<button type="button" class="primary" onclick="window.App.openChapter(${spineInfo.nextCh})">下一主线（第 ${spineInfo.nextCh} 章）→</button>` : `<button type="button" class="primary" onclick="window.App.go('sprint')">🔥 进入考前冲刺总表 →</button>`}
+              </div>
+            </div>
+            <div class="mt" style="font-size:13.5px">${window.MathRender.renderRichText(spineInfo.item.points)}</div>
+            ${spineInfo.item.checkpoints?.length ? `<div class="tools mt">${spineInfo.item.checkpoints.map(p => `<span class="tag neutral">✓ ${esc(p)}</span>`).join('')}</div>` : ''}
+          </div>` : `
+          <div class="bar mb" style="margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--bg)">
+            <small class="mut">📚 本章为先修基础 / 拓展参考章节（非 L1–L16 主线六章，可用于查漏补缺）</small>
+            <button type="button" onclick="window.App.openChapter(3)">🎯 返回期末主线起点（第 3 章）</button>
+          </div>`) : ''}
         ${ch.summary ? `<p>${window.MathRender.renderRichText(ch.summary)}</p>` : ''}
         <div class="src-bar">
           ${ch.sourceNote ? `<span class="tag neutral">📌 ${esc(ch.sourceNote)}</span>` : ''}
           ${ch.notesUrl ? `<a class="btn" href="${esc(ch.notesUrl)}" target="_blank" rel="noopener noreferrer">📖 打开本章读书笔记 (mumuowo) ↗</a>` : ''}
-          ${chTopics.length ? `<button type="button" class="primary" onclick="window.App.startChapterPractice(${chIdx})">✍️ 本章专题练习（${chTopics.length} 组题型）</button>` : ''}
+          <button type="button" class="primary" onclick="window.App.openDrillChapter(${chIdx})">📝 刷本章全解大题</button>
+          ${chTopics.length ? `<button type="button" onclick="window.App.startChapterPractice(${chIdx})">✍️ 本章参数化练习（${chTopics.length} 组）</button>` : ''}
           <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.App.go('ai')">📷 拍本章题/板书</button>
         </div>
       </section>
@@ -538,29 +614,32 @@ window.App = (() => {
         <section class="card">
           <div class="bar mb">
             <div>
-              <h2>🎯 期末核心考纲地图（L1–L16 专题全对齐）</h2>
-              <small>按课堂核心教学进度直击必考大题与压轴推导，点击对应章节即可精讲+刷题</small>
+              <h2>🎯 期末核心考纲主线（L1–L16 六大模块全对齐）</h2>
+              <small>按课堂核心教学进度直击必考大题与压轴推导，点击即可跳转精讲或刷题</small>
             </div>
-            <span class="tag danger">期末必考</span>
+            <span class="tag danger">期末主线</span>
           </div>
           <div class="grid-2">
-            ${sg.examBlueprint.map((item, idx) => {
-              const targetCh = [3, 7, 13, 14, 15][idx]
-              return `
-                <div class="sec-item">
-                  <div class="bar">
-                    <strong>${esc(item.module)}</strong>
-                    <span class="tag ${idx === 1 || idx === 3 ? 'danger' : 'warn'}">${esc(item.weight)}</span>
+            ${sg.examBlueprint.map(item => `
+              <div class="sec-item">
+                <div class="bar">
+                  <div>
+                    <span class="tag danger">${esc(item.lecture)}</span>
+                    <strong style="margin-left:6px">${esc(item.module)}</strong>
                   </div>
-                  <div class="mt">${window.MathRender.renderRichText(item.points)}</div>
-                  ${typeof targetCh === 'number' ? `<button type="button" class="mt" onclick="window.App.openChapter(${targetCh})">进入第 ${targetCh} 章深度精讲 →</button>` : ''}
-                </div>`
-            }).join('')}
+                  <span class="tag ${item.weight === '核心压轴' ? 'danger' : 'warn'}">${esc(item.weight)}</span>
+                </div>
+                <div class="mt">${window.MathRender.renderRichText(item.points)}</div>
+                <div class="tools mt">
+                  <button type="button" class="primary" onclick="window.App.openChapter(${item.ch})">进入第 ${item.ch} 章深度精讲 →</button>
+                  <button type="button" onclick="window.App.openDrillChapter(${item.ch})">📝 刷本章大题</button>
+                </div>
+              </div>`).join('')}
           </div>
         </section>` : ''}
 
       <section class="card">
-        <h2 class="mb">🧭 五条主线考场总纲</h2>
+        <h2 class="mb">🧭 L1–L16 主线解题思维总纲</h2>
         <div class="grid-2">
           ${sg.fiveLines.map(item => `
             <div class="sec-item">
@@ -1364,6 +1443,10 @@ window.App = (() => {
       await deferredInstall.userChoice.catch(() => {})
       deferredInstall = null
       renderNav()
+    },
+    openDrillChapter(chIdx) {
+      window.DrillGrader?.setChFilter?.(chIdx)
+      this.go('drill')
     }
   }
 })()
