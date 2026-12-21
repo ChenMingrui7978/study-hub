@@ -190,6 +190,9 @@ window.App = (() => {
       <button type="button" class="nav-btn ai-pill ${view === 'ai' ? 'active' : ''}" onclick="window.App.go('ai')">
         <span>📷</span><span>AI 拍照识题 / 笔记</span><span class="pill">AI</span>
       </button>
+      <button type="button" class="nav-btn ${view === 'upload' ? 'active' : ''}" onclick="window.App.go('upload')">
+        <span>📤</span><span>上传资料 · AI 入库</span><span class="pill">扩展</span>
+      </button>
       <button type="button" class="nav-btn ${view === 'pdf' ? 'active' : ''}" onclick="window.App.go('pdf')">
         <span>📖</span><span>本地 PDF 笔记</span>${state.pdfs.length ? `<span class="pill">${state.pdfs.length}</span>` : ''}
       </button>
@@ -201,7 +204,7 @@ window.App = (() => {
     const titles = {
       overview: '学习总览', chapters: '章节学习', sprint: '考前避坑与冲刺专题', formulas: '公式手册', lab: '电路实验室',
       drill: '刷题中心与 AI 拍照批改', practice: '参数计算与模拟考试', mistakes: '错题本', notes: '学习笔记与复习计划',
-      ai: 'AI 拍照识题与知识点整理', pdf: '个人本地 PDF 笔记阅读器', settings: '设置、AI 模型与学科扩展'
+      ai: 'AI 拍照识题与知识点整理', upload: '上传资料 · 自己的大模型整理并同步', pdf: '个人本地 PDF 笔记阅读器', settings: '设置、AI 模型与学科扩展'
     }
 
     $('#topbar').innerHTML = `
@@ -279,13 +282,14 @@ window.App = (() => {
     return `
       <section class="hero">
         <h1>${c.icon} ${esc(c.name)}</h1>
-        <p>${c.id === 'circuit' ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），搭配 61 道全解大题、22 条考前避坑与 14 个交互电路实验' : esc(c.subtitle)}</p>
+        <p>${c.id === 'circuit' ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），内置 205 道原创精编课后全解大题、AI 找同类型题、22 条考前避坑与 14 个交互电路实验' : esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">${c.id === 'circuit' ? '🎯 主线继续：' : '继续学习：'}${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
           ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前冲刺与 22 条避坑</button>` : ''}
           <button type="button" onclick="window.App.openDrillChapter(${c.id === 'circuit' ? -2 : -1})">📝 ${c.id === 'circuit' ? '刷期末主线大题' : '刷题与 AI 拍照批改'}</button>
           <button type="button" onclick="window.App.go('practice')">✍️ 参数化练习</button>
           <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理笔记</button>
+          <button type="button" onclick="window.App.go('upload')">📤 上传资料 AI 入库</button>
           ${c.hasLab ? `<button type="button" onclick="window.App.go('lab')">🔬 电路实验室</button>` : ''}
           ${(c.externalLinks || []).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(l.label)}</a>`).join('')}
         </div>
@@ -449,6 +453,7 @@ window.App = (() => {
           ${ch.sourceNote ? `<span class="tag neutral">📌 ${esc(ch.sourceNote)}</span>` : ''}
           ${ch.notesUrl ? `<a class="btn" href="${esc(ch.notesUrl)}" target="_blank" rel="noopener noreferrer">📖 打开本章读书笔记 (mumuowo) ↗</a>` : ''}
           <button type="button" class="primary" onclick="window.App.openDrillChapter(${chIdx})">📝 刷本章全解大题</button>
+          <button type="button" onclick="window.App.openTopicDrill('${esc(ch.title)}')">🔍 AI 找知识点相关题</button>
           ${chTopics.length ? `<button type="button" onclick="window.App.startChapterPractice(${chIdx})">✍️ 本章参数化练习（${chTopics.length} 组）</button>` : ''}
           <button type="button" class="violet" onclick="window.AiStudio.setChapter(${chIdx});window.App.go('ai')">📷 拍本章题/板书</button>
         </div>
@@ -605,7 +610,7 @@ window.App = (() => {
           ${window.MathRender.renderRichText(sg.masterOneLine)}
         </div>
         <div class="tools mt">
-          <button type="button" class="hero-main" onclick="window.App.go('drill')">📝 去刷 61 道电路全解大题（含期末 L1–L16 专题）</button>
+          <button type="button" class="hero-main" onclick="window.App.openDrillChapter(-2)">📝 去刷 122 道 L1–L16 期末主线大题（全库 205 题）</button>
           <button type="button" onclick="window.print()">🖨️ 打印考前 3 分钟避坑总表</button>
         </div>
       </section>
@@ -1117,6 +1122,7 @@ window.App = (() => {
       mistakes: viewMistakes,
       notes: viewNotes,
       ai: () => window.AiStudio.renderHtml(c),
+      upload: () => window.StudyMaterialSync.renderHtml(c),
       pdf: () => window.PdfReader.renderHtml(),
       settings: viewSettings
     }
@@ -1446,6 +1452,10 @@ window.App = (() => {
     },
     openDrillChapter(chIdx) {
       window.DrillGrader?.setChFilter?.(chIdx)
+      this.go('drill')
+    },
+    openTopicDrill(query) {
+      window.DrillGrader?.openTopicSearch?.(query)
       this.go('drill')
     }
   }

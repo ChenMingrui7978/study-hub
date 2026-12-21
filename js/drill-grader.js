@@ -12,6 +12,15 @@ window.DrillGrader = (() => {
   let grading = false
   let abortCtrl = null
   let pasteBound = false
+  // AI Finder state (topic search & similar-problem search)
+  let topicQuery = ''
+  let aiTopicLoading = false
+  let aiTopicText = ''
+  let aiTopicMatches = []
+  let aiSimilarLoading = false
+  let aiSimilarText = ''
+  let aiSimilarMatches = []
+  let finderAbort = null
 
   function loadCustomBank() {
     try {
@@ -111,6 +120,12 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
 
     const spineChs = new Set((window.StudyDeepGuides?.getCircuitExamSpine?.() || []).map(x => x.ch))
     const spineCount = course.id === 'circuit' ? sourceList.filter(x => spineChs.has(x.ch)).length : 0
+    const quickChips = course.id === 'circuit'
+      ? (window.StudyAiFinder?.QUICK_PROMPTS_CIRCUIT || [])
+      : (window.StudyAiFinder?.QUICK_PROMPTS_COMPLEX || [])
+    const topicHits = (topicQuery.trim() && window.StudyAiFinder)
+      ? window.StudyAiFinder.searchByTopic(topicQuery, sourceList, 12)
+      : []
 
     const filtered = sourceList.filter(it => {
       if (chFilter === -2 && course.id === 'circuit' && !spineChs.has(it.ch)) return false
@@ -124,13 +139,68 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
 
     return `
       <section class="hero">
-        <h1>📝 刷题中心与 AI 拍照批改</h1>
-        <p>纸上列式推导，手机拍下你的手写解答照片（支持多页连拍），大模型严格对照标准答案与评分细则逐行批改打分，错题连同手写原图一键归档！</p>
+        <h1>📝 刷题中心 · AI 拍照批改 &amp; 同类题查找</h1>
+        <p>纸上列式推导后拍照上传，大模型结合标准详解逐行批改打分；内置 <strong>AI 按知识点找题 &amp; 查找同类型题</strong>，薄弱考点一网打尽！</p>
         <div class="tools">
-          <button type="button" class="hero-main" onclick="window.DrillGrader.setTab('bank')">🎯 精选大题题库（${sourceList.length} 题含详解）</button>
+          <button type="button" class="hero-main" onclick="window.DrillGrader.setTab('bank')">🎯 精选全解大题库（${sourceList.length} 题含详解）</button>
+          ${course.id === 'circuit' ? `<button type="button" onclick="window.DrillGrader.setChFilter(-2)">🔥 直刷期末主线（${spineCount} 题）</button>` : ''}
           <button type="button" onclick="document.getElementById('customDrillJson').click()">＋ 导入个人本机题库 JSON</button>
           <input id="customDrillJson" type="file" accept=".json,application/json" style="display:none" onchange="window.DrillGrader.importCustomBank(this.files[0]);this.value=''">
         </div>
+      </section>
+
+      <section class="card">
+        <div class="bar mb">
+          <div>
+            <h2>🔍 AI 查找知识点相关题目（离线秒搜 + 大模型语义推荐）</h2>
+            <small>输入任意知识点、公式名或你卡壳的题型（如「浮地电压源」「冲激响应含冲激项」「共轭复根」），立刻匹配全库相关大题</small>
+          </div>
+          ${topicQuery ? `<button type="button" onclick="window.DrillGrader.clearTopicFinder()">清空检索</button>` : ''}
+        </div>
+        <div class="tools">
+          <input id="drillTopicInput" class="fill" placeholder="输入知识点、题型或粘贴不会的题干片段…" value="${esc(topicQuery)}" onkeydown="if(event.key==='Enter')window.DrillGrader.setTopicQuery(this.value)">
+          <button type="button" class="primary" onclick="window.DrillGrader.setTopicQuery(document.getElementById('drillTopicInput').value)">🔎 本地秒搜相关题</button>
+          <button type="button" class="violet" ${aiTopicLoading ? 'disabled' : ''} onclick="window.DrillGrader.runAiTopicFind()">${aiTopicLoading ? '⏳ AI 检索中…' : '✨ AI 深度匹配并排刷题路线'}</button>
+        </div>
+        <div class="tools mt">
+          <small class="mut">高频考点直达：</small>
+          ${quickChips.slice(0, 8).map(lbl => `<button type="button" class="ghost" style="font-size:12.5px;padding:4px 9px" onclick="window.DrillGrader.setTopicQuery('${esc(lbl)}')">${esc(lbl)}</button>`).join('')}
+        </div>
+        ${topicQuery.trim() ? `
+          <div class="mt">
+            <small><strong>本地智能匹配结果（找到 ${topicHits.length} 道高度相关题）：</strong></small>
+            ${topicHits.length ? `
+              <div class="grid-2 mt">
+                ${topicHits.slice(0, 8).map(({ item, reasons }) => {
+                  const ch = course.chapters[item.ch]
+                  return `
+                    <div class="sec-item">
+                      <div class="bar">
+                        <div class="tools">
+                          <span class="tag neutral">${esc(ch ? ch.num : '')}</span>
+                          <span class="tag">${esc(item.tag)}</span>
+                          ${reasons.map(r => `<span class="tag good">${esc(r)}</span>`).join('')}
+                        </div>
+                        <button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(item.id)}')">去刷这题 →</button>
+                      </div>
+                      <div class="mt" style="font-size:13.5px">${window.MathRender.renderRichText(item.q.slice(0, 140) + (item.q.length > 140 ? '…' : ''))}</div>
+                    </div>`
+                }).join('')}
+              </div>` : '<p class="mut mt">本地未找到直接命中，可尝试换关键词或点击上方「✨ AI 深度匹配」进行语义检索。</p>'}
+          </div>` : ''}
+        ${(aiTopicText || aiTopicLoading) ? `
+          <div class="deep-box example mt">
+            <div class="bar mb">
+              <strong>🤖 AI 知识点语义推荐与刷题路线</strong>
+              ${aiTopicLoading ? `<button type="button" class="danger" onclick="window.DrillGrader.abortFinder()">停止</button>` : ''}
+            </div>
+            ${aiTopicMatches.length ? `
+              <div class="tools mb">
+                <small><strong>AI 推荐直达：</strong></small>
+                ${aiTopicMatches.map(it => `<button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(it.id)}')">🎯 ${esc(it.id)} · ${esc(it.tag)}</button>`).join('')}
+              </div>` : ''}
+            <div id="drillAiTopicBox" class="ai-output">${window.MathRender.renderRichText(aiTopicText || '正在分析知识点并匹配题库…')}</div>
+          </div>` : ''}
       </section>
 
       <section class="card">
@@ -185,6 +255,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
               </div>
               <div class="tools mt">
                 <button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(it.id)}')">✍️ 做题并拍照批改</button>
+                <button type="button" onclick="window.DrillGrader.openItem('${esc(it.id)}', true)">🔍 找同类型题</button>
               </div>
             </section>`
         }).join('')}
@@ -297,7 +368,121 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
             <button type="button" class="danger" onclick="window.DrillGrader.archiveWrong()">📌 连同手写图收入错题本</button>
           </div>
         </section>
-      </div>`
+      </div>
+
+      ${renderSimilarSection(course, item)}`
+  }
+
+  function renderSimilarSection(course, item) {
+    const esc = window.MathRender.esc
+    const pool = getProblems(course)
+    const sims = window.StudyAiFinder ? window.StudyAiFinder.findSimilar(item, pool, 6) : []
+    return `
+      <section id="drillSimilarSection" class="card mt">
+        <div class="bar mb">
+          <div>
+            <h2>🔍 同类型题推荐与举一反三（本地秒搜 + AI 深度匹配）</h2>
+            <small>自动匹配相同核心考点、相近解法模型与同章变式题，点击直接切换练习</small>
+          </div>
+          <div class="tools">
+            <button type="button" class="violet" ${aiSimilarLoading ? 'disabled' : ''} onclick="window.DrillGrader.runAiSimilarFind()">
+              ${aiSimilarLoading ? '⏳ AI 正在深度匹配同类型题…' : '✨ 让 AI 深度匹配同类题并总结母题套路'}
+            </button>
+            ${aiSimilarLoading ? `<button type="button" class="danger" onclick="window.DrillGrader.abortFinder()">停止</button>` : ''}
+          </div>
+        </div>
+        ${(aiSimilarText || aiSimilarLoading) ? `
+          <div class="deep-box example mb">
+            <strong>🤖 AI 同类型母题归纳与进阶推荐</strong>
+            ${aiSimilarMatches.length ? `
+              <div class="tools mt mb">
+                <small><strong>AI 精选直达：</strong></small>
+                ${aiSimilarMatches.map(it => `<button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(it.id)}')">🎯 ${esc(it.id)} · ${esc(it.tag)}</button>`).join('')}
+              </div>` : ''}
+            <div id="drillAiSimilarBox" class="ai-output mt">${window.MathRender.renderRichText(aiSimilarText || '正在深度对比全库题型…')}</div>
+          </div>` : ''}
+        <div class="grid-2">
+          ${sims.map(({ item: s, reasons }) => {
+            const ch = course.chapters[s.ch]
+            return `
+              <div class="sec-item">
+                <div class="bar">
+                  <div class="tools">
+                    <span class="tag neutral">${esc(ch ? ch.num : '')}</span>
+                    <span class="tag">${esc(s.tag)}</span>
+                    ${reasons.slice(0, 2).map(r => `<span class="tag good">${esc(r)}</span>`).join('')}
+                  </div>
+                  <button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(s.id)}')">切去做这题 →</button>
+                </div>
+                <div class="mt" style="font-size:13.5px">${window.MathRender.renderRichText(s.q.slice(0, 140) + (s.q.length > 140 ? '…' : ''))}</div>
+              </div>`
+          }).join('') || '<p class="mut">暂无其他同类型题。</p>'}
+        </div>
+      </section>`
+  }
+
+  async function runAiTopicFind() {
+    const inp = document.getElementById('drillTopicInput')
+    if (inp) topicQuery = inp.value.trim()
+    if (!topicQuery) return window.App?.toast('请先输入想查找的知识点或题型！')
+    const course = window.App?.getCourse()
+    const pool = getProblems(course)
+    const cfg = window.StudyStore.loadAiConfig()
+    aiTopicLoading = true; aiTopicText = ''; aiTopicMatches = []
+    finderAbort = new AbortController()
+    window.App?.render()
+    try {
+      const res = await window.StudyAiFinder.runAiMatch({
+        mode: 'topic',
+        query: topicQuery,
+        allItems: pool,
+        aiCfg: cfg,
+        chLabelFn: it => course.chapters[it.ch]?.num || `第${it.ch}章`,
+        signal: finderAbort.signal,
+        onDelta: txt => {
+          aiTopicText = txt
+          const box = document.getElementById('drillAiTopicBox')
+          if (box) box.innerHTML = window.MathRender.renderRichText(txt)
+        }
+      })
+      aiTopicText = res.text
+      aiTopicMatches = res.matchedItems
+    } catch (e) {
+      if (e.name !== 'AbortError') aiTopicText = `**AI 语义匹配提示**：${e.message}`
+    } finally {
+      aiTopicLoading = false; finderAbort = null; window.App?.render()
+    }
+  }
+
+  async function runAiSimilarFind() {
+    if (!activeItem) return
+    const course = window.App?.getCourse()
+    const pool = getProblems(course)
+    const cfg = window.StudyStore.loadAiConfig()
+    aiSimilarLoading = true; aiSimilarText = ''; aiSimilarMatches = []
+    finderAbort = new AbortController()
+    window.App?.render()
+    try {
+      const res = await window.StudyAiFinder.runAiMatch({
+        mode: 'similar',
+        targetItem: activeItem,
+        allItems: pool,
+        aiCfg: cfg,
+        chLabelFn: it => course.chapters[it.ch]?.num || `第${it.ch}章`,
+        signal: finderAbort.signal,
+        onDelta: txt => {
+          aiSimilarText = txt
+          const box = document.getElementById('drillAiSimilarBox')
+          if (box) box.innerHTML = window.MathRender.renderRichText(txt)
+        }
+      })
+      aiSimilarText = res.text
+      aiSimilarMatches = res.matchedItems
+    } catch (e) {
+      if (e.name !== 'AbortError') aiSimilarText = `**AI 同类题匹配提示**：${e.message}`
+    } finally {
+      aiSimilarLoading = false; finderAbort = null; window.App?.render()
+    }
   }
 
   function mount() {
@@ -518,6 +703,12 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     setTab(t) { tab = t; activeItem = null; chFilter = -1; window.App?.render() },
     setChFilter(v) { chFilter = v; window.App?.render() },
     setStatusFilter(v) { statusFilter = v; window.App?.render() },
+    setTopicQuery(q) { topicQuery = String(q || '').trim(); aiTopicText = ''; aiTopicMatches = []; window.App?.render() },
+    openTopicSearch(q) { activeItem = null; topicQuery = String(q || '').trim(); aiTopicText = ''; aiTopicMatches = [] },
+    clearTopicFinder() { topicQuery = ''; aiTopicText = ''; aiTopicMatches = []; window.App?.render() },
+    runAiTopicFind,
+    runAiSimilarFind,
+    abortFinder() { finderAbort?.abort() },
     setWorkText(t) { workText = t },
     abort() { abortCtrl?.abort() },
     clearWork() { workImgs = []; window.App?.render() },
@@ -530,7 +721,7 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
       const src = (target === 'ref' ? refImgs : workImgs)[idx]
       if (src) window.App?.openModal('高清原图预览', `<img src="${src}" style="width:100%;border-radius:12px">`)
     },
-    openItem(id) {
+    openItem(id, scrollToSimilar = false) {
       const course = window.App?.getCourse()
       const found = findListForCurrent().find(x => x.id === id)
       if (!found) return
@@ -539,8 +730,14 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
       refImgs = []
       workText = ''
       gradeResult = ''
+      aiSimilarText = ''
+      aiSimilarMatches = []
       window.App?.render()
-      window.scrollTo(0, 0)
+      if (scrollToSimilar) {
+        setTimeout(() => document.getElementById('drillSimilarSection')?.scrollIntoView({ behavior: 'smooth' }), 80)
+      } else {
+        window.scrollTo(0, 0)
+      }
     },
     stepItem(delta) {
       if (!activeItem) return

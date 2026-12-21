@@ -546,7 +546,13 @@ window.StudyDrillBank = (() => {
   ]
 
   function list(courseId) {
-    if (courseId === 'circuit') return CIRCUIT
+    if (courseId === 'circuit') {
+      return [
+        ...CIRCUIT,
+        ...(window.StudyDrillBankCore6 || []),
+        ...(window.StudyDrillBankBase12 || [])
+      ].sort((a, b) => a.ch - b.ch || a.id.localeCompare(b.id, undefined, { numeric: true }))
+    }
     if (courseId === 'complex') return COMPLEX
     return []
   }

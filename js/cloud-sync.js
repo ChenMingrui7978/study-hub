@@ -80,7 +80,17 @@ window.CloudSync = (() => {
       }
       out[cid] = entry
     }
-    return { schema: 1, courses: out }
+    const customCourses = window.StudyStore?.loadCustomCourses?.() || []
+    let customDrill = []
+    try { customDrill = JSON.parse(localStorage.getItem('study-hub-custom-drill-v1') || '[]') } catch {}
+    return {
+      schema: 2,
+      courses: out,
+      ...(includeNotes ? {
+        customCourses: customCourses.slice(0, 20),
+        customDrill: Array.isArray(customDrill) ? customDrill.slice(0, 300) : []
+      } : {})
+    }
   }
 
   function applyRemotePayload(state, remoteData, includeNotes) {
@@ -106,6 +116,26 @@ window.CloudSync = (() => {
           const localById = new Map((cur.mistakes || []).map(m => [m.id, m]))
           cur.mistakes = entry.mistakes.map(rm => ({ ...rm, imgId: localById.get(rm.id)?.imgId || '' }))
         }
+      }
+    }
+    // Sync user-uploaded & AI-organized custom courses / custom drill problems when opt-in enabled
+    if (includeNotes) {
+      if (Array.isArray(remoteData.customCourses) && remoteData.customCourses.length) {
+        const localMap = new Map((window.StudyStore.loadCustomCourses() || []).map(c => [c.id, c]))
+        for (const rc of remoteData.customCourses) {
+          if (rc?.id && rc?.name) {
+            localMap.set(rc.id, rc)
+            try { window.StudyCourses?.register?.(rc) } catch {}
+          }
+        }
+        window.StudyStore.saveCustomCourses([...localMap.values()])
+      }
+      if (Array.isArray(remoteData.customDrill) && remoteData.customDrill.length) {
+        let localDrill = []
+        try { localDrill = JSON.parse(localStorage.getItem('study-hub-custom-drill-v1') || '[]') } catch {}
+        const byId = new Map(localDrill.map(x => [x.id, x]))
+        for (const rd of remoteData.customDrill) if (rd?.id && rd?.q) byId.set(rd.id, rd)
+        try { localStorage.setItem('study-hub-custom-drill-v1', JSON.stringify([...byId.values()])) } catch {}
       }
     }
   }
