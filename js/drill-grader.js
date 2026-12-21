@@ -4,6 +4,9 @@ window.DrillGrader = (() => {
   let tab = 'bank'        // 'bank'
   let chFilter = -1 // -1: all, -2: circuit PPT exam spine (Ch 3/4/7/13/14/15), >=0: specific chapter
   let statusFilter = 'all' // 'all' | 'todo' | 'pass' | 'retry'
+  let page = 1
+  let pageSize = 12
+  let lastCourseId = ''
   let activeItem = null    // currently opened problem object
   let workImgs = []        // student's handwritten solution photos (dataUrls)
   let refImgs = []         // optional extra reference photos (for custom items)
@@ -105,6 +108,11 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
 
   function renderHtml(course, cp) {
     const esc = window.MathRender.esc
+    if (lastCourseId && lastCourseId !== course.id) {
+      chFilter = -1
+      page = 1
+    }
+    lastCourseId = course.id
     if (activeItem && activeItem._courseId !== course.id) {
       activeItem = null
       workImgs = []
@@ -232,12 +240,64 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     `
   }
 
+  function buildPageNumbers(cur, total) {
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+    const set = new Set([1, total, cur, cur - 1, cur + 1, cur - 2, cur + 2].filter(p => p >= 1 && p <= total))
+    const arr = [...set].sort((a, b) => a - b)
+    const out = []
+    for (let i = 0; i < arr.length; i++) {
+      if (i > 0 && arr[i] - arr[i - 1] > 1) out.push('...')
+      out.push(arr[i])
+    }
+    return out
+  }
+
+  function renderPager(totalItems, curPage, totalPages, position) {
+    if (totalItems === 0) return ''
+    const nums = buildPageNumbers(curPage, totalPages)
+    const startIdx = (curPage - 1) * pageSize + 1
+    const endIdx = Math.min(totalItems, curPage * pageSize)
+    return `
+      <section class="card" style="padding:12px 16px">
+        <div class="bar">
+          <small class="mut">显示第 <strong>${startIdx}–${endIdx}</strong> 题，共 <strong>${totalItems}</strong> 题（第 <strong>${curPage} / ${totalPages}</strong> 页）</small>
+          <div class="tools">
+            <label><small>每页</small>
+              <select aria-label="每页显示题数" onchange="window.DrillGrader.setPageSize(+this.value)">
+                ${[12, 24, 48].map(n => `<option value="${n}" ${n === pageSize ? 'selected' : ''}>${n} 题</option>`).join('')}
+              </select>
+            </label>
+            <button type="button" ${curPage <= 1 ? 'disabled' : ''} onclick="window.DrillGrader.setPage(1)">« 首页</button>
+            <button type="button" ${curPage <= 1 ? 'disabled' : ''} onclick="window.DrillGrader.setPage(${curPage - 1})">← 上一页</button>
+            ${nums.map(n => n === '...'
+              ? '<span class="mut" style="padding:0 4px">…</span>'
+              : `<button type="button" class="${n === curPage ? 'primary' : ''}" onclick="window.DrillGrader.setPage(${n})">${n}</button>`
+            ).join('')}
+            <button type="button" ${curPage >= totalPages ? 'disabled' : ''} onclick="window.DrillGrader.setPage(${curPage + 1})">下一页 →</button>
+            <button type="button" ${curPage >= totalPages ? 'disabled' : ''} onclick="window.DrillGrader.setPage(${totalPages})">末页 »</button>
+            ${totalPages > 1 ? `
+              <span class="tools" style="gap:4px">
+                <input id="drillJump_${position}" type="number" min="1" max="${totalPages}" value="${curPage}" style="width:64px;padding:6px 8px" onkeydown="if(event.key==='Enter')window.DrillGrader.setPage(+this.value)">
+                <button type="button" onclick="window.DrillGrader.setPage(+document.getElementById('drillJump_${position}').value)">跳页</button>
+              </span>` : ''}
+          </div>
+        </div>
+      </section>`
+  }
+
   function renderBankCards(course, cp, items) {
     const esc = window.MathRender.esc
     if (!items.length) return '<section class="card"><p class="mut">当前筛选下暂无题目。</p></section>'
+    const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
+    if (page > totalPages) page = totalPages
+    if (page < 1) page = 1
+    const pageItems = items.slice((page - 1) * pageSize, page * pageSize)
+
     return `
+      <div id="drillListTop"></div>
+      ${renderPager(items.length, page, totalPages, 'top')}
       <div class="grid-2">
-        ${items.map(it => {
+        ${pageItems.map(it => {
           const ch = course.chapters[it.ch]
           const st = getStatus(cp, it.id)
           return `
@@ -247,11 +307,18 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
                   <div class="tools">
                     <span class="tag neutral">${esc(ch ? ch.num : '')}</span>
                     <span class="tag">${esc(it.tag || '综合题')}</span>
-                    <span class="tag ${it.diff === '必考' ? 'danger' : it.diff === '重点' ? 'warn' : 'neutral'}">${esc(it.diff || '标准')}</span>
+                    <span class="tag ${it.diff === '必考' || it.diff === '压轴' ? 'danger' : it.diff === '重点' ? 'warn' : 'neutral'}">${esc(it.diff || '标准')}</span>
                   </div>
                   ${st === 'pass' ? '<span class="tag good">✅ 已通过</span>' : st === 'retry' ? '<span class="tag warn">🔁 需重做</span>' : ''}
                 </div>
                 <div style="font-size:14.5px">${window.MathRender.renderRichText(it.q)}</div>
+                <details class="mt">
+                  <summary>📖 直接展开标准详解与评分细则</summary>
+                  <div class="deep-box example mt" style="font-size:13.5px">
+                    ${window.MathRender.renderRichText(it.solution)}
+                    ${it.rubric ? `<p class="mut mt"><strong>评分细则：</strong>${esc(it.rubric)}</p>` : ''}
+                  </div>
+                </details>
               </div>
               <div class="tools mt">
                 <button type="button" class="primary" onclick="window.DrillGrader.openItem('${esc(it.id)}')">✍️ 做题并拍照批改</button>
@@ -259,7 +326,8 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
               </div>
             </section>`
         }).join('')}
-      </div>`
+      </div>
+      ${totalPages > 1 ? renderPager(items.length, page, totalPages, 'bot') : ''}`
   }
 
   function renderDetailView(course, cp, item) {
@@ -700,9 +768,16 @@ ${item.rubric || '按公式正确性、步骤完整性、计算与单位准确�
     launchWebGrade,
     markStatus,
     archiveWrong,
-    setTab(t) { tab = t; activeItem = null; chFilter = -1; window.App?.render() },
-    setChFilter(v) { chFilter = v; window.App?.render() },
-    setStatusFilter(v) { statusFilter = v; window.App?.render() },
+    setTab(t) { tab = t; activeItem = null; chFilter = -1; page = 1; window.App?.render() },
+    setChFilter(v) { chFilter = v; page = 1; window.App?.render() },
+    setStatusFilter(v) { statusFilter = v; page = 1; window.App?.render() },
+    setPage(p) {
+      const n = Math.max(1, Math.floor(Number(p) || 1))
+      page = n
+      window.App?.render()
+      setTimeout(() => document.getElementById('drillListTop')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30)
+    },
+    setPageSize(sz) { pageSize = Math.max(6, Math.min(60, Number(sz) || 12)); page = 1; window.App?.render() },
     setTopicQuery(q) { topicQuery = String(q || '').trim(); aiTopicText = ''; aiTopicMatches = []; window.App?.render() },
     openTopicSearch(q) { activeItem = null; topicQuery = String(q || '').trim(); aiTopicText = ''; aiTopicMatches = [] },
     clearTopicFinder() { topicQuery = ''; aiTopicText = ''; aiTopicMatches = []; window.App?.render() },

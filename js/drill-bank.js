@@ -550,10 +550,16 @@ window.StudyDrillBank = (() => {
       return [
         ...CIRCUIT,
         ...(window.StudyDrillBankCore6 || []),
-        ...(window.StudyDrillBankBase12 || [])
+        ...(window.StudyDrillBankBase12 || []),
+        ...(window.StudyDrillBankCircuitMore || [])
       ].sort((a, b) => a.ch - b.ch || a.id.localeCompare(b.id, undefined, { numeric: true }))
     }
-    if (courseId === 'complex') return COMPLEX
+    if (courseId === 'complex') {
+      return [
+        ...COMPLEX,
+        ...(window.StudyDrillBankComplexExt || [])
+      ].sort((a, b) => a.ch - b.ch || a.id.localeCompare(b.id, undefined, { numeric: true }))
+    }
     return []
   }
 

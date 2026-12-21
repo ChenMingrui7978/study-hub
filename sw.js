@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-hub-v9'
+const CACHE_NAME = 'study-hub-v10'
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const APP_SHELL = [
   './js/deep-guides.js',
   './js/drill-bank-core6.js',
   './js/drill-bank-base12.js',
+  './js/drill-bank-circuit-more.js',
+  './js/drill-bank-complex-ext.js',
   './js/drill-bank.js',
   './js/ai-finder.js',
   './js/drill-grader.js',

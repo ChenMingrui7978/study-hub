@@ -282,7 +282,7 @@ window.App = (() => {
     return `
       <section class="hero">
         <h1>${c.icon} ${esc(c.name)}</h1>
-        <p>${c.id === 'circuit' ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），内置 205 道原创精编课后全解大题、AI 找同类型题、22 条考前避坑与 14 个交互电路实验' : esc(c.subtitle)}</p>
+        <p>${c.id === 'circuit' ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），内置 280 道全章原创全解大题、AI 找同类型题、22 条考前避坑与 14 个交互电路实验' : esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">${c.id === 'circuit' ? '🎯 主线继续：' : '继续学习：'}${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
           ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前冲刺与 22 条避坑</button>` : ''}
@@ -610,7 +610,7 @@ window.App = (() => {
           ${window.MathRender.renderRichText(sg.masterOneLine)}
         </div>
         <div class="tools mt">
-          <button type="button" class="hero-main" onclick="window.App.openDrillChapter(-2)">📝 去刷 122 道 L1–L16 期末主线大题（全库 205 题）</button>
+          <button type="button" class="hero-main" onclick="window.App.openDrillChapter(-2)">📝 去刷 122 道 L1–L16 期末主线大题（全书 280 题）</button>
           <button type="button" onclick="window.print()">🖨️ 打印考前 3 分钟避坑总表</button>
         </div>
       </section>
