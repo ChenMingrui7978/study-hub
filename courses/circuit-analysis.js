@@ -801,16 +801,16 @@
       },
       {
         "code": "15.4",
-        "title": "回路电流方程的矩阵形式",
-        "guide": "先从回路电流恢复支路电流，乘支路阻抗矩阵，再沿回路累加电压。",
-        "formula": "Z_\\ell=BZ_bB^{\\mathsf T}",
+        "title": "回路电流方程的矩阵形式（含互感与受控源）",
+        "guide": "原始矩阵 4 件套 B、Z、Us、Is，复合支路 VCR 为 U=Z(I+Is)-Us。允许互感（同进/同出同名端取 +jωM，一进一出取 -jωM）及受控电压源（CCVS 填 ±r_kj，VCVS 填 ±μ_kj Z_j）；若支路含受控电流源并联阻抗，须先做戴维宁等效变换转为串联受控电压源再填 Z 阵！",
+        "formula": "BZB^{\\mathsf T}\\dot{\\boldsymbol I}_l = B\\dot{\\boldsymbol U}_s - BZ\\dot{\\boldsymbol I}_s",
         "notesUrl": "https://mumuowo.online/knowledgeatlas/coursenotes/%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%AC%94%E8%AE%B0/%E5%B7%A5%E7%A7%91/%E7%94%B5%E8%B7%AF/%E7%AC%AC15%E7%AB%A0-%E7%94%B5%E8%B7%AF%E6%96%B9%E7%A8%8B%E7%9A%84%E7%9F%A9%E9%98%B5%E5%BD%A2%E5%BC%8F/%E7%AC%AC4%E8%8A%82-%E5%9B%9E%E8%B7%AF%E7%94%B5%E6%B5%81%E6%96%B9%E7%A8%8B%E7%9A%84%E7%9F%A9%E9%98%B5%E5%BD%A2%E5%BC%8F.html"
       },
       {
         "code": "15.5",
-        "title": "节点电压方程的矩阵形式",
-        "guide": "从节点电位得到各支路电压，通过导纳求电流，再按节点汇总。",
-        "formula": "Y_n=AY_bA^{\\mathsf T}",
+        "title": "节点电压方程的矩阵形式（含互感、受控源与逆向反推）",
+        "guide": "原始矩阵 4 件套 A、Y、Us、Is，复合支路 VCR 为 I=Y(U+Us)-Is。允许受控电流源（VCCS 填 ±g_kj，CCCS 填 ±β_kj Y_j，与支路 k 同向取 +）；遇互感或受控电压源先写 Z 再求逆 Y=Z⁻¹（或诺顿变换）。若给定非对称 Yn 矩阵，可用「右端定独立源→对称非对角定跨接电阻→不对称差值 ΔY_ij 抓受控电流源→自电导扣减定对地电阻」四步反推原电路！",
+        "formula": "AYA^{\\mathsf T}\\dot{\\boldsymbol U}_n = A\\dot{\\boldsymbol I}_s - AY\\dot{\\boldsymbol U}_s,\\quad Y = Z^{-1}",
         "notesUrl": "https://mumuowo.online/knowledgeatlas/coursenotes/%E4%B8%93%E4%B8%9A%E8%AF%BE%E7%AC%94%E8%AE%B0/%E5%B7%A5%E7%A7%91/%E7%94%B5%E8%B7%AF/%E7%AC%AC15%E7%AB%A0-%E7%94%B5%E8%B7%AF%E6%96%B9%E7%A8%8B%E7%9A%84%E7%9F%A9%E9%98%B5%E5%BD%A2%E5%BC%8F/%E7%AC%AC5%E8%8A%82-%E8%8A%82%E7%82%B9%E7%94%B5%E5%8E%8B%E6%96%B9%E7%A8%8B%E7%9A%84%E7%9F%A9%E9%98%B5%E5%BD%A2%E5%BC%8F.html"
       },
       {

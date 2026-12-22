@@ -284,13 +284,13 @@ window.App = (() => {
       <section class="hero">
         <h1>${c.icon} ${esc(c.name)}</h1>
         <p>${c.id === 'circuit'
-          ? '以课堂 L1–L16 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章），内置 280 道全章原创全解大题、AI 找同类型题、22 条考前避坑与 14 个交互电路实验'
+          ? '以课堂 L1–L17 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章，含 §15-4/15-5 矩阵受控源与逆向反推），内置 285 道全章原创全解大题、AI 找同类型题、24 条考前避坑与 14 个交互电路实验'
           : c.id === 'complex'
             ? '提炼 6 大期末高频核心考点主线（解析调和 / 柯西积分 / 收敛半径与洛朗 / 留数复实积分 / 共形映射 / 拉氏与傅氏变换），内置 100 道原创全解大题与 AI 拍照批改'
             : esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">${spine.length ? '🎯 主线继续：' : '继续学习：'}${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>
-          ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前冲刺与 22 条避坑</button>` : ''}
+          ${c.id === 'circuit' ? `<button type="button" onclick="window.App.go('sprint')">🔥 考前冲刺与 24 条避坑</button>` : ''}
           <button type="button" onclick="window.App.openDrillChapter(${spine.length ? -2 : -1})">📝 ${spine.length ? '刷期末主线大题' : '刷题与 AI 拍照批改'}</button>
           <button type="button" onclick="window.App.go('practice')">✍️ 参数化练习</button>
           <button type="button" onclick="window.App.go('ai')">📷 拍照识题 / 整理笔记</button>
@@ -311,7 +311,7 @@ window.App = (() => {
         <section class="card">
           <div class="bar mb">
             <div>
-              <h2>${c.id === 'circuit' ? '🎯 期末核心考点主线（L1–L16 · 按课堂进度逐级推进）' : '🎯 复变函数期末高频考纲主线（六大必考题型 · 提分直通车）'}</h2>
+              <h2>${c.id === 'circuit' ? '🎯 期末核心考点主线（L1–L17 · 按课堂进度逐级推进）' : '🎯 复变函数期末高频考纲主线（六大必考题型 · 提分直通车）'}</h2>
               <small>${c.id === 'circuit' ? '紧扣期末必考六大模块（第 3 → 4 → 7 → 13 → 14 → 15 章），建议优先沿主线顺序完成精讲与刷题' : '紧扣期末核心大题与高频填空分布，覆盖解析调和、复积分、收敛半径与洛朗、留数实积分、共形映射及积分变换'}</small>
             </div>
             <button type="button" class="primary" onclick="window.App.openDrillChapter(-2)">📝 集中刷主线必考大题</button>
@@ -376,7 +376,7 @@ window.App = (() => {
             </div>
             <div class="line">
               <strong>2. 致谢本校电路课程辅助讲义（《电路》读书笔记系列 · 卫延老师整理）</strong>
-              <p class="mut" style="margin:4px 0 0">感谢老师授权公开整理与使用 9 章读书笔记，本站已将其中核心直觉、工程落点、「深一度」数学视角、经典例题及第 9 章《备考与避坑》（含无效伴随元件剔除专题与 22 条避坑总表）完整融入电路分析章节精讲与刷题库。</p>
+              <p class="mut" style="margin:4px 0 0">感谢老师授权公开整理与使用 9 章读书笔记，本站已将其中核心直觉、工程落点、「深一度」数学视角、经典例题及第 9 章《备考与避坑》（含无效伴随元件剔除专题与 24 条避坑总表）完整融入电路分析章节精讲与刷题库。</p>
             </div>
             <p class="mut mt" style="font-size:12.5px">本公开版不包含任何受版权保护的第三方出版物原件，全部内置学习资料均为原创结构化整理或获授权使用的学习讲义。</p>
           </section>
@@ -616,7 +616,7 @@ window.App = (() => {
           ${window.MathRender.renderRichText(sg.masterOneLine)}
         </div>
         <div class="tools mt">
-          <button type="button" class="hero-main" onclick="window.App.openDrillChapter(-2)">📝 去刷 122 道 L1–L16 期末主线大题（全书 280 题）</button>
+          <button type="button" class="hero-main" onclick="window.App.openDrillChapter(-2)">📝 去刷 127 道 L1–L17 期末主线大题（全书 285 题）</button>
           <button type="button" onclick="window.print()">🖨️ 打印考前 3 分钟避坑总表</button>
         </div>
       </section>
@@ -625,7 +625,7 @@ window.App = (() => {
         <section class="card">
           <div class="bar mb">
             <div>
-              <h2>🎯 期末核心考纲主线（L1–L16 六大模块全对齐）</h2>
+              <h2>🎯 期末核心考纲主线（L1–L17 六大模块全对齐）</h2>
               <small>按课堂核心教学进度直击必考大题与压轴推导，点击即可跳转精讲或刷题</small>
             </div>
             <span class="tag danger">期末主线</span>
@@ -650,7 +650,7 @@ window.App = (() => {
         </section>` : ''}
 
       <section class="card">
-        <h2 class="mb">🧭 L1–L16 主线解题思维总纲</h2>
+        <h2 class="mb">🧭 L1–L17 主线解题思维总纲</h2>
         <div class="grid-2">
           ${sg.fiveLines.map(item => `
             <div class="sec-item">
@@ -699,7 +699,7 @@ window.App = (() => {
 
       <section class="card">
         <div class="bar mb">
-          <h2>✅ 考前 3 分钟 · 22 条避坑速查总表</h2>
+          <h2>✅ 考前 3 分钟 · 24 条避坑速查总表</h2>
           <span class="tag good">考前必过一遍</span>
         </div>
         <div style="overflow-x:auto">

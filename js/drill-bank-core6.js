@@ -503,7 +503,7 @@ window.StudyDrillBankCore6 = [
     rubric: '1) 正确代入初值作拉氏变换（4分）；2) 部分分式系数 2, -0.5, -0.5 正确（4分）；3) 反变换并验算初值（2分）。'
   },
 
-  // ==================== 第 15 章：电路方程的矩阵形式（+13 题，共 16 题） ====================
+  // ==================== 第 15 章：电路方程的矩阵形式（+18 题，共 21 题） ====================
   {
     id: 'c-15-4', ch: 15, tag: '降阶关联矩阵 A 的写法与性质', diff: '基础',
     q: '有向图含 4 个节点（参考节点 4）与 5 条支路：支路 1(1→4)、2(2→4)、3(3→4)、4(1→2)、5(2→3)。写出降阶关联矩阵 $A$（$3\\times 5$），并用 $A$ 写出矩阵形式的 KCL 与支路电压关系。',
@@ -581,5 +581,35 @@ window.StudyDrillBankCore6 = [
     q: '串联 RLC 电路（$R=2\\,\\Omega, L=1\\,\\mathrm{H}, C=0.5\\,\\mathrm{F}$）接入电压源 $u_s(t)$。选状态向量 $\\mathbf x = [u_C, i_L]^{\\mathsf T}$，写出标准矩阵形式状态方程 $\\dot{\\mathbf x} = A\\mathbf x + B u_s(t)$。',
     solution: '1. 由电容 VCR：$C\\dot u_C = i_L \\implies \\dot u_C = \\frac{1}{C}i_L = 2i_L$。\n2. 由回路 KVL：$L\\dot i_L + R i_L + u_C = u_s \\implies \\dot i_L = -u_C - 2i_L + u_s$。\n3. 写成标准矩阵形式：\n$$\\begin{bmatrix}\\dot u_C \\\\ \\dot i_L\\end{bmatrix} = \\begin{bmatrix}0 & 2 \\\\ -1 & -2\\end{bmatrix}\\begin{bmatrix}u_C \\\\ i_L\\end{bmatrix} + \\begin{bmatrix}0 \\\\ 1\\end{bmatrix}u_s(t)$$',
     rubric: '1) 写出两个一阶状态微分方程（5分）；2) 整理为标准矩阵 A 与 B（5分）。'
+  },
+  {
+    id: 'c-15-17', ch: 15, tag: '回路法 Z 阵：含互感与 CCVS/VCVS 符号判定', diff: '必考',
+    q: '某 5 支路正弦稳态电路（支路序号 1~5）：支路 1 为电阻 $R_1$、支路 2 为电阻 $R_2$ 并串联 CCVS $\\dot U_{d2}=8\\dot I_5$（与支路 2 电压参考极性一致）、支路 3 与支路 4 为耦合电感 $L_3, L_4$（互感 $M$，两支路参考方向**同出同名端**）、支路 5 为电容 $C_5$ 并串联 VCVS $\\dot U_{d5}=3\\dot U_{e1}$（与支路 5 电压参考极性相反，$\\dot U_{e1}=R_1\\dot I_1$）。写出 $5\\times 5$ 支路阻抗阵 $Z$，并写出回路电流方程的矩阵形式及所需 4 个原始矩阵。',
+    solution: '1. **逐支路写复合支路 VCR（$\\dot U=Z(\\dot I+\\dot I_s)-\\dot U_s$）**：\n• $\\dot U_1 = R_1\\dot I_1$；\n• $\\dot U_2 = R_2\\dot I_2 + 8\\dot I_5 \\implies Z_{25} = +8$（同向取 $+$！）；\n• 支路 3、4 同出同名端 $\\implies Z_{34} = Z_{43} = +\\mathrm j\\omega M$；\n• $\\dot U_5 = \\frac{1}{\\mathrm j\\omega C_5}\\dot I_5 - 3R_1\\dot I_1 \\implies Z_{51} = -3R_1$（VCVS 反向取 $-$，且 $\\mu_{51}Z_1 = 3R_1$！）。\n2. **完整支路阻抗阵 $Z$**：\n$$Z = \\begin{bmatrix}R_1 & 0 & 0 & 0 & 0 \\\\ 0 & R_2 & 0 & 0 & 8 \\\\ 0 & 0 & \\mathrm j\\omega L_3 & \\mathrm j\\omega M & 0 \\\\ 0 & 0 & \\mathrm j\\omega M & \\mathrm j\\omega L_4 & 0 \\\\ -3R_1 & 0 & 0 & 0 & \\frac{1}{\\mathrm j\\omega C_5}\\end{bmatrix}$$\n3. **回路电流方程矩阵形式**：$BZB^{\\mathsf T}\\dot I_l = B\\dot U_s - BZ\\dot I_s$，必须列写的 4 个原始矩阵为 **$B,\\;Z,\\;\\dot U_s,\\;\\dot I_s$**。',
+    rubric: '1) 互感同出同名端填 +jωM（3分）；2) CCVS 填 Z_25=+8 与 VCVS 填 Z_51=-3R_1（5分）；3) 写出方程与 4 个原始矩阵（2分）。'
+  },
+  {
+    id: 'c-15-18', ch: 15, tag: '节点法 Y 阵：含 VCCS/CCCS 方向符号避坑', diff: '必考',
+    q: '某 5 支路正弦稳态电路：支路 1~5 元件分别为 $R_1, R_2, C_3, L_4, R_5$。其中支路 5 并联一 VCCS $\\dot I_{d5} = g\\dot U_4$（箭头方向与支路 5 参考方向**一致**）；支路 2 并联一 CCCS $\\dot I_{d2} = \\beta \\dot I_{e1}$（箭头方向与支路 2 参考方向**相反**，$\\dot I_{e1}=\\frac{1}{R_1}(\\dot U_1+\\dot U_{s1})$）。写出 $5\\times 5$ 支路导纳矩阵 $Y$（满足 $\\dot I = Y(\\dot U + \\dot U_s) - \\dot I_s$），并指出为何把 $Y_{54}$ 写成 $-g$ 是典型错误。',
+    solution: '1. **逐支路核对导纳 VCR（$\\dot I = Y(\\dot U+\\dot U_s)-\\dot I_s$）**：\n• 支路 5 中受控电流源 $\\dot I_{d5}=g\\dot U_4$ 与支路 5 总电流 $\\dot I_5$ **同向叠加**：$\\dot I_5 = \\frac{1}{R_5}\\dot U_5 + g\\dot U_4 \\implies Y_{54} = +g$！（考场高频陷阱：切勿与独立电流源 $-\\dot I_s$ 混淆而误写成 $-g$！）；\n• 支路 2 中受控电流源 $\\dot I_{d2}$ 与支路 2 方向相反：$\\dot I_2 = \\frac{1}{R_2}\\dot U_2 - \\frac{\\beta}{R_1}(\\dot U_1+\\dot U_{s1}) \\implies Y_{21} = -\\frac{\\beta}{R_1}$。\n2. **完整支路导纳阵 $Y$**：\n$$Y = \\begin{bmatrix}\\frac{1}{R_1} & 0 & 0 & 0 & 0 \\\\ -\\frac{\\beta}{R_1} & \\frac{1}{R_2} & 0 & 0 & 0 \\\\ 0 & 0 & \\mathrm j\\omega C_3 & 0 & 0 \\\\ 0 & 0 & 0 & \\frac{1}{\\mathrm j\\omega L_4} & 0 \\\\ 0 & 0 & 0 & g & \\frac{1}{R_5}\\end{bmatrix}$$',
+    rubric: '1) 正确给出 Y_54=+g 并解释同向相加（5分）；2) 正确给出 Y_21=-β/R_1（3分）；3) 对角导纳元素完整无误（2分）。'
+  },
+  {
+    id: 'c-15-19', ch: 15, tag: '含互感与受控电压源的节点法 Y = Z^{-1} 双解法', diff: '压轴',
+    q: '某 5 支路电路的支路阻抗阵为 $Z = \\begin{bmatrix}R_1 & 0 & 0 & 0 & 0 \\\\ 0 & R_2 & 0 & 0 & 0 \\\\ 0 & 0 & \\mathrm j\\omega L_3 & -\\mathrm j\\omega M & 0 \\\\ 0 & 0 & -\\mathrm j\\omega M & \\mathrm j\\omega L_4 & 0 \\\\ 0 & 6 & 0 & 0 & \\frac{1}{\\mathrm j\\omega C_5}\\end{bmatrix}$（支路 3、4 互感一进一出同名端，支路 5 电容串联 CCVS $+6\\dot I_2$）。求用于节点电压矩阵方程 $AYA^{\\mathsf T}\\dot U_n = A\\dot I_s - AY\\dot U_s$ 的支路导纳矩阵 $Y = Z^{-1}$，并用**诺顿变换法**验证第 5 行元素！',
+    solution: '1. **法一：分块求逆 $Y = Z^{-1}$**：\n• 支路 1、2：$Y_{11}=\\frac{1}{R_1},\\;Y_{22}=\\frac{1}{R_2}$；\n• 支路 3、4 互感块 $Z_m=\\begin{bmatrix}\\mathrm j\\omega L_3 & -\\mathrm j\\omega M\\\\-\\mathrm j\\omega M & \\mathrm j\\omega L_4\\end{bmatrix}$，令 $\\Delta = \\mathrm j\\omega(L_3L_4 - M^2)$，则伴随阵非对角**变号为正**：\n$$Y_m = Z_m^{-1} = \\frac{1}{\\Delta}\\begin{bmatrix}L_4 & M \\\\ M & L_3\\end{bmatrix}$$\n• 支路 5 与支路 2 下三角耦合块 $\\begin{bmatrix}R_2 & 0\\\\6 & \\frac{1}{\\mathrm j\\omega C_5}\\end{bmatrix}^{-1} = \\begin{bmatrix}\\frac{1}{R_2} & 0\\\\-\\frac{\\mathrm j6\\omega C_5}{R_2} & \\mathrm j\\omega C_5\\end{bmatrix}$！\n2. **法二：诺顿等效验证支路 5**：\n由 $\\dot U_5 = \\frac{1}{\\mathrm j\\omega C_5}\\dot I_5 + 6\\dot I_2$ 解出 $\\dot I_5$（并代入 $\\dot I_2=\\frac{\\dot U_2+\\dot U_{s2}}{R_2}$）：\n$$\\dot I_5 = \\mathrm j\\omega C_5\\dot U_5 - \\frac{\\mathrm j6\\omega C_5}{R_2}(\\dot U_2 + \\dot U_{s2})$$\n与矩阵求逆结果 $Y_{55}=\\mathrm j\\omega C_5,\\;Y_{52}=-\\frac{\\mathrm j6\\omega C_5}{R_2}$ 完全一致！',
+    rubric: '1) 正确求得互感 2×2 逆阵及符号翻转（4分）；2) 准确算出 Y_52=-j6ωC_5/R_2 与 Y_55=jωC_5（4分）；3) 用诺顿变换交叉验证（2分）。'
+  },
+  {
+    id: 'c-15-20', ch: 15, tag: '运算形式（s 域）含互感、VCCS 并联转戴维宁的 Zb(s)', diff: '压轴',
+    q: '某 8 支路动态电路（按支路 1~8 编号）：支路 1、2 为互感电感 $L_1, L_2, M$（参考方向一进一出同名端）；支路 3、5 为电阻 $R_3, R_5$；支路 4 为电阻 $R_4$ **并联**一 VCCS $4u_5$（$u_5=R_5 i_5$，受控电流源箭头与支路 4 参考方向**一致**）；支路 6、8 为电容 $C_6, C_8$；支路 7 为电感 $L_7$ **串联**一 CCVS $3i_6$（与支路 7 电压参考极性**相反**）。写出该电路的 $8\\times 8$ 运算形式支路阻抗矩阵 $Z_b(s)$。',
+    solution: '1. **处理受控电流源（核心突破口！）**：支路 4 含 VCCS $4u_5$ 与电阻 $R_4$ 并联，按支路 4 电流参考方向（同向流入）：流经 $R_4$ 的电流为 $i_{R4} = i_4 - 4u_5 = i_4 - 4R_5 i_5$，故：\n$$U_4(s) = R_4 I_4(s) - 4R_4 R_5 I_5(s) \\implies Z_{44}=R_4,\\;Z_{45}=-4R_4 R_5$$\n（等价于戴维宁变换为串联受控电压源 $4R_4 u_5$，极性与支路 4 电压相反！）。\n2. **互感与 CCVS**：支路 1、2 一进一出同名端 $\\implies Z_{12}=Z_{21}=-sM$；支路 7 串联 CCVS $3i_6$ 与支路 7 极性相反 $\\implies U_7(s)=sL_7 I_7(s)-3I_6(s) \\implies Z_{76}=-3$。\n3. **完整 $8\\times 8$ 运算支路阻抗阵 $Z_b(s)$**：\n$$Z_b(s) = \\begin{bmatrix}sL_1 & -sM & 0 & 0 & 0 & 0 & 0 & 0 \\\\ -sM & sL_2 & 0 & 0 & 0 & 0 & 0 & 0 \\\\ 0 & 0 & R_3 & 0 & 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & R_4 & -4R_4R_5 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 & R_5 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 & 0 & \\frac{1}{sC_6} & 0 & 0 \\\\ 0 & 0 & 0 & 0 & 0 & -3 & sL_7 & 0 \\\\ 0 & 0 & 0 & 0 & 0 & 0 & 0 & \\frac{1}{sC_8}\\end{bmatrix}$$',
+    rubric: '1) 正确将支路 4 并联 VCCS 戴维宁变换得 Z_45=-4R_4R_5（4分）；2) 互感填 -sM 与 CCVS 填 Z_76=-3（4分）；3) 完整写出 8×8 s 域矩阵（2分）。'
+  },
+  {
+    id: 'c-15-21', ch: 15, tag: '压轴逆向题：由非对称节点导纳矩阵 Yn 反推电路元件与受控源', diff: '压轴',
+    q: '已知 3 独立节点（参考地为 0）线性电阻电路的节点电压矩阵方程为\n$$\\begin{bmatrix}1.7 & 1.5 & -1 \\\\ -0.5 & 1.7 & -0.2 \\\\ -1 & -0.2 & 3.2\\end{bmatrix}\\begin{bmatrix}U_{n1} \\\\ U_{n2} \\\\ U_{n3}\\end{bmatrix} = \\begin{bmatrix}2 \\\\ 0 \\\\ -2\\end{bmatrix}$$\n其中已知节点 ①② 间接 $2\\,\\Omega$、②③ 间接 $5\\,\\Omega$、② 对地接 $1\\,\\Omega$。请用四步反推法确定全部空缺元件（含独立电流源、电阻与受控电流源）的参数及连接方向！',
+    solution: '按**「右端独立源 → 对称跨接电阻 → 非对称差值抓受控源 → 自电导扣减定对地电阻」**四步秒解：\n1. **定独立电流源**：右端 $[2, 0, -2]^{\\mathsf T}$ 说明有一 **$2\\,\\mathrm{A}$ 独立电流源从节点 ③ 流入节点 ①**。\n2. **定跨接电阻**：$Y_{13}=Y_{31}=-1\\,\\mathrm{S}$ $\\implies$ 节点 ①③ 间跨接 **$1\\,\\Omega$ 电阻**（核对已知：$Y_{21}=-0.5\\leftrightarrow 2\\,\\Omega$，$Y_{23}=Y_{32}=-0.2\\leftrightarrow 5\\,\\Omega$ 完全吻合）。\n3. **抓非对称受控源**：观察 $Y_{12}=+1.5\\,\\mathrm{S}$ 而 $Y_{21}=-0.5\\,\\mathrm{S}$，差值 $\\Delta Y_{12}=1.5-(-0.5)=+2\\,\\mathrm{S}$！节点 ① 方程左端多出 $+2U_{n2}$ 项，表明节点 ① 对地并联一个 **VCCS 受控电流源 $2U_{n2}$，方向从节点 ① 流入参考地 0**！\n4. **定对地电阻**：\n• 节点 ①：$G_{10}=Y_{11}-(G_{12}+G_{13})=1.7-(0.5+1)=0.2\\,\\mathrm{S}\\implies R_{10}=5\\,\\Omega$；\n• 节点 ②：$G_{20}=1.7-(0.5+0.2)=1.0\\,\\mathrm{S}\\implies R_{20}=1\\,\\Omega$（与已知完全吻合！）；\n• 节点 ③：$G_{30}=Y_{33}-(G_{13}+G_{23})=3.2-(1+0.2)=2.0\\,\\mathrm{S}\\implies R_{30}=0.5\\,\\Omega$。\n**结论**：①③ 间并接 $2\\,\\mathrm{A}$ 电流源（③→①）与 $1\\,\\Omega$ 电阻；① 对地并接 $5\\,\\Omega$ 电阻与 $2U_{n2}$ 受控电流源（①→0）；③ 对地接 $0.5\\,\\Omega$ 电阻。',
+    rubric: '1) 正确反推出 2A 电流源（③→①）（2分）；2) 反推出 1Ω 跨接电阻（2分）；3) 用差值 ΔY_12=+2 准确抓出 2U_n2 受控电流源及方向 ①→0（4分）；4) 算出节点 ①③ 对地电阻 5Ω 与 0.5Ω（2分）。'
   }
 ]
