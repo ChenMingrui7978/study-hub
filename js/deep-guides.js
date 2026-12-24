@@ -404,73 +404,76 @@ window.StudyDeepGuides = (() => {
 
   const COMPLEX = {
     0: {
-      principle: '复数把二维平面几何与代数运算完美统一。乘除、乘幂、开方务必转成**指数/三角形式 $z=re^{\\mathrm i\\theta}$**；加减用直角坐标 $x+\\mathrm iy$。最核心的几何概念是**主辐角 $\\arg z \\in (-\\pi, \\pi]$**（按象限确定）与**开 $n$ 次方产生 $n$ 个均布圆周的根**。',
+      principle: '复数把二维平面几何与代数运算完美统一。乘除、乘幂、开方务必转成**指数/三角形式 $z=re^{\\mathrm i\\theta}$**；加减用直角坐标 $x+\\mathrm iy$。核心几何直觉包括：**主辐角 $\\arg z \\in (-\\pi, \\pi]$**（按象限确定）、**乘以 $\\mathrm i$ 逆时针旋转 $\\pi/2$、乘以 $-\\mathrm i$ 顺时针旋转 $\\pi/2$**、**阿波罗尼斯圆 $|z-z_1|:|z-z_2|=k\\;(k\\neq 1)$**，以及**开 $n$ 次方产生 $n$ 个均布圆周的根**。',
       sop: [
         '**求模与主辐角**：先标点 $(x,y)$ 定象限 → 算 $r=\\sqrt{x^2+y^2}$ → 结合象限确定 $\\arg z\\in(-\\pi,\\pi]$（第二象限 $+\\pi$，第三象限 $-\\pi$）。',
-        '**复数开 $n$ 次方**：先化 $z = r e^{\\mathrm i\\theta}$，再套公式 $w_k = \\sqrt[n]{r}\\exp\\!\\left(\\mathrm i\\frac{\\theta+2k\\pi}{n}\\right)$，让 $k=0,1,\\dots,n-1$ 写出全部 $n$ 个根。',
-        '**不等式与区域识图**：$|z-z_0|<R$ 是圆盘，$|z-z_1|=|z-z_2|$ 是中垂线，结合单连通/多连通定义判断。'
+        '**复数开 $n$ 次方与分数幂**：先化 $z = r e^{\\mathrm i\\theta}$，再套公式 $w_k = \\sqrt[n]{r}\\exp\\!\\left(\\mathrm i\\frac{\\theta+2k\\pi}{n}\\right)\\;(k=0,1,\\dots,n-1)$；求含共轭方程（如 $z^2=a\\bar z$）先两边**取模**锁定 $|z|$，再乘 $z$ 化为 $z^3 = a|z|^2$ 一举解出全部复根（别漏零根 $z=0$！）。',
+        '**不等式与区域识图**：$|z-z_0|<R$ 是圆盘，$|z-z_1|=|z-z_2|$ 是中垂线，$|z-z_1|=k|z-z_2|\\;(k\\neq 1)$ 是**阿波罗尼斯圆**（平方配方立得圆心与半径），结合单连通/多连通定义判断。'
       ],
       example: '**例题**：求 $\\sqrt[3]{-8}$ 的全部三个复根。\n\n**解**：将 $-8$ 化为指数形式：$-8 = 8e^{\\mathrm i\\pi}$（模 $r=8$，主辐角 $\\pi$）。\n$$w_k = \\sqrt[3]{8}\\exp\\!\\left(\\mathrm i\\frac{\\pi + 2k\\pi}{3}\\right) = 2e^{\\mathrm i(\\frac{\\pi}{3}+\\frac{2k\\pi}{3})}\\quad(k=0,1,2)$$\n分别代入得：$w_0 = 1+\\sqrt{3}\\mathrm i$，$w_1 = -2$，$w_2 = 1-\\sqrt{3}\\mathrm i$（在半径为 2 的圆周上构成正三角形）。',
       pitfalls: [
         '复数域不能比较大小（写 $1+\\mathrm i > 0$ 是严重概念错误！）。',
-        '求第三象限主辐角极易错写成 $+\\frac{5\\pi}{4}$，记住主值区间是 $(-\\pi,\\pi]$，应为 $-\\frac{3\\pi}{4}$。'
+        '求第三象限主辐角极易错写成 $+\\frac{5\\pi}{4}$，记住主值区间是 $(-\\pi,\\pi]$，应为 $-\\frac{3\\pi}{4}$；解 $z^2=a\\bar z$ 时两边约去 $|z|$ 前务必单独保留 $z=0$！'
       ]
     },
     1: {
-      principle: '复变函数可导比实变函数苛刻得多：差商沿**平面上任意方向**趋于 $z_0$ 必须极限相等！这直接锁定了实部 $u$ 与虚部 $v$ 必须满足 **Cauchy-Riemann 方程（$u_x=v_y,\\;u_y=-v_x$）**。另外牢记：**在点 $z_0$ 解析 $\\neq$ 在点 $z_0$ 可导**，点解析要求在 $z_0$ 的**整个邻域**内处处可导！',
+      principle: '复变函数可导比实变函数苛刻得多：差商沿**平面上任意方向**趋于 $z_0$ 必须极限相等！这直接锁定了实部 $u$ 与虚部 $v$ 必须满足 **Cauchy-Riemann 方程（$u_x=v_y,\\;u_y=-v_x$）**，其**复数等价速判式为 $\\frac{\\partial f}{\\partial \\bar z} = 0$**（即解析函数“不含显式 $\\bar z$”）。另外牢记：**点解析要求在整个邻域内可导**，且对数多值性导致一般地 **$\\operatorname{Ln}(z^n) \\neq n\\operatorname{Ln}z$**！',
       sop: [
-        '**判定可导与解析**：拆出 $u(x,y)$ 和 $v(x,y)$ → 求四个一阶偏导（验证连续性保证可微）→ 解方程组 $u_x=v_y$ 且 $u_y=-v_x$ → 找满足方程的点集（若仅为孤立点或曲线，则处处不解析；若含开区域，则在该区域解析）。',
-        '**求导**：在可导点直接用 $f\'(z) = u_x + \\mathrm iv_x$。',
-        '**复初等函数计算**：先用 $\\operatorname{Ln}z = \\ln|z|+\\mathrm i(\\arg z+2k\\pi)$ 展开，一般幂函数一律转成 $a^b = e^{b\\operatorname{Ln}a}$ 计算！'
+        '**判定可导与解析双刀法**：① 直角坐标拆 $u,v$ 验偏导连续并解 $u_x=v_y, u_y=-v_x$；② **复数形式秒杀**：把 $|z|^2$ 写成 $z\\bar z$、$\\operatorname{Re}(z)=\\frac{z+\\bar z}{2}$，直接对 $\\bar z$ 求偏导解 $\\frac{\\partial f}{\\partial \\bar z}=0$（如 $f=|z|^2e^{2z}=z\\bar z e^{2z}$ 一步得 $ze^{2z}=0\\implies$ 仅在 $z=0$ 可导、处处不解析！）。',
+        '**求导与快速写 $f(z)$**：在可导点直接用 $f\'(z) = u_x + \\mathrm iv_x = \\frac{\\partial f}{\\partial z}$；已知解析函数 $u(x,y)+\\mathrm iv(x,y)$，**直接令 $x=z,\\;y=0$** 即可 1 秒读出关于 $z$ 的表达式！',
+        '**复初等函数与反三角**：一般幂一律转 $a^b=e^{b\\operatorname{Ln}a}$（注意无理指数 $1^{\\sqrt{3}}$ 有无穷多个值且全落在单位圆上！）；反三角记准 $\\operatorname{Arccos}z=-\\mathrm i\\operatorname{Ln}(z+\\sqrt{z^2-1})$ 与 $\\operatorname{Arcsin}z=-\\mathrm i\\operatorname{Ln}(\\mathrm iz+\\sqrt{1-z^2})$。'
       ],
       example: '**例题**：判断 $f(z) = x^2 - y^2 + 2\\mathrm ixy$ 的解析性，并求 $\\mathrm i^{\\mathrm i}$ 的全部值。\n\n**解**：\n1. $u=x^2-y^2,\\;v=2xy$，偏导均连续且 $u_x=2x=v_y$、$u_y=-2y=-v_x$ 在全平面成立，故 $f(z)=z^2$ 全平面解析，$f\'(z)=2z$。\n2. $\\mathrm i^{\\mathrm i} = e^{\\mathrm i\\operatorname{Ln}\\mathrm i} = e^{\\mathrm i(\\ln 1 + \\mathrm i(\\frac{\\pi}{2}+2k\\pi))} = e^{-(\\frac{\\pi}{2}+2k\\pi)}\\;(k\\in\\mathbb Z)$（竟全是正实数！）。',
       pitfalls: [
         '复三角函数 $\\sin z, \\cos z$ 在复平面上**无界**（如 $\\cos(\\mathrm iy)=\\cosh y\\to\\infty$），不再受 $|\\sin x|\\le 1$ 限制！',
-        '不可漏掉对数 $\\operatorname{Ln}z$ 中的 $+2k\\pi\\mathrm i$ 多值项（除非题目明确要求主值 $\\ln z$）。'
+        '不可把实数对数法则照搬到复对数：$\\operatorname{Ln}(z^2)$ 的幅角含 $(2k+1)\\pi$，而 $2\\operatorname{Ln}z$ 仅含其一半分支；除非明确要求主值 $\\ln z$，绝不可漏写 $+2k\\pi\\mathrm i$！'
       ]
     },
     2: {
-      principle: '本章是复变函数最核心的理论支柱：**柯西-古萨定理**指出单连通解析域内闭路积分为 $0$；**复合闭路定理**把多奇点闭路拆成若干单奇点小圆；**柯西积分公式与高阶导数公式**把闭路积分彻底转化为“求导 + 代点值”；同时导出解析函数实虚部必为**共轭调和函数**。',
+      principle: '本章是复变函数最核心的理论支柱：**柯西-古萨定理**指出单连通解析域内闭路积分为 $0$（而非解析函数如 $|z|^2, \\bar z$ 的积分与路径有关，必须参数化硬算！）；**复合闭路定理**把多奇点闭路拆成若干单奇点小圆；**柯西积分公式与高阶导数公式**把闭路积分彻底转化为“求导 + 代点值”；同时导出解析函数实虚部必为**共轭调和函数（顺序不可互换！）**。',
       sop: [
+        '**非解析曲线积分**：先判断被积函数是否解析（含 $\\bar z, |z|, \\operatorname{Re}(z)$ 一律不解析！）→ 按给定直线/抛物线/圆弧参数化 $z(t)=x(t)+\\mathrm iy(t)$ 代入直接化为实定积分。',
         '**算闭路积分 $\\oint_C g(z)\\,\\mathrm dz$**：① 画出闭曲线 $C$ 并标出被积函数所有奇点；② 若全部奇点都在 $C$ 外，积分为 $0$；③ 若仅有一个奇点 $a$ 在 $C$ 内，把被积函数写成 $\\frac{f(z)}{(z-a)^{n+1}}$，套用 $\\frac{2\\pi\\mathrm i}{n!}f^{(n)}(a)$；④ 若多个奇点在 $C$ 内，先部分分式分解或用复合闭路定理拆开逐个套用！',
-        '**由已知调和函数 $u$ 求共轭调和函数 $v$**：先验证 $u_{xx}+u_{yy}=0$ → 由 C-R 方程得 $v_y=u_x,\\;v_x=-u_y$ → 偏积分法（先对 $y$ 积分得 $v=\\int u_x\\,\\mathrm dy + \\varphi(x)$，再对 $x$ 求导匹配 $-u_y$ 定出 $\\varphi(x)$）→ 组合 $f(z)=u+\\mathrm iv$ 并整理成 $z$ 的表达式。'
+        '**由已知调和函数 $u$ 求共轭调和函数 $v$**：先验证 $u_{xx}+u_{yy}=0$ → 由 C-R 方程偏积分得 $v$ → **令 $x=z, y=0$ 一步写出 $f(z)$** 再代初值定实常数 $C$！'
       ],
       example: '**例题**：计算正向闭路积分 $I = \\oint_{|z|=2}\\frac{e^z}{z(z-1)^2}\\,\\mathrm dz$。\n\n**解**：奇点 $z=0$ 与 $z=1$ 均在 $|z|=2$ 内部，由复合闭路定理拆为绕 $0$ 和绕 $1$ 的两小圆 $C_0, C_1$：\n- 绕 $C_0$：$f_0(z)=\\frac{e^z}{(z-1)^2}$，积分 $= 2\\pi\\mathrm i f_0(0) = 2\\pi\\mathrm i$。\n- 绕 $C_1$：$f_1(z)=\\frac{e^z}{z}$，分母二次取一阶导：$f_1\'(z)=\\frac{e^z(z-1)}{z^2}$，故 $f_1\'(1)=0$，积分 $= 0$。\n因此 $I = 2\\pi\\mathrm i + 0 = 2\\pi\\mathrm i$。',
       pitfalls: [
-        '高阶导数公式分母是 $(z-a)^{n+1}$，求导次数是 $n$（减一！），且别忘了除以 $n!$。',
-        '若题目给定的是**顺时针**负向闭路，最终结果必须加负号！'
+        '**共轭调和顺序陷阱**：“$v$ 是 $u$ 的共轭调和函数”（$u+\\mathrm iv$ 解析）**绝不意味着**“$u$ 是 $v$ 的共轭调和函数”！$v$ 的共轭调和函数应是 **$-u + C$**（因 $v-\\mathrm iu = -\\mathrm i(u+\\mathrm iv)$ 解析）！',
+        '高阶导数公式分母是 $(z-a)^{n+1}$，求导次数是 $n$（减一！）且勿忘除以 $n!$；**顺时针**负向闭路结果必须加负号！'
       ]
     },
     3: {
-      principle: '泰勒级数解决“圆盘内解析函数”的正幂展开，收敛半径就是展开中心 $z_0$ 到最近奇点的距离；**洛朗级数**则是“圆环域内解析函数”的双边展开（含负幂主要部），它是下一章判定孤立奇点与求留数的直接基石。',
+      principle: '复数项级数收敛等价于实虚部同时收敛，绝对收敛看 $\\sum|a_n|$；幂级数在收敛圆内绝对收敛、圆外发散，由**阿贝尔定理**推知：**只要级数在点 $\\alpha$ 处条件收敛，其收敛半径必精确等于 $R=|\\alpha-z_0|$**！泰勒展开收敛半径是展开中心到最近奇点的距离；**洛朗级数**是圆环域内的双边展开，遇高阶分母可巧用**逐项求导法**省去繁琐部分分式！',
       sop: [
-        '**间接法洛朗展开（期末必考！）四步走**：\n① 先找出所有奇点，画出以 $z_0$ 为圆心的给定圆环区域 $R_1<|z-z_0|<R_2$；\n② 做变量替换 $t=z-z_0$（若在 $z_0\\ne 0$ 展开），把有理函数分解为**部分分式**；\n③ 对每一项 $\\frac{1}{t-a}$ 比较 $|t|$ 与 $|a|$ 的大小：**谁大就提出谁**，凑成 $\\frac{1}{1-w}=\\sum_{n=0}^\\infty w^n\\;(|w|<1)$；\n④ 合并同类项并写回 $z-z_0$。'
+        '**收敛半径变形与阿贝尔速判**：记准变换规律：若 $\\sum c_n z^n$ 半径为 $R$，则 $\\sum c_n z^{2n}\\to\\sqrt{R}$、$\\sum c_n^2 z^n\\to R^2$；含 $\\cos(\\mathrm in)=\\cosh n\\sim\\frac{1}{2}e^n$ 的幂级数半径为 $1/e$；若已知在 $\\alpha$ 处条件收敛，立刻锁定 $R=|\\alpha-z_0|$！',
+        '**先划全同心圆环再展开**：以 $z_0$ 为圆心，算出 $z_0$ 到全部奇点的距离 $0\\le r_1 < r_2 < \\cdots$，即划出所有可展开的同心环域。',
+        '**间接法洛朗展开 + 逐项求导提速**：\n① 令 $t=z-z_0$，有理函数拆部分分式，每项按**「大吃小、提大项」**凑 $|w|<1$ 的几何级数；\n② **高阶极点提速招**：如求 $\\frac{1}{z^2(z-a)}$ 在 $0<|z-a|<|a|$ 的洛朗展式，先展开 $-\\frac{1}{z}$ 成 $(z-a)$ 的幂级数，**逐项求导得 $\\frac{1}{z^2}$**，再整体除以 $(z-a)$ 一步到位！'
       ],
       example: '**例题**：将 $f(z)=\\frac{1}{(z-1)(z-2)}$ 在圆环 $1<|z|<2$ 内展开为洛朗级数。\n\n**解**：先部分分式分解：$f(z)=\\frac{1}{z-2}-\\frac{1}{z-1}$。\n- 在 $1<|z|<2$ 内，$|z|<2$，故第一项提 $-2$：$\\frac{1}{z-2}=-\\frac{1}{2}\\cdot\\frac{1}{1-z/2}=-\\sum_{n=0}^\\infty\\frac{z^n}{2^{n+1}}$。\n- 同时 $|z|>1$，故第二项提 $z$：$-\\frac{1}{z-1}=-\\frac{1}{z}\\cdot\\frac{1}{1-1/z}=-\\sum_{n=0}^\\infty\\frac{1}{z^{n+1}}$。\n合并得：$f(z)=-\\sum_{n=0}^\\infty\\frac{z^n}{2^{n+1}}-\\sum_{n=1}^\\infty\\frac{1}{z^n}$。',
       pitfalls: [
         '记住口诀“**大吃小、提大项**”：只有保证 $|w|<1$，几何级数才在指定圆环内收敛！',
-        '展开中心不是原点时，所有项必须统一写成 $(z-z_0)^n$ 的幂次，不能残留裸 $z$。'
+        '展开中心不是原点时，所有项必须统一写成 $(z-z_0)^n$ 的幂次，不能残留裸 $z$；复数项级数如 $\\sum\\frac{\\mathrm i^n}{n}$ 收敛但 $\\sum|\\frac{\\mathrm i^n}{n}|=\\sum\\frac{1}{n}$ 发散，属于**条件收敛**！'
       ]
     },
     4: {
-      principle: '留数是整个复变函数期末考试的**计算核心与得分大头**！任何闭路积分都归结为求围道内部各孤立奇点的留数和乘 $2\\pi\\mathrm i$；若内部奇点极多而外部极少，用“**扩充复平面全留数和为零**”转求无穷远点留数能省掉 80% 计算量！同时留数也是计算三类实变定积分的神器。',
+      principle: '留数是整个复变函数期末考试的**计算核心与得分大头**！任何闭路积分都归结为求围道内部各孤立奇点的留数和乘 $2\\pi\\mathrm i$；若内部奇点极多而外部极少，用“**扩充复平面全留数和为零**”（全部有限留数和 $= -\\operatorname{Res}[f,\\infty]$）能 1 行秒杀十几阶极点！配合**约当引理**，留数更是计算三类实变定积分的终极神器。',
       sop: [
-        '**奇点分类**：能约去分母且极限有限 → 可去奇点（留数必为 $0$）；$(z-z_0)^m f(z)$ 极限非零有限 → $m$ 级极点；出现 $e^{1/z},\\sin(1/z)$ → 本性奇点（只能用洛朗展式直接读 $c_{-1}$）。',
-        '**留数计算选型**：单极点优先用 $P(z_0)/Q\'(z_0)$（规则 III，极快！）；$m$ 级极点可用导数公式 $\\frac{1}{(m-1)!}\\lim[(z-z_0)^m f]^{(m-1)}$ 或直接泰勒展开读 $1/(z-z_0)$ 系数；内部奇点太多时用 $\\oint_C f = -2\\pi\\mathrm i(\\text{外奇点留数}+\\operatorname{Res}[f,\\infty])$。',
-        '**实定积分三套模板**：① $\\int_0^{2\\pi}R(\\cos\\theta,\\sin\\theta)\\,\\mathrm d\\theta$ 令 $z=e^{\\mathrm i\\theta},\\;\\mathrm d\\theta=\\frac{\\mathrm dz}{\\mathrm iz}$；② $\\int_{-\\infty}^\\infty R(x)\\,\\mathrm dx$ 取上半平面极点留数和 $\\times 2\\pi\\mathrm i$；③ $\\int_{-\\infty}^\\infty R(x)\\cos ax\\,\\mathrm dx$ 换 $e^{\\mathrm iaz}\\;(a>0)$ 取实部。'
+        '**奇点分类与抽象奇点代数**：可去（极限有限，留数 $=0$）、$m$ 级极点、本性（$e^{1/z},\\sin(1/z)$）。**抽象奇点速判**：若 $a$ 是 $f,g$ 的 $m,n$ 级极点（$m<n$），用测试函数 $z^{-m}, z^{-n}$ 一秒判出：$fg$ 为 $(m+n)$ 级极点、$f\\pm g$ 为 $n$ 级极点、$f/g$ 为可去奇点且为 $(n-m)$ 阶零点！',
+        '**留数计算选型四招**：① 单极点用 $P(z_0)/Q\'(z_0)$；② $m$ 级极点用导数公式或泰勒展开；③ **非原点本性奇点**（如 $z^2\\sin\\frac{1}{z-a}$）先令 $w=z-a$ 把 $z^2=(w+a)^2$ 展开，再与 $\\sin(1/w)$ 相乘直读 $1/w$ 系数；④ 围道内奇点众多时改算 $-2\\pi\\mathrm i(\\text{圆外留数}+\\operatorname{Res}[f,\\infty])$！',
+        '**实定积分三套模板**：① $\\int_0^{2\\pi}R(\\cos\\theta,\\sin\\theta)\\,\\mathrm d\\theta$ 令 $z=e^{\\mathrm i\\theta},\\;\\mathrm d\\theta=\\frac{\\mathrm dz}{\\mathrm iz}$；② $\\int_{-\\infty}^\\infty R(x)\\,\\mathrm dx$ 取上半平面极点留数和 $\\times 2\\pi\\mathrm i$；③ **约当引理傅里叶型** $\\int_{-\\infty}^\\infty R(x)\\cos(ax)\\,\\mathrm dx = \\operatorname{Re}\\!\\left(2\\pi\\mathrm i\\sum_{\\operatorname{Im}z_k>0}\\operatorname{Res}[R(z)e^{\\mathrm iaz},z_k]\\right)\\;(a>0)$！'
       ],
       example: '**例题**：用留数定理计算实积分 $I = \\int_{-\\infty}^{+\\infty}\\frac{\\mathrm dx}{(x^2+1)^2}$。\n\n**解**：令 $f(z)=\\frac{1}{(z^2+1)^2}=\\frac{1}{(z-\\mathrm i)^2(z+\\mathrm i)^2}$。分母次数比分子高 4（$\\ge 2$），上半平面唯一极点是 $z=\\mathrm i$（二级极点）：\n$$\\operatorname{Res}[f,\\mathrm i]=\\left.\\frac{\\mathrm d}{\\mathrm dz}\\frac{1}{(z+\\mathrm i)^2}\\right|_{z=\\mathrm i}=\\left.\\frac{-2}{(z+\\mathrm i)^3}\\right|_{z=\\mathrm i}=\\frac{-2}{-8\\mathrm i}=\\frac{1}{4\\mathrm i}$$\n故 $I = 2\\pi\\mathrm i\\cdot\\frac{1}{4\\mathrm i} = \\frac{\\pi}{2}$。',
       pitfalls: [
         '求无穷远点留数 $\\operatorname{Res}[f,\\infty] = -\\operatorname{Res}[\\frac{1}{z^2}f(\\frac{1}{z}),0]$ 时，千万不要漏掉最前面的**负号**和 $\\frac{1}{z^2}$！',
-        '实积分上半平面围道只算 $\\operatorname{Im}(z_k)>0$ 的极点，切勿把下半平面极点也加进来！'
+        '用约当引理算含 $\\cos(ax)$ 实积分时，**绝不可**直接把 $\\cos(az)$ 代入复积分（因 $\\cos(az)$ 在上半平面指数爆炸！），必须替换为 $e^{\\mathrm iaz}\\;(a>0)$ 并只取上半平面极点留数和再取实部！'
       ]
     },
     5: {
-      principle: '共形映射在物理与工程（静电场、流体力学）中用于把复杂边界区域保角变换为标准区域（上半平面或单位圆盘）。主力工具是**分式线性映射（保角、保圆、保对称点）**与**幂函数/指数函数**的组合。',
+      principle: '共形映射在物理与工程（静电场、流体力学）中用于把复杂边界区域保角变换为标准区域（上半平面或单位圆盘）。解析函数在 $f\'(z)\\neq 0$ 处保角且局部伸缩率为 $|f\'(z)|$（**缩小区域即 $|f\'(z)|<1$**，**保角性失效临界点即 $f\'(z)=0$**）。主力工具是**分式线性映射（可分解为平移 → 反演 → 伸缩旋转 → 平移四步初等映射）**与幂/指数/三角映射的组合。',
       sop: [
-        '**三点定分式线性映射**：把边界上三个点 $z_1,z_2,z_3$ 按区域位于边界**左侧**的正向顺序，对应到目标边界三点 $w_1,w_2,w_3$，代入交比不变式解出 $w(z)$。',
-        '**常用标准式直接套用**：\n• 上半平面 $\\to$ 单位圆盘：$w = e^{\\mathrm i\\theta}\\frac{z-z_0}{z-\\bar z_0}\\;(\\operatorname{Im}z_0>0)$；\n• 单位圆盘 $\\to$ 单位圆盘：$w = e^{\\mathrm i\\theta}\\frac{z-z_0}{1-\\bar z_0 z}\\;(|z_0|<1)$。',
-        '**复杂区域组合映射套路**：角形域用 $z^\\alpha$ 展成上半平面；水平带形域用 $e^{kz}$ 展成上半平面；再接分式线性映射映为单位圆！最后务必**代一个区域内点验证**映到了内部而非外部！'
+        '**几何性质速算**：不保角点解 $f\'(z)=0$；缩小区域解 $|f\'(z)|<1$；像域面积可直接求像区域几何面积（或积分 $\\iint_D |f\'(z)|^2\\,\\mathrm dx\\mathrm dy$）。',
+        '**分式线性映射与四步分解**：$w=\\frac{az+b}{cz+d}$ 可改写为 $\\frac{a}{c}+\\frac{bc-ad}{c(cz+d)}$，拆为「平移 → 反演 $1/\\zeta$ → 伸缩旋转 → 平移」追踪圆周与直线像；三点定映射套交比不变式；常用标准式：\n• 上半平面 $\\to$ 单位圆盘：$w = e^{\\mathrm i\\theta}\\frac{z-z_0}{z-\\bar z_0}\\;(\\operatorname{Im}z_0>0)$；\n• 单位圆盘 $\\to$ 单位圆盘：$w = e^{\\mathrm i\\theta}\\frac{z-z_0}{1-\\bar z_0 z}\\;(|z_0|<1)$。',
+        '**复杂区域组合映射套路**：角形域用 $z^\\alpha$；水平带形域用 $e^{kz}$；垂直半带形域用 $\\sin z$ 或 $\\cos z$ 展开到象限/半平面，再接分式线性映射映为单位圆！最后务必**代一个区域内点验证**像点确在目标区域内部！'
       ],
       example: '**例题**：求将上半平面 $\\operatorname{Im}(z)>0$ 映为单位圆盘 $|w|<1$，且满足 $w(\\mathrm i)=0,\\;\\arg w\'(\\mathrm i)=0$ 的分式线性映射。\n\n**解**：直接套标准式 $w = e^{\\mathrm i\\theta}\\frac{z-\\mathrm i}{z+\\mathrm i}$。\n求导得 $w\'(z)=e^{\\mathrm i\\theta}\\frac{2\\mathrm i}{(z+\\mathrm i)^2}$，代入 $z=\\mathrm i$：$w\'(\\mathrm i)=e^{\\mathrm i\\theta}\\frac{2\\mathrm i}{-4}=\\frac{1}{2}e^{\\mathrm i(\\theta-\\pi/2)}$。\n由 $\\arg w\'(\\mathrm i)=0 \\implies \\theta=\\frac{\\pi}{2}$，故 $e^{\\mathrm i\\theta}=\\mathrm i$，映射为 $w = \\mathrm i\\frac{z-\\mathrm i}{z+\\mathrm i}$。',
       pitfalls: [
@@ -478,24 +481,27 @@ window.StudyDeepGuides = (() => {
       ]
     },
     6: {
-      principle: '傅里叶变换将非周期绝对可积（及含 $\\delta$ 的广义）信号映射到连续频谱域。记住核心对偶规律：**时域压缩对应频域展宽**、**时域微分等价于频域乘 $\\mathrm i\\omega$**、**时域卷积等价于频域直接相乘**。',
+      principle: '傅里叶变换将非周期绝对可积（及含 $\\delta$ 的广义）信号映射到连续频谱域。除经典性质（时移、频移、展缩、对称、卷积）外，期末高频提分技巧包括：**用傅里叶逆变换直接读出含 $\\cos(\\omega t)$ 的实无穷积分**、**频域微分 $\\mathcal F\\{t^n f(t)\\}=\\mathrm i^n F^{(n)}(\\omega)$**、**广义函数对 $\\mathcal F\\{\\delta\'(t)\\}=\\mathrm i\\omega$ 与 $\\mathcal F\\{u(t)\\}=\\frac{1}{\\mathrm i\\omega}+\\pi\\delta(\\omega)$**，以及**帕塞瓦尔能量恒等式算平方分母积分**！',
       sop: [
-        '优先识别常见基本变换对（$\\delta(t)\\leftrightarrow 1$、$e^{-a|t|}\\leftrightarrow \\frac{2a}{a^2+\\omega^2}$、矩形脉冲 $\\leftrightarrow E\\tau\\operatorname{Sa}(\\frac{\\omega\\tau}{2})$）。',
-        '灵活组合**线性、时移（$\\times e^{-\\mathrm i\\omega t_0}$）、频移（$\\times e^{\\mathrm i\\omega_0 t}$）、展缩（$f(at)\\leftrightarrow\\frac{1}{|a|}F(\\frac{\\omega}{a})$）与对称性**，尽量避免硬算复杂积分。',
-        '验证结果：代 $\\omega=0$ 检查 $F(0)$ 是否等于时域曲线下的总面积！'
+        '**常考变换对速记**：$\\delta(t)\\leftrightarrow 1$、$\\delta\'(t)\\leftrightarrow \\mathrm i\\omega$、$u(t)\\leftrightarrow \\frac{1}{\\mathrm i\\omega}+\\pi\\delta(\\omega)$、$e^{-a|t|}\\leftrightarrow \\frac{2a}{a^2+\\omega^2}$、矩形脉冲 $\\leftrightarrow 2E\\tau\\operatorname{Sa}(\\omega\\tau)$、对称三角脉冲 $(1-|t|)\\leftrightarrow \\frac{2(1-\\cos\\omega)}{\\omega^2}=\\operatorname{Sa}^2(\\omega/2)$。',
+        '**性质组合与频域微分**：灵活使用线性、时移（$\\times e^{-\\mathrm i\\omega t_0}$）、频移（$\\times e^{\\mathrm i\\omega_0 t}$）、展缩（$\\frac{1}{|a|}F(\\frac{\\omega}{a})$）、**频域微分 $\\mathcal F\\{t f(t)\\}=\\mathrm i F\'(\\omega)$** 与对称性，避免硬算积分。',
+        '**逆变换秒算实积分**：由 $e^{-a|t|}=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty\\frac{2a}{a^2+\\omega^2}e^{\\mathrm i\\omega t}\\,\\mathrm d\\omega$ 立刻读出 $\\int_0^\\infty\\frac{\\cos\\omega t}{a^2+\\omega^2}\\,\\mathrm d\\omega=\\frac{\\pi}{2a}e^{-a|t|}$；验算时令 $\\omega=0$ 核对 $F(0)=\\int_{-\\infty}^\\infty f(t)\\,\\mathrm dt$！'
       ],
       example: '**例题**：求双边衰减信号 $f(t)=e^{-2|t-1|}$ 的傅里叶变换 $F(\\omega)$。\n\n**解**：\n1. 已知标准对 $\\mathcal F\\{e^{-2|t|}\\}=\\frac{2\\times 2}{2^2+\\omega^2}=\\frac{4}{4+\\omega^2}$。\n2. 由时移性质（右移 $t_0=1$）：\n$$F(\\omega) = e^{-\\mathrm i\\omega}\\frac{4}{4+\\omega^2}$$',
       pitfalls: [
-        '展缩性质 $f(at)\\leftrightarrow \\frac{1}{|a|}F(\\frac{\\omega}{a})$ 切勿漏掉绝对值 $|a|$（当 $a<0$ 如反转 $f(-t)$ 时仍为正系数）。'
+        '展缩性质 $f(at)\\leftrightarrow \\frac{1}{|a|}F(\\frac{\\omega}{a})$ 切勿漏掉绝对值 $|a|$；频域微分注意符号 $\\mathcal F\\{tf(t)\\}=+\\mathrm iF\'(\\omega)$（若教材用 $\\mathrm j$ 则为 $+\\mathrm j F\'(\\omega)$）！'
       ]
     },
     7: {
-      principle: '拉普拉斯变换通过引入指数衰减因子 $e^{-\\sigma t}$ 弥补了傅里叶变换对增长/阶跃信号不收敛的短板，是求解**带初始条件常系数线性微分方程**及**线性动态电路（电路第 14 章）**的核心方法。',
+      principle: '拉普拉斯变换通过引入指数衰减因子 $e^{-\\sigma t}$ 弥补了傅里叶变换对增长/阶跃信号不收敛的短板。期末压轴覆盖三大法宝：**拉氏逆变换三法（部分分式、卷积定理、留数和公式 $f(t)=\\sum\\operatorname{Res}[F(s)e^{st},s_k]$）**、**利用拉氏定义与频域积分 $\\mathcal L\\{f(t)/t\\}=\\int_s^\\infty F(\\sigma)\\,\\mathrm d\\sigma$ 秒算反常实积分**，以及**求解常微分方程与 Volterra 微分-积分方程**！',
       sop: [
-        '**解微分方程四步法**：① 两边取单边拉氏变换，利用 $\\mathcal L\\{f\'\\}=sF(s)-f(0^+)$ 与 $\\mathcal L\\{f\'\'\\}=s^2F(s)-sf(0^+)-f\'(0^+)$ 自动带入初值；② 解代数方程得 $Y(s)$；③ 部分分式展开（实单极点、重极点、共轭复极点配方化为 $e^{-at}\\cos\\omega t / \\sin\\omega t$）；④ 查表反变换得 $y(t)$，代 $t=0^+$ 验算初值！'
+        '**拉氏逆变换三法选刀**：① 有理分式首选**部分分式**（单根/重根/共轭复根配方）；② 分母为两已知象函数之积（如 $\\frac{1}{(s^2+a^2)^2}$）用**卷积定理**；③ 含高阶极点可直接用**留数和公式 $f(t)=\\sum\\operatorname{Res}[F(s)e^{st},s_k]$**（**切记不含 $2\\pi\\mathrm i$！**因反演积分前的 $\\frac{1}{2\\pi\\mathrm i}$ 已抵消！）。',
+        '**用拉氏变换巧算反常实积分**：① $\\int_0^\\infty e^{-at}g(t)\\,\\mathrm dt = \\mathcal L\\{g(t)\\}|_{s=a}$；② 遇分母含 $t$（如 $\\int_0^\\infty\\frac{e^{-at}-e^{-bt}}{t}\\,\\mathrm dt$），用**频域积分性质** $\\mathcal L\\{\\frac{f(t)}{t}\\}=\\int_s^\\infty F(\\sigma)\\,\\mathrm d\\sigma$ 再令 $s\\to 0^+$ 立得 $\\ln(b/a)$！',
+        '**解 ODE 与微分-积分方程**：两边取单边拉氏变换（$\\mathcal L\\{\\int_0^t y(\\tau)\\,\\mathrm d\\tau\\}=\\frac{Y(s)}{s}$、卷积核用 $K(s)Y(s)$）→ 解代数方程得 $Y(s)$ → 反变换后代 $t=0^+$ 验算！'
       ],
       example: '**例题**：求初值问题 $y\'\'+3y\'+2y=0,\\;y(0)=1,\\;y\'(0)=0$ 的解。\n\n**解**：\n1. 取拉氏变换：$(s^2Y - s - 0) + 3(sY - 1) + 2Y = 0 \\implies (s^2+3s+2)Y = s+3$。\n2. 部分分式展开：$Y(s)=\\frac{s+3}{(s+1)(s+2)}=\\frac{2}{s+1}-\\frac{1}{s+2}$。\n3. 反变换得：$y(t)=2e^{-t}-e^{-2t}\\;(t\\ge 0)$（验算：$y(0)=1,\\;y\'(0)=-2+2=0$，完全正确！）。',
       pitfalls: [
+        '使用拉氏逆变换留数和公式 $f(t)=\\sum\\operatorname{Res}[F(s)e^{st}, s_k]$ 时**千万不要再乘 $2\\pi\\mathrm i$**！',
         '使用终值定理 $\\lim_{t\\to\\infty}f(t)=\\lim_{s\\to 0}sF(s)$ 前，必须确认 $sF(s)$ 的**所有极点实部严格小于 0**（否则如 $\\sin t$ 震荡无终值会得出荒谬结果！）。'
       ]
     }
@@ -505,50 +511,50 @@ window.StudyDeepGuides = (() => {
     {
       lecture: '高频模块 1',
       ch: 1,
-      module: '解析函数 · C-R 方程与共轭调和构造',
+      module: '解析函数 · C-R 方程、初等函数与共轭调和',
       weight: '必考大题 14–16 分',
-      points: '讨论非解析函数（如 $z\\operatorname{Re}(z),\\;x^2-\\mathrm iy$）的连续、可导与解析性；定待定参数使 $u(x,y)$ 调和，求共轭调和函数 $v(x,y)$ 与带初值的 $f(z)$；复对数主值与一般复幂。',
-      checkpoints: ['点可导 vs 解析域', '偏积分法求共轭调和', '代初值定常数 C']
+      points: '用直角/复数 C-R 方程（$\\partial f/\\partial\\bar z=0$）速判可导与解析域；定参数使 $u$ 调和、偏积分求共轭调和（注意顺序不可互换！）并用 $x=z,y=0$ 速写 $f(z)$；复对数 $\\operatorname{Ln}(z^n)\\neq n\\operatorname{Ln}z$ 与一般复幂/反三角。',
+      checkpoints: ['∂f/∂z̄=0 速判可导', '共轭调和顺序防反', '令 x=z, y=0 速写 f(z)']
     },
     {
       lecture: '高频模块 2',
       ch: 2,
-      module: '复积分 · 柯西积分与高阶导数公式',
+      module: '复积分 · 参数积分、柯西公式与高阶导数',
       weight: '必考大题 10–14 分',
-      points: '柯西-古萨定理快速判零（奇点全在闭路外）；基本圆周积分 $\\oint\\frac{\\mathrm dz}{(z-z_0)^{n+1}}$；含参数 $a$ 分类讨论高阶导数积分；路径无关原函数求值（如 $\\int ze^{z^2}\\mathrm dz$）。',
-      checkpoints: ['奇点内外分类', '高阶导数勿忘除以 n!', '原函数牛顿-莱布尼茨']
+      points: '非解析函数（$|z|^2,\\bar z$）沿不同路径参数化对比；柯西-古萨定理快速判零；含参数 $a$ 分类讨论柯西高阶导数积分；解析函数路径无关原函数求值（牛顿-莱布尼茨）。',
+      checkpoints: ['非解析参数化积分', '奇点内外分类', '高阶导数勿忘除以 n!']
     },
     {
       lecture: '高频模块 3',
       ch: 3,
-      module: '级数 · 收敛半径与多环域洛朗展开',
+      module: '级数 · 阿贝尔半径、多环域与逐项求导洛朗',
       weight: '必考大题 12–16 分',
-      points: '泰勒展开收敛半径 = 展开中心到最近奇点距离（年年填空必考！）；同一有理函数在多个不同去心邻域/圆环域的分式洛朗展开（提大项凑 $|w|<1$）。',
-      checkpoints: ['最近奇点距离秒杀 R', '部分分式 + 提大项', '统一写成 (z-z₀) 幂']
+      points: '复数项级数绝对/条件收敛与阿贝尔定理（条件收敛边界即 $R=|\\alpha-z_0|$）；泰勒半径 = 到最近奇点距离；多环域部分分式洛朗展开 + **逐项求导法秒解高阶分母洛朗展式**！',
+      checkpoints: ['阿贝尔边界定半径', '最近奇点距离秒杀 R', '逐项求导巧算洛朗']
     },
     {
       lecture: '高频模块 4',
       ch: 4,
-      module: '留数综合 · 复积分巧算与实定积分',
+      module: '留数综合 · 抽象奇点、无穷远点与三类实积分',
       weight: '核心压轴',
-      points: '零点/极点阶数（含 $\\infty$ 处极点）；扩充复平面全留数和为零秒杀圆内超高阶极点积分；两类必考实积分（偶有理函数 $\\int_0^\\infty$ 与三角分母 $\\int_0^\\pi\\frac{\\mathrm dx}{a+\\sin^2 x}$）。',
-      checkpoints: ['圆内高阶极点转圆外+∞', '上半平面极点留数', '二倍角化单位圆留数']
+      points: '抽象函数奇点阶数四则运算；换元展开算非原点本性奇点留数；全留数和为零秒杀高阶极点积分；三类实积分（三角有理式、偶有理分式、**约当引理傅里叶型 $\\cos(ax)$ 积分**）。',
+      checkpoints: ['全有限留数和 = -Res[∞]', '换元读本性奇点 c_{-1}', '约当引理换 e^{iaz} 取实部']
     },
     {
       lecture: '高频模块 5',
       ch: 5,
-      module: '共形映射 · 角形/带形域映为单位圆',
+      module: '共形映射 · 缩小区域、四步分解与组合映射',
       weight: '必考大题 8–12 分',
-      points: '伸缩率 $|w\'(z_0)|$ 与旋转角 $\\arg w\'(z_0)$；关于圆周对称点 $R^2/\\bar z_0$；角形域 $0<\\arg z<\\pi/n$ 与半带形域经幂/三角映射至上半平面再组合分式线性映射至单位圆盘。',
-      checkpoints: ['角形用 z^α / 带形用 e^{kz}', '上半平面→单位圆标准式', '代内点检验防映外部']
+      points: '保角失效点 $f\'(z)=0$ 与缩小区域 $|f\'(z)|<1$；分式线性映射四步初等分解与对称点；角形域 $z^\\alpha$、带形域 $e^{kz}$ 与半带形域 $\\sin z$ 组合映为单位圆盘。',
+      checkpoints: ['|f\'(z)|<1 缩小区域', '莫比乌斯四步分解', '代内点检验防映外部']
     },
     {
       lecture: '高频模块 6',
       ch: 7,
-      module: '积分变换 · 傅氏性质与拉氏解 ODE',
+      module: '积分变换 · 傅氏逆积分、拉氏留数法与微积方程',
       weight: '工科必考 12–16 分',
-      points: '傅里叶时移、展缩与 $\\delta(\\omega\\pm\\omega_0)$ 广义对；拉普拉斯卷积计算（$t*\\sin t,\\;t*t$）；拉氏变换求解带初值二阶常系数非齐次微分方程（含共振项 $te^{at}$）。',
-      checkpoints: ['时移/频移/对称性', '卷积定理 F(s)G(s)', '拉氏解 ODE 代初值验算']
+      points: '傅里叶频域微分 $\\mathcal F\\{tf\\}=\\mathrm iF\'(\\omega)$、逆变换巧算实积分与三角脉冲；**拉氏逆变换留数和公式（不含 $2\\pi\\mathrm i$！）**、频域积分算反常实积分，以及解常系数 ODE 与 Volterra 微分-积分方程！',
+      checkpoints: ['逆变换与频域积分算实积分', '拉氏留数和勿乘 2πi', 'ODE 与微分-积分方程']
     }
   ]
 

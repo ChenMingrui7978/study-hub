@@ -286,7 +286,7 @@ window.App = (() => {
         <p>${c.id === 'circuit'
           ? '以课堂 L1–L17 期末核心考点为主线（第 3 / 4 / 7 / 13 / 14 / 15 章，含 §15-4/15-5 矩阵受控源与逆向反推），内置 285 道全章原创全解大题、AI 找同类型题、24 条考前避坑与 14 个交互电路实验'
           : c.id === 'complex'
-            ? '提炼 6 大期末高频核心考点主线（解析调和 / 柯西积分 / 收敛半径与洛朗 / 留数复实积分 / 共形映射 / 拉氏与傅氏变换），内置 100 道原创全解大题与 AI 拍照批改'
+            ? '提炼 6 大期末高频核心考点主线（解析调和 / 柯西积分 / 收敛半径与洛朗 / 留数复实积分 / 共形映射 / 拉氏与傅氏变换），内置 120 道原创全解大题与 AI 拍照批改'
             : esc(c.subtitle)}</p>
         <div class="tools">
           <button type="button" class="hero-main" onclick="window.App.openChapter(${nextChIdx})">${spine.length ? '🎯 主线继续：' : '继续学习：'}${esc(nextCh?.num || '')} ${esc(nextCh?.title || '')}</button>

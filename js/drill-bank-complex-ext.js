@@ -1,4 +1,4 @@
-// 复变函数与积分变换全 8 章原创精编全解大题（+76 题，含原 24 题共 100 道全解大题）
+// 复变函数与积分变换全 8 章原创精编全解大题（+96 题，含原 24 题共 120 道全解大题）
 // 100% 原创自编，零第三方商业教材版权内容；全部配套规范 LaTeX 详解与 10 分制 AI 批改细则
 window.StudyDrillBankComplexExt = [
   // ===== 第 1 章：复数与复变函数（ch: 0，+7 题，共 10 题） =====
@@ -473,5 +473,127 @@ window.StudyDrillBankComplexExt = [
     q: '用拉普拉斯变换求解常微分方程初值问题：$y\'\' - 5y\' + 6y = e^{3t},\\;y(0) = 0,\\;y\'(0) = 1$。',
     solution: '1. 两边取拉氏变换并代入 $y(0)=0, y\'(0)=1$：\n$$(s^2 Y - 1) - 5sY + 6Y = \\frac{1}{s - 3} \\implies (s - 2)(s - 3)Y = 1 + \\frac{1}{s - 3} = \\frac{s - 2}{s - 3}$$\n2. 约去 $(s - 2)$ 惊喜化简！得：\n$$Y(s) = \\frac{1}{(s - 3)^2}$$\n3. 查表（频移性质 $\\mathcal L\\{te^{at}\\} = \\frac{1}{(s-a)^2}$）立得：\n$$y(t) = t e^{3t}\\quad(t \\ge 0)$$\n（验算：$y(0)=0,\\;y\'(0)=1,\\;y\'\'-5y\'+6y=(9t+6)e^{3t}-5(3t+1)e^{3t}+6te^{3t}=e^{3t}$ 完全正确！）。',
     rubric: '1) 正确取拉氏变换并带入初值（4分）；2) 化简得 Y(s)=1/(s-3)²（3分）；3) 反变换得 y(t)=t e^{3t} 并验算（3分）。'
+  },
+
+  // ===== 进阶核心方法与易错陷阱精练（+20 题，覆盖全 8 章高阶技巧与压轴变式） =====
+  {
+    id: 'm-0-13', ch: 0, tag: '阿波罗尼斯圆轨迹方程与圆心半径', diff: '重点',
+    q: '已知动点 $z$ 满足复方程 $|z - 3| = 2|z + 3|$，求该轨迹的直角坐标方程，并指出其几何图形（圆心与半径）。',
+    solution: '令 $z = x + \\mathrm iy$，两边平方：\n$$(x - 3)^2 + y^2 = 4\\left[(x + 3)^2 + y^2\\right]$$\n展开整理得 $3x^2 + 30x + 3y^2 + 27 = 0 \\implies x^2 + 10x + y^2 + 9 = 0$，配方得：\n$$(x + 5)^2 + y^2 = 16$$\n故该轨迹是以点 **$(-5, 0)$ 为圆心、半径 $R = 4$** 的阿波罗尼斯圆（验算端点 $x=-1$ 与 $x=-9$ 均满足等式！）。',
+    rubric: '1) 正确平方展开并整理为圆方程（6分）；2) 配方准确给出圆心 (-5,0) 与半径 4（4分）。'
+  },
+  {
+    id: 'm-0-14', ch: 0, tag: '含共轭复方程 z²=4z̄ 与分数幂 (-i)^{2/3}', diff: '必考',
+    q: '(1) 求复方程 $z^2 = 4\\bar z$ 的全部复根；(2) 求分数幂 $(-\\mathrm i)^{2/3}$ 的全部值。',
+    solution: '1. 两边取模得 $|z|^2 = 4|z| \\implies |z| = 0$ 或 $|z| = 4$。\n• $|z| = 0$ 给出零根 $z_0 = 0$（切勿漏掉！）；\n• 当 $|z| = 4$ 时，原方程两边同乘 $z$ 得 $z^3 = 4|z|^2 = 64 = 64e^{\\mathrm i 0}$，开三次方得三个非零根：\n$$z_k = 4e^{\\mathrm i\\frac{2k\\pi}{3}}\\;(k=0,1,2) \\implies 4,\\quad -2 + 2\\sqrt{3}\\mathrm i,\\quad -2 - 2\\sqrt{3}\\mathrm i$$\n共 4 个根！\n2. $(-\\mathrm i)^{2/3} = e^{\\frac{2}{3}\\operatorname{Ln}(-\\mathrm i)} = \\exp\\!\\left[\\mathrm i\\frac{2}{3}\\left(-\\frac{\\pi}{2}+2k\\pi\\right)\\right] = e^{\\mathrm i\\left(-\\frac{\\pi}{3}+\\frac{4k\\pi}{3}\\right)}\\;(k=0,1,2)$，即三个不同值：\n$$\\frac{1}{2} - \\frac{\\sqrt{3}}{2}\\mathrm i,\\qquad -1,\\qquad \\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm i$$',
+    rubric: '1) 解出全部 4 个根且不漏 z=0（5分）；2) 写出 (-i)^{2/3} 的全部 3 个值（5分）。'
+  },
+  {
+    id: 'm-1-14', ch: 1, tag: '复数形式 C-R 方程 ∂f/∂z̄=0 秒判可导性', diff: '必考',
+    q: '利用复数形式 C-R 方程 $\\frac{\\partial f}{\\partial \\bar z} = 0$，讨论函数 $f(z) = |z|^2 e^{2z}$ 在复平面上何处可导、何处解析，并求可导点处的导数。',
+    solution: '1. 利用 $|z|^2 = z\\bar z$ 将函数写为 $z, \\bar z$ 的函数：$f(z, \\bar z) = z\\bar z e^{2z}$（实虚部偏导处处连续）。\n2. 对 $\\bar z$ 求偏导并令其为零：\n$$\\frac{\\partial f}{\\partial \\bar z} = z e^{2z} = 0$$\n因 $e^{2z} \\neq 0$ 恒成立，故唯一解为 $z = 0$！\n3. 结论：$f(z)$ **仅在原点 $z = 0$ 处可导**，在复平面上**处处不解析**；且 $f\'(0) = \\left.\\frac{\\partial f}{\\partial z}\\right|_{z=0} = \\left.(\\bar z + 2z\\bar z)e^{2z}\\right|_{z=0} = 0$。',
+    rubric: '1) 化为 z z̄ e^{2z} 并求 ∂f/∂z̄=z e^{2z}（5分）；2) 得出仅 z=0 可导、处处不解析及 f\'(0)=0（5分）。'
+  },
+  {
+    id: 'm-1-15', ch: 1, tag: '对数多值陷阱 Ln(z²)≠2Lnz 与无理复幂', diff: '重点',
+    q: '(1) 分别计算 $\\operatorname{Ln}[(2\\mathrm i)^2]$ 与 $2\\operatorname{Ln}(2\\mathrm i)$，说明为何一般地 $\\operatorname{Ln}(z^2) \\neq 2\\operatorname{Ln}z$；(2) 求无理复幂 $1^{\\sqrt{3}}$ 的全部值，并说明其几何分布。',
+    solution: '1. 计算对比：\n• $\\operatorname{Ln}[(2\\mathrm i)^2] = \\operatorname{Ln}(-4) = \\ln 4 + \\mathrm i(\\pi + 2k\\pi) = 2\\ln 2 + \\mathrm i(2k + 1)\\pi\\;(k\\in\\mathbb Z)$（虚部系数取遍所有奇数 $\\pm 1, \\pm 3, \\dots$）；\n• $2\\operatorname{Ln}(2\\mathrm i) = 2\\left[\\ln 2 + \\mathrm i\\left(\\frac{\\pi}{2} + 2k\\pi\\right)\\right] = 2\\ln 2 + \\mathrm i(4k + 1)\\pi\\;(k\\in\\mathbb Z)$（虚部系数只取 $\\dots,-3,1,5,\\dots$）。\n可见 $2\\operatorname{Ln}(2\\mathrm i)$ 只是 $\\operatorname{Ln}[(2\\mathrm i)^2]$ 的**真子集**，两者作为多值集合并不相等！\n2. $1^{\\sqrt{3}} = e^{\\sqrt{3}\\operatorname{Ln}1} = e^{\\mathrm i 2\\sqrt{3}k\\pi}\\;(k\\in\\mathbb Z)$。因 $\\sqrt{3}$ 为无理数，不同整数 $k$ 对应的辐角永不相差 $2\\pi$ 的整数倍，故有**无穷多个互不相等的值**，且模恒为 1，稠密分布在单位圆 $|w| = 1$ 上。',
+    rubric: '1) 准确对比 (2k+1)π 与 (4k+1)π 揭示集合不等（5分）；2) 写出 1^{√3} 通式并指出无穷多值全在单位圆上（5分）。'
+  },
+  {
+    id: 'm-1-16', ch: 1, tag: '反余弦 Arccos2 与 x=z,y=0 速写 f(z)', diff: '必考',
+    q: '(1) 利用反三角对数公式求 $\\operatorname{Arccos} 2$ 的全部值；(2) 已知解析函数 $f(z) = (x^2 - y^2 + 3x) + \\mathrm i(2xy + 3y + 2)$，用“令 $x = z,\\;y = 0$”快捷法直接写出 $f(z)$ 关于 $z$ 的表达式并验算。',
+    solution: '1. 套用 $\\operatorname{Arccos} z = -\\mathrm i\\operatorname{Ln}(z + \\sqrt{z^2 - 1})$，代入 $z = 2$：\n$$\\operatorname{Arccos} 2 = -\\mathrm i\\operatorname{Ln}(2 \\pm \\sqrt{3}) = -\\mathrm i\\left[\\ln(2 \\pm \\sqrt{3}) + 2k\\pi\\mathrm i\\right] = 2k\\pi \\pm \\mathrm i\\ln(2 + \\sqrt{3})\\;(k\\in\\mathbb Z)$$\n（注：$\\ln(2-\\sqrt{3}) = -\\ln(2+\\sqrt{3})$）。\n2. 因 $f(z)$ 在含实轴的区域内解析，由唯一性直接令 $x = z,\\;y = 0$ 立得：\n$$f(z) = (z^2 + 3z) + \\mathrm i(2) = z^2 + 3z + 2\\mathrm i$$\n验算：$(x+\\mathrm iy)^2 + 3(x+\\mathrm iy) + 2\\mathrm i = (x^2 - y^2 + 3x) + \\mathrm i(2xy + 3y + 2)$，完全一致！',
+    rubric: '1) 准确算出 Arccos 2 = 2kπ ± i ln(2+√3)（5分）；2) 用快捷法得 z²+3z+2i 并验算（5分）。'
+  },
+  {
+    id: 'm-2-14', ch: 2, tag: '非解析函数 |z|² 沿直线与抛物线积分对比', diff: '必考',
+    q: '分别沿连接原点 $0$ 到 $1 + \\mathrm i$ 的两条路径计算积分 $\\int_C |z|^2\\,\\mathrm dz$：(1) 直线段 $C_1: y = x$；(2) 抛物线弧 $C_2: y = x^2$。',
+    solution: '1. 沿直线段 $C_1$：参数化 $z(t) = (1 + \\mathrm i)t\\;(0\\le t\\le 1)$，$|z|^2 = 2t^2$，$\\mathrm dz = (1+\\mathrm i)\\mathrm dt$：\n$$I_1 = (1 + \\mathrm i)\\int_0^1 2t^2\\,\\mathrm dt = \\frac{2}{3}(1 + \\mathrm i)$$\n2. 沿抛物线 $C_2$：取 $x$ 为参数 $z(x) = x + \\mathrm ix^2\\;(0\\le x\\le 1)$，$|z|^2 = x^2 + x^4$，$\\mathrm dz = (1 + 2\\mathrm ix)\\mathrm dx$：\n$$I_2 = \\int_0^1 (x^2 + x^4)(1 + 2\\mathrm ix)\\,\\mathrm dx = \\int_0^1 (x^2 + x^4)\\,\\mathrm dx + \\mathrm i\\int_0^1 (2x^3 + 2x^5)\\,\\mathrm dx = \\left(\\frac{1}{3}+\\frac{1}{5}\\right) + \\mathrm i\\left(\\frac{1}{2}+\\frac{1}{3}\\right) = \\frac{8}{15} + \\frac{5}{6}\\mathrm i$$\n因 $|z|^2$ 不解析，两路径结果不同（$I_1 \\neq I_2$）！',
+    rubric: '1) 算出直线积分 2(1+i)/3（4分）；2) 正确参数化抛物线算出 8/15 + 5i/6（6分）。'
+  },
+  {
+    id: 'm-2-15', ch: 2, tag: '共轭调和函数顺序不可互换经典陷阱', diff: '重点',
+    q: '已知 $u(x, y) = e^x\\cos y$ 与 $v(x, y) = e^x\\sin y$。(1) 验证 $v$ 是 $u$ 的共轭调和函数；(2) 判断“$u$ 也是 $v$ 的共轭调和函数”是否正确，并求 $v$ 的真正共轭调和函数。',
+    solution: '1. $u_x = e^x\\cos y = v_y$，$u_y = -e^x\\sin y = -v_x$，偏导连续，故 $f(z) = u + \\mathrm iv = e^z$ 全平面解析，$v$ 确为 $u$ 的共轭调和函数。\n2. **“$u$ 也是 $v$ 的共轭调和函数”是错误的！**若成立则 $v + \\mathrm iu$ 须解析，要求 $v_x = u_y \\implies e^x\\sin y = -e^x\\sin y$，显然不成立！\n3. 令 $g(z) = -\\mathrm i f(z) + \\mathrm iC = v + \\mathrm i(-u + C)$ 依然解析，故 $v$ 的真正共轭调和函数是：\n$$w(x, y) = -u(x, y) + C = -e^x\\cos y + C\\quad(C\\in\\mathbb R)$$',
+    rubric: '1) 验证 C-R 得 v 是 u 的共轭调和（3分）；2) 明确指出不可互换并说明理由（3分）；3) 求出 -e^x cos y + C（4分）。'
+  },
+  {
+    id: 'm-3-14', ch: 3, tag: '复级数条件收敛与阿贝尔定理定半径', diff: '必考',
+    q: '(1) 判断复数项级数 $\\sum_{n=1}^\\infty \\left[\\frac{(-1)^n}{n} + \\mathrm i\\frac{1}{n^2}\\right]$ 的敛散性（绝对收敛 / 条件收敛 / 发散）；(2) 已知幂级数 $\\sum_{n=0}^\\infty c_n (z - 1)^n$ 在点 $z_1 = 4 + 4\\mathrm i$ 处条件收敛，求其收敛半径 $R$，并判断其在 $z_2 = 5 - 2\\mathrm i$ 与 $z_3 = -3 + 4\\mathrm i$ 处的敛散性。',
+    solution: '1. 实部级数 $\\sum\\frac{(-1)^n}{n}$ 收敛（莱布尼茨交错级数），虚部级数 $\\sum\\frac{1}{n^2}$ 收敛（$p=2>1$），故原复级数**收敛**；但模级数通项 $|a_n| = \\sqrt{\\frac{1}{n^2}+\\frac{1}{n^4}} > \\frac{1}{n}$，由调和级数发散知 $\\sum|a_n|$ 发散，因此原级数**条件收敛**！\n2. 由阿贝尔定理，幂级数只能在收敛圆周上条件收敛，故收敛半径：\n$$R = |z_1 - 1| = |3 + 4\\mathrm i| = 5$$\n• 在 $z_2 = 5 - 2\\mathrm i$：$|z_2 - 1| = |4 - 2\\mathrm i| = \\sqrt{20} < 5 \\implies$ **绝对收敛**；\n• 在 $z_3 = -3 + 4\\mathrm i$：$|z_3 - 1| = |-4 + 4\\mathrm i| = \\sqrt{32} > 5 \\implies$ **发散**！',
+    rubric: '1) 正确判定第一问条件收敛（5分）；2) 用阿贝尔定理得 R=5 并判出 z₂ 绝对收敛、z₃ 发散（5分）。'
+  },
+  {
+    id: 'm-3-15', ch: 3, tag: '幂级数变形收敛半径与双曲系数 cos(in)', diff: '必考',
+    q: '(1) 已知幂级数 $\\sum_{n=0}^\\infty c_n z^n$ 的收敛半径为 $R = 4$，求 $\\sum_{n=0}^\\infty c_n z^{2n}$ 与 $\\sum_{n=0}^\\infty c_n^2 z^n$ 的收敛半径；(2) 求幂级数 $\\sum_{n=0}^\\infty (\\cos\\mathrm in) z^n$ 的收敛半径。',
+    solution: '1. 变形收敛半径：\n• $\\sum c_n (z^2)^n$ 要求 $|z^2| < R = 4 \\iff |z| < \\sqrt{4} = 2$，故 $R_1 = 2$；\n• 由柯西-阿达马公式 $\\varlimsup |c_n|^{1/n} = \\frac{1}{R}$，故 $\\varlimsup |c_n^2|^{1/n} = \\frac{1}{R^2} \\implies R_2 = R^2 = 16$。\n2. 化简系数 $\\cos(\\mathrm in) = \\cosh n = \\frac{e^n + e^{-n}}{2}$，比值法：\n$$\\lim_{n\\to\\infty}\\left|\\frac{\\cosh(n+1)}{\\cosh n}\\right| = \\lim_{n\\to\\infty}\\frac{e^{n+1} + e^{-n-1}}{e^n + e^{-n}} = e \\implies R = \\frac{1}{e}$$',
+    rubric: '1) 算出 R₁=2 与 R₂=16（5分）；2) 识别 cos(in)=cosh n 并求得 R=1/e（5分）。'
+  },
+  {
+    id: 'm-3-16', ch: 3, tag: '逐项求导法巧算高阶极点洛朗展开', diff: '压轴',
+    q: '利用“先展开低阶分式再逐项求导”的技巧，将 $f(z) = \\frac{1}{z^2(z - 2)}$ 在去心邻域 $0 < |z - 2| < 2$ 内展开为洛朗级数。',
+    solution: '令 $t = z - 2\\;(0 < |t| < 2)$，则 $z = 2 + t$。\n1. 先展开 $-\\frac{1}{z}$ 成 $t$ 的几何级数：\n$$-\\frac{1}{z} = -\\frac{1}{2 + t} = -\\frac{1}{2}\\cdot\\frac{1}{1 + t/2} = \\sum_{n=0}^\\infty \\frac{(-1)^{n+1}}{2^{n+1}} t^n\\quad(|t| < 2)$$\n2. 两边对 $t$ **逐项求导**立得 $\\frac{1}{z^2}$ 的展开式（免去繁琐部分分式！）：\n$$\\frac{1}{z^2} = \\frac{1}{(2+t)^2} = \\sum_{n=1}^\\infty \\frac{(-1)^{n+1} n}{2^{n+1}} t^{n-1} = \\sum_{k=0}^\\infty \\frac{(-1)^k (k + 1)}{2^{k+2}} t^k$$\n3. 整体除以 $t = z - 2$ 得洛朗级数：\n$$f(z) = \\sum_{k=0}^\\infty \\frac{(-1)^k (k + 1)}{2^{k+2}} (z - 2)^{k-1} = \\frac{1}{4(z - 2)} - \\frac{1}{4} + \\frac{3}{16}(z - 2) - \\cdots$$',
+    rubric: '1) 换元展开 -1/(2+t)（3分）；2) 逐项求导正确得 1/z² 级数（4分）；3) 除以 (z-2) 写出完整洛朗展式（3分）。'
+  },
+  {
+    id: 'm-4-15', ch: 4, tag: '抽象函数极点阶数的四则运算规则', diff: '必考',
+    q: '设 $z = a$ 分别是 $f(z)$ 的 $m$ 级极点与 $g(z)$ 的 $n$ 级极点，且 $1 \\le m < n$。判断 $z = a$ 是下列函数的何种奇点（或几阶零点）：(1) $f(z)g(z)$；(2) $f(z) + g(z)$；(3) $\\frac{f(z)}{g(z)}$。',
+    solution: '在 $a$ 的去心邻域内可记 $f(z) = (z - a)^{-m}\\varphi(z)$，$g(z) = (z - a)^{-n}\\psi(z)$，其中 $\\varphi, \\psi$ 在 $a$ 解析且 $\\varphi(a)\\neq 0,\\;\\psi(a)\\neq 0$：\n1. $f(z)g(z) = (z - a)^{-(m+n)}\\varphi(z)\\psi(z) \\implies$ **$(m + n)$ 级极点**。\n2. $f(z) + g(z) = (z - a)^{-n}\\left[(z - a)^{n-m}\\varphi(z) + \\psi(z)\\right]$，因 $n > m$，括号内 $z\\to a$ 趋于 $\\psi(a)\\neq 0 \\implies$ **$n$ 级极点**。\n3. $\\frac{f(z)}{g(z)} = (z - a)^{n-m}\\frac{\\varphi(z)}{\\psi(z)}$，因 $n - m \\ge 1$，极限为 $0 \\implies$ **可去奇点**（补充定义后是 **$(n - m)$ 阶零点**！）。',
+    rubric: '三小问依次 3、3、4 分；强调可去奇点补充定义后为 (n-m) 阶零点。'
+  },
+  {
+    id: 'm-4-16', ch: 4, tag: '换元展开求非原点本性奇点留数', diff: '必考',
+    q: '计算函数 $f(z) = z^2\\sin\\frac{1}{z - 1}$ 在本性奇点 $z = 1$ 处的留数 $\\operatorname{Res}[f, 1]$，并求正向积分 $\\oint_{|z-1|=2} z^2\\sin\\frac{1}{z - 1}\\,\\mathrm dz$。',
+    solution: '1. 令 $w = z - 1$，则 $z = w + 1$，$z^2 = w^2 + 2w + 1$。\n2. 展开 $\\sin\\frac{1}{w} = \\frac{1}{w} - \\frac{1}{3!w^3} + \\frac{1}{5!w^5} - \\cdots$ 并相乘：\n$$f(z) = (w^2 + 2w + 1)\\left(\\frac{1}{w} - \\frac{1}{6w^3} + \\cdots\\right)$$\n3. 精准收集 $\\frac{1}{w}$ 的全部贡献项（$w^2\\cdot(-\\frac{1}{6w^3})$ 与 $1\\cdot\\frac{1}{w}$）：\n$$\\operatorname{Res}[f, 1] = c_{-1} = 1 - \\frac{1}{6} = \\frac{5}{6}$$\n4. 由留数定理，积分 $= 2\\pi\\mathrm i \\cdot \\frac{5}{6} = \\frac{5\\pi\\mathrm i}{3}$。',
+    rubric: '1) 正确换元 w=z-1 展开 z² 与 sin(1/w)（5分）；2) 收全两项算出留数 5/6 与积分 5πi/3（5分）。'
+  },
+  {
+    id: 'm-4-17', ch: 4, tag: '全平面有限留数之和 = -Res[f,∞] 秒杀', diff: '压轴',
+    q: '求函数 $f(z) = \\frac{z^{11}}{(z^2 + 1)^2(z^4 + 3)^2}$ 在复平面内全部有限孤立奇点处的留数之和，并求正向积分 $\\oint_{|z|=5} f(z)\\,\\mathrm dz$。',
+    solution: '1. 所有有限奇点均满足 $|z|=1$ 或 $|z|=\\sqrt[4]{3} < 5$，全部落在圆周 $|z| = 5$ 内部！\n2. 由扩充复平面全留数和为零，全部有限留数之和等于 $-\\operatorname{Res}[f, \\infty] = \\operatorname{Res}\\!\\left[\\frac{1}{t^2}f\\!\\left(\\frac{1}{t}\\right), 0\\right]$。\n3. 化简：$$\\frac{1}{t^2}f\\!\\left(\\frac{1}{t}\\right) = \\frac{1}{t^2}\\cdot\\frac{t^{-11}}{(t^{-2}+1)^2(t^{-4}+3)^2} = \\frac{1}{t(1 + t^2)^2(1 + 3t^4)^2}$$\n在 $t = 0$ 处为单极点，留数 $= \\left.\\frac{1}{(1+t^2)^2(1+3t^4)^2}\\right|_{t=0} = 1$！\n4. 故全部有限奇点留数之和为 **$1$**，积分 $\\oint_{|z|=5} f(z)\\,\\mathrm dz = 2\\pi\\mathrm i$！',
+    rubric: '1) 转化为 -Res[f,∞] = Res[t⁻²f(1/t),0]（5分）；2) 化简得单极点留数 1 及积分 2πi（5分）。'
+  },
+  {
+    id: 'm-4-18', ch: 4, tag: '约当引理求含余弦与移位分母实积分', diff: '压轴',
+    q: '利用留数定理与约当引理，计算实定积分 $I = \\int_{-\\infty}^{+\\infty} \\frac{\\cos(2x)}{x^2 - 2x + 5}\\,\\mathrm dx$。',
+    solution: '1. 构造辅助函数 $g(z) = \\frac{e^{\\mathrm i 2z}}{z^2 - 2z + 5} = \\frac{e^{\\mathrm i 2z}}{(z - 1)^2 + 4}$（切忌直接写 $\\cos 2z$！）。\n2. 分母两单极点为 $z = 1 \\pm 2\\mathrm i$，位于上半平面 $\\operatorname{Im}(z) > 0$ 的仅有 $z_1 = 1 + 2\\mathrm i$：\n$$\\operatorname{Res}[g, 1 + 2\\mathrm i] = \\left.\\frac{e^{\\mathrm i 2z}}{2z - 2}\\right|_{z=1+2\\mathrm i} = \\frac{e^{-4 + 2\\mathrm i}}{4\\mathrm i} = \\frac{e^{-4}(\\cos 2 + \\mathrm i\\sin 2)}{4\\mathrm i}$$\n3. 由约当引理与留数定理，取实部得：\n$$I = \\operatorname{Re}\\!\\left(2\\pi\\mathrm i\\cdot\\frac{e^{-4}(\\cos 2 + \\mathrm i\\sin 2)}{4\\mathrm i}\\right) = \\frac{\\pi}{2}e^{-4}\\cos 2$$',
+    rubric: '1) 正确构造 e^{i2z} 并找准上半平面极点 1+2i（4分）；2) 算对复留数并乘 2πi（4分）；3) 取实部得 (π/2)e⁻⁴ cos 2（2分）。'
+  },
+  {
+    id: 'm-5-13', ch: 5, tag: '不保角临界点、缩小区域与扇形像面积', diff: '必考',
+    q: '已知映射 $w = f(z) = z^2 - 4z$：(1) 指出该映射在何处不具保角性；(2) 求使映射成为“缩小映射”（$|f\'(z)| < 1$）的区域；(3) 另求扇形域 $D: 0 < |z| < 2,\\;0 < \\arg z < \\frac{\\pi}{6}$ 在映射 $w = z^3$ 下的像域及其面积。',
+    solution: '1. 求导 $f\'(z) = 2z - 4$，令 $f\'(z) = 0$ 得唯一不保角临界点 **$z = 2$**。\n2. 缩小区域由 $|f\'(z)| < 1 \\iff |2z - 4| < 1 \\iff \\left|z - 2\\right| < \\frac{1}{2}$，即以 $z = 2$ 为圆心、半径为 $\\frac{1}{2}$ 的开圆盘。\n3. 在 $w = z^3$ 下，$|w| = |z|^3 \\in (0, 8)$，$\\arg w = 3\\arg z \\in (0, \\frac{\\pi}{2})$，故像域是第一象限内半径 $R = 8$ 的四分之一圆盘，其面积为：\n$$S = \\frac{1}{4}\\pi R^2 = \\frac{1}{4}\\pi\\times 8^2 = 16\\pi$$',
+    rubric: '三小问依次 3、3、4 分；第三问也可用二重积分 ∬|3z²|² dxdy = 16π 互验。'
+  },
+  {
+    id: 'm-5-14', ch: 5, tag: '分式线性映射四步初等分解与像域追踪', diff: '重点',
+    q: '将分式线性映射 $w = \\frac{z + 1}{z - 1}$ 分解为平移、反演、伸缩等初等映射的复合，并据此追踪直线 $\\operatorname{Re}(z) = 1$ 与半平面 $\\operatorname{Re}(z) > 1$ 在该映射下的像。',
+    solution: '改写为 $w = 1 + \\frac{2}{z - 1}$，分解为四步初等映射：\n1. 平移 $\\zeta_1 = z - 1$：直线 $\\operatorname{Re}(z) = 1 \\mapsto$ 虚轴 $\\operatorname{Re}(\\zeta_1) = 0$；半平面 $\\operatorname{Re}(z) > 1 \\mapsto$ 右半平面 $\\operatorname{Re}(\\zeta_1) > 0$。\n2. 反演 $\\zeta_2 = \\frac{1}{\\zeta_1}$：因 $\\frac{1}{\\mathrm iy} = -\\frac{\\mathrm i}{y}$ 且 $\\operatorname{Re}(1/\\zeta_1) = \\frac{\\operatorname{Re}(\\zeta_1)}{|\\zeta_1|^2}$，虚轴仍映为虚轴，右半平面仍映为右半平面！\n3. 伸缩 $\\zeta_3 = 2\\zeta_2$：虚轴与右半平面均保持不变。\n4. 平移 $w = \\zeta_3 + 1$：虚轴 $\\mapsto$ **直线 $\\operatorname{Re}(w) = 1$**；右半平面 $\\mapsto$ **半平面 $\\operatorname{Re}(w) > 1$**！\n（内点验算：$z = 2 \\mapsto w = 3$ 确满足 $\\operatorname{Re}(w) > 1$！）。',
+    rubric: '1) 正确改写为 1 + 2/(z-1) 并分四步（5分）；2) 准确追踪直线与半平面像并验算（5分）。'
+  },
+  {
+    id: 'm-6-12', ch: 6, tag: '傅里叶逆变换巧算实无穷积分与广义谱', diff: '必考',
+    q: '(1) 利用已知傅里叶变换对 $\\mathcal F\\{e^{-a|t|}\\} = \\frac{2a}{a^2 + \\omega^2}\\;(a > 0)$，直接求实无穷积分 $I = \\int_0^{+\\infty} \\frac{\\cos(3\\omega)}{4 + \\omega^2}\\,\\mathrm d\\omega$；(2) 写出 $\\delta\'(t)$ 与单位阶跃函数 $u(t)$ 的傅里叶变换。',
+    solution: '1. 写出逆变换公式并利用奇偶性（$\\sin\\omega t$ 为奇函数积分为 0）：\n$$e^{-a|t|} = \\frac{1}{2\\pi}\\int_{-\\infty}^{+\\infty} \\frac{2a}{a^2 + \\omega^2}e^{\\mathrm i\\omega t}\\,\\mathrm d\\omega = \\frac{2a}{\\pi}\\int_0^{+\\infty} \\frac{\\cos(\\omega t)}{a^2 + \\omega^2}\\,\\mathrm d\\omega$$\n整理得通用公式 $\\int_0^{+\\infty}\\frac{\\cos(\\omega t)}{a^2+\\omega^2}\\,\\mathrm d\\omega = \\frac{\\pi}{2a}e^{-a|t|}$。代入 $a = 2,\\;t = 3$ 立得：\n$$I = \\frac{\\pi}{4}e^{-6}$$\n2. 广义变换对：$\\mathcal F\\{\\delta\'(t)\\} = \\mathrm i\\omega$；$\\mathcal F\\{u(t)\\} = \\frac{1}{\\mathrm i\\omega} + \\pi\\delta(\\omega)$。',
+    rubric: '1) 由傅里叶逆变换推出实积分公式并算出 (π/4)e⁻⁶（6分）；2) 准确写出 δ\'(t) 与 u(t) 的变换（4分）。'
+  },
+  {
+    id: 'm-6-13', ch: 6, tag: '傅里叶频域微分性质与三角脉冲频谱', diff: '必考',
+    q: '(1) 利用频域微分性质 $\\mathcal F\\{t f(t)\\} = \\mathrm i F\'(\\omega)$，求 $g(t) = t e^{-a|t|}\\;(a > 0)$ 的傅里叶变换；(2) 已知对称三角脉冲 $\\Lambda(t) = 1 - |t|\\;(|t|\\le 1)$（其余为 0）是宽为 1 的单位矩形脉冲自身的卷积，求 $\\mathcal F\\{\\Lambda(t)\\}$。',
+    solution: '1. 已知 $F(\\omega) = \\mathcal F\\{e^{-a|t|}\\} = \\frac{2a}{a^2 + \\omega^2}$，对其求导得 $F\'(\\omega) = \\frac{-4a\\omega}{(a^2+\\omega^2)^2}$，故：\n$$\\mathcal F\\{t e^{-a|t|}\\} = \\mathrm i F\'(\\omega) = \\frac{-4\\mathrm i a\\omega}{(a^2 + \\omega^2)^2}$$\n2. 宽为 1 的对称矩形脉冲 $p(t) = 1\\;(|t|<\\frac{1}{2})$ 的频谱为 $P(\\omega) = \\int_{-1/2}^{1/2} e^{-\\mathrm i\\omega t}\\,\\mathrm dt = \\frac{2\\sin(\\omega/2)}{\\omega}$。由卷积定理：\n$$\\mathcal F\\{\\Lambda(t)\\} = [P(\\omega)]^2 = \\frac{4\\sin^2(\\omega/2)}{\\omega^2} = \\frac{2(1 - \\cos\\omega)}{\\omega^2} = \\mathrm{Sa}^2\\!\\left(\\frac{\\omega}{2}\\right)$$',
+    rubric: '1) 正确套用 iF\'(ω) 算出 -4iaω/(a²+ω²)²（5分）；2) 用卷积定理平方得 2(1-cos ω)/ω²（5分）。'
+  },
+  {
+    id: 'm-7-13', ch: 7, tag: '拉普拉斯逆变换留数和公式（不含 2πi！）', diff: '必考',
+    q: '利用拉普拉斯逆变换留数和公式 $f(t) = \\sum \\operatorname{Res}[F(s)e^{st}, s_k]$，求 $F(s) = \\frac{s + 1}{s(s + 2)^2}$ 的原函数 $f(t)\\;(t > 0)$，并说明为何此处不含系数 $2\\pi\\mathrm i$。',
+    solution: '被积象函数 $F(s)e^{st} = \\frac{(s+1)e^{st}}{s(s+2)^2}$ 有单极点 $s_1 = 0$ 与二重极点 $s_2 = -2$：\n1. 单极点留数：$\\operatorname{Res}[F(s)e^{st}, 0] = \\left.\\frac{(s+1)e^{st}}{(s+2)^2}\\right|_{s=0} = \\frac{1}{4}$。\n2. 二重极点留数：\n$$\\operatorname{Res}[F(s)e^{st}, -2] = \\left.\\frac{\\mathrm d}{\\mathrm ds}\\left[\\left(1 + \\frac{1}{s}\\right)e^{st}\\right]\\right|_{s=-2} = \\left.\\left[-\\frac{1}{s^2} + \\left(1 + \\frac{1}{s}\\right)t\\right]e^{st}\\right|_{s=-2} = \\left(\\frac{1}{2}t - \\frac{1}{4}\\right)e^{-2t}$$\n3. 相加即得：$f(t) = \\frac{1}{4} + \\left(\\frac{1}{2}t - \\frac{1}{4}\\right)e^{-2t}\\;(t > 0)$。\n**为何不含 $2\\pi\\mathrm i$**：反演积分 $f(t) = \\frac{1}{2\\pi\\mathrm i}\\int_{\\beta-\\mathrm i\\infty}^{\\beta+\\mathrm i\\infty} F(s)e^{st}\\,\\mathrm ds$ 前面的 $\\frac{1}{2\\pi\\mathrm i}$ 与留数定理的 $2\\pi\\mathrm i$ 恰好抵消！',
+    rubric: '1) 正确算出 s=0 与 s=-2 两留数（6分）；2) 不乘 2πi 合并结果并解释抵消原因（4分）。'
+  },
+  {
+    id: 'm-7-14', ch: 7, tag: '拉氏频域积分巧算反常积分与微积方程', diff: '压轴',
+    q: '(1) 利用频域积分性质 $\\mathcal L\\!\\left\\{\\frac{f(t)}{t}\\right\\} = \\int_s^\\infty F(\\sigma)\\,\\mathrm d\\sigma$，计算反常积分 $I = \\int_0^{+\\infty} \\frac{e^{-2t} - e^{-5t}}{t}\\,\\mathrm dt$；(2) 用拉氏变换求解微分-积分方程 $y\'(t) + 4\\int_0^t y(\\tau)\\,\\mathrm d\\tau = 4\\;(t > 0)$，初值 $y(0) = 0$。',
+    solution: '1. 令 $f(t) = e^{-2t} - e^{-5t}$，其象函数 $F(\\sigma) = \\frac{1}{\\sigma+2} - \\frac{1}{\\sigma+5}$。由频域积分性质：\n$$\\mathcal L\\!\\left\\{\\frac{e^{-2t} - e^{-5t}}{t}\\right\\} = \\int_s^\\infty \\left(\\frac{1}{\\sigma + 2} - \\frac{1}{\\sigma + 5}\\right)\\mathrm d\\sigma = \\left[\\ln\\frac{\\sigma+2}{\\sigma+5}\\right]_s^\\infty = \\ln\\frac{s + 5}{s + 2}$$\n令 $s \\to 0^+$，由拉氏定义立得：$I = \\ln\\frac{5}{2}$！\n2. 方程两边取拉氏变换（$y(0)=0$，积分项 $\\mathcal L\\{\\int_0^t y\\} = \\frac{Y(s)}{s}$）：\n$$sY(s) + \\frac{4}{s}Y(s) = \\frac{4}{s} \\implies (s^2 + 4)Y(s) = 4 \\implies Y(s) = 2\\cdot\\frac{2}{s^2 + 2^2}$$\n反变换得：$y(t) = 2\\sin(2t)\\;(t \\ge 0)$（验算：$y\'+4\\int_0^t y = 4\\cos 2t + 4(1 - \\cos 2t) = 4$ 完全成立！）。',
+    rubric: '1) 用频域积分性质算出 ln(5/2)（5分）；2) 解出 Y(s)=4/(s²+4) 反变换得 2sin(2t)（5分）。'
   }
 ]
